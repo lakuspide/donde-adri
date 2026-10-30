@@ -1,0 +1,8 @@
+{
+  "template": "lakuspide/pwa-template",
+  "ref": "HEAD",
+  "commit": "737a1bc2ee2efbdcc5a4f1e0e2143922b0adc7be",
+  "preset": "menu",
+  "demoMode": false,
+  "createdAt": "2026-10-30T08:38:30.569Z"
+}
