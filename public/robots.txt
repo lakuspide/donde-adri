@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dondeadri.lakuspide.cloud/sitemap.xml
