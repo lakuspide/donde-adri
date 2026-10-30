@@ -37,11 +37,15 @@ import { PricePipe } from '../shared/price.pipe';
          (pointermove)="$event.stopPropagation()"
          (pointerup)="$event.stopPropagation()">
       
-      <!-- Full Screen Background Image -->
+      <!-- Full Screen Background Image. A real photograph is shown bright,
+           with a softer scrim; the line illustrations stay dimmed. -->
       <div class="absolute inset-0 w-full h-full bg-[var(--bg-main)]">
-         <img [src]="product()?.image" alt="" class="absolute inset-0 w-full h-full object-cover opacity-40" referrerpolicy="no-referrer" />
-         <!-- Gradient Overlay to make text readable -->
-         <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg-main)] via-[var(--bg-main)]/80 to-transparent"></div>
+         <img [src]="product()?.image" alt="" class="absolute inset-0 w-full h-full object-cover" [class.opacity-90]="hasPhoto()" [class.opacity-40]="!hasPhoto()" referrerpolicy="no-referrer" />
+         @if (hasPhoto()) {
+           <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg-main)] via-[var(--bg-main)]/35 to-[var(--bg-main)]/15"></div>
+         } @else {
+           <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg-main)] via-[var(--bg-main)]/80 to-transparent"></div>
+         }
       </div>
       
       <!-- Details Area (Pushed to bottom) -->
@@ -137,6 +141,11 @@ export class ProductModalComponent {
   readonly showPrice = computed(
     () => this.site.features().prices && this.product()?.price != null,
   );
+  /** True when the item shows a photograph instead of the line artwork. */
+  readonly hasPhoto = computed(() =>
+    /\.(jpe?g|png|webp|avif)$/i.test(this.product()?.image ?? ''),
+  );
+
   readonly canOrder = computed(
     () => this.site.features().cart && this.product()?.price != null,
   );

@@ -21,8 +21,17 @@ import { SiteService } from '../services/site.service';
       (touchstart)="heroTouchStart.emit($event)"
       (touchend)="heroTouchEnd.emit($event)">
 
-      <!-- Wireframe background pattern -->
-      <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
+      <!-- Real photograph of the restaurant, dimmed so the copy stays the
+           focus. Decorative only: the heading carries the meaning. -->
+      @if (site.content().hero.background; as photo) {
+        <img [src]="photo"
+             alt=""
+             aria-hidden="true"
+             class="absolute inset-0 w-full h-full object-cover opacity-45" />
+        <div class="absolute inset-0 bg-gradient-to-b from-[var(--bg-main)]/55 via-[var(--bg-main)]/80 to-[var(--bg-main)]"></div>
+      } @else {
+        <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
+      }
 
       <!-- Content -->
       <div class="relative z-10 flex flex-col items-center text-center px-6 mt-12">

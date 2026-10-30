@@ -86,17 +86,23 @@ export interface SiteHero {
   meta: string;
   swipeHint: string;
   enterLabel: string;
+  /** Optional photograph behind the intro screen, relative to `public/`. */
+  background?: string;
 }
 
 export interface SitePromo {
   label: string;
   detail: string;
+  /** Optional photograph behind the home promo card, relative to `public/`. */
+  image?: string;
 }
 
 export interface SiteAbout {
   title: string;
   lead: string;
   paragraphs: string[];
+  /** Optional photograph shown at the top of the panel, relative to `public/`. */
+  photo?: string;
 }
 
 export interface SiteLocation {

@@ -30,6 +30,8 @@ interface CatalogEntry {
   name: string;
   price: number | null;
   description?: string;
+  /** Optional real photograph; falls back to the category image. */
+  image?: string;
 }
 
 interface CatalogGroup {
@@ -37,14 +39,20 @@ interface CatalogGroup {
   subtitle: string;
   icon: string;
   description: string;
-  /** Sector artwork, relative to `public/`. */
+  /** Artwork for the category card, relative to `public/`. */
   image: string;
+  /**
+   * Fallback for the items that have no photograph of their own. A real photo
+   * reads as a mistake when it repeats across a grid; an illustration does not.
+   */
+  itemImage?: string;
   items: CatalogEntry[];
 }
 
 function catalog(prefix: string, groups: CatalogGroup[]): CatalogCategory[] {
   return groups.map((group, groupIndex) => {
     const image = group.image;
+    const itemImage = group.itemImage ?? group.image;
     return {
       id: `${prefix}-${groupIndex + 1}`,
       name: group.name,
@@ -56,7 +64,7 @@ function catalog(prefix: string, groups: CatalogGroup[]): CatalogCategory[] {
         name: entry.name,
         price: entry.price,
         description: entry.description ?? group.description,
-        image,
+        image: entry.image ?? itemImage,
       })),
     };
   });
@@ -277,11 +285,11 @@ const MENU: SitePreset = {
     tagline: 'Con sabor de hogar',
     description:
       'Bar restaurante de cocina colombiana en Terrassa. Arepas, bandeja paisa, parrilladas y batidos naturales, con sabor de hogar.',
-    themeColorDark: '#0f0b08',
-    themeColorLight: '#f8efe3',
-    backgroundColor: '#0f0b08',
-    accentDark: '#e0a458',
-    accentLight: '#8a4a18',
+    themeColorDark: '#0a0a0a',
+    themeColorLight: '#faf7f2',
+    backgroundColor: '#0a0a0a',
+    accentDark: '#fcd116',
+    accentLight: '#c1121f',
     storagePrefix: 'donde-adri',
   }),
   content: {
@@ -289,14 +297,17 @@ const MENU: SitePreset = {
       meta: 'Cocina colombiana · Terrassa · Para llevar',
       swipeHint: 'Desliza hacia arriba',
       enterLabel: 'Ver la carta',
+      background: 'images/donde-adri/fotos/interior.jpg',
     },
     promo: {
       label: 'Especialidad de la casa',
       detail: 'Bandeja paisa · 17,50 €',
+      image: 'images/donde-adri/fotos/bandeja-paisa.jpg',
     },
     about: {
       title: 'Sabor de hogar',
       lead: 'Cocina colombiana de todos los días, hecha al momento en Terrassa.',
+      photo: 'images/donde-adri/fotos/fachada.jpg',
       paragraphs: [
         'En Donde Adri cocinamos como en casa: arepas de maíz, bandeja paisa, parrilladas, sobrebarriga y batidos naturales de fruta. Todo se prepara al momento, con recetas de siempre y producto fresco.',
         'Estamos en Carrer de Manresa, 1, local 1, en Terrassa. Ven a comer, a picar algo o a celebrar; también puedes pedir para recoger. Síguenos en Instagram y TikTok como @dondeadri1.',
@@ -530,7 +541,8 @@ const MENU: SitePreset = {
       name: 'Platos típicos',
       subtitle: 'Cocina colombiana',
       icon: 'restaurant',
-      image: 'images/donde-adri/platos-tipicos.svg',
+      image: 'images/donde-adri/fotos/bandeja-paisa.jpg',
+      itemImage: 'images/donde-adri/platos-tipicos.svg',
       description: 'Platos de siempre, con arroz, patacón y ensalada.',
       items: [
         {
@@ -544,12 +556,14 @@ const MENU: SitePreset = {
           price: 16,
           description:
             'Dorada frita acompañada de arroz blanco, patacón y ensalada.',
+          image: 'images/donde-adri/fotos/dorada-frita.jpg',
         },
         {
           name: 'Bandeja paisa',
           price: 17.5,
           description:
             'Frijoles, arroz blanco, chicharrón, carne molida, huevo frito, chorizo, patacón, aguacate y arepa.',
+          image: 'images/donde-adri/fotos/bandeja-paisa.jpg',
         },
         {
           name: 'Chuletas de cerdo',

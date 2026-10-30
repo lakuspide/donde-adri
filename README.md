@@ -20,12 +20,19 @@ Los precios salen de la carta facilitada por el restaurante. Hamburguesa, perro 
 
 El carrito sirve para preparar la lista: al confirmar, la web muestra el resumen y un botón de llamada. El pedido se cierra por teléfono, no se envía nada desde el navegador.
 
-## Arte provisional
+## Marca
 
-El logo y las fotos reales todavía no están en el repositorio. Mientras llegan:
+La identidad sale del rótulo del local: fondo negro, letras script blancas, «BAR-RESTAURANTE» y la bandera de Colombia como único acento.
 
-- `public/images/sectors/donde-adri-mark.svg` y `public/icons/*` son una marca provisional (plato y taza) que se sustituirá por el logo real.
-- `public/images/donde-adri/*.svg` y `public/images/sectors/donde-adri.svg` son ilustraciones de categoría provisionales. Las fotos `.jpg` reales se irán añadiendo por categoría o por artículo.
+- **Paleta:** negro `#0a0a0a`, blanco `#ffffff`, amarillo `#fcd116`, azul `#003893`, rojo `#ce1126`.
+- **Letra del rótulo:** [Kaushan Script](https://fonts.google.com/specimen/Kaushan+Script) (SIL Open Font License), vectorizada en los SVG para que no dependa de fuentes externas.
+- **Piezas:** `public/images/sectors/donde-adri.svg` (emblema de la portada), `public/images/donde-adri/wordmark.svg` (logotipo), `public/icons/*` y `public/favicon.ico` (monograma DA con la bandera), `public/images/donde-adri/og-card.png` (vista previa al compartir).
+
+## Fotografías
+
+Las cuatro primeras fotos reales salen de la ficha de Google del restaurante y están en `public/images/donde-adri/fotos/`: fachada, bandeja paisa, dorada frita e interior. La fachada se usa en «Sobre nosotros», el interior como fondo de la portada y la bandeja en la tarjeta de especialidad.
+
+El resto de categorías siguen con ilustraciones provisionales en `public/images/donde-adri/*.svg`. Para cambiar una categoría por fotos reales basta añadir los `.jpg` a `fotos/` y apuntar `image` (categoría) o `image` de cada artículo en `src/site/presets.ts`.
 
 ## Desarrollo
 
