@@ -54,27 +54,27 @@
 
 @layer base {
   :root {
-    /* Apple's own systemGray palette (dark mode values) */
-    --bg-main: #000000;        /* systemBackground */
-    --bg-surface: #1c1c1e;     /* systemGray6 */
-    --bg-hover: #2c2c2e;       /* systemGray5 */
-    --border-main: #3a3a3c;    /* systemGray4 */
-    --border-light: #48484a;   /* systemGray3 */
-    --text-main: #ffffff;      /* label */
-    --text-sec: #ebebf5;       /* secondaryLabel (flattened) */
-    --text-neutral: #c7c7cc;
-    --text-muted: #98989d;     /* systemGray */
-    --text-dim: #636366;       /* systemGray2 */
+    /* Warm espresso palette for Donde Adri (dark mode values). */
+    --bg-main: #0f0b08;
+    --bg-surface: #1c1510;
+    --bg-hover: #2a201a;
+    --border-main: #3b2f26;
+    --border-light: #4a3a2e;
+    --text-main: #f7ead6;
+    --text-sec: #f2e9dc;
+    --text-neutral: #d9cdbd;
+    --text-muted: #a99a8a;
+    --text-dim: #75665a;
 
     /* Fixed dark canvas for the bundled sector artwork. The SVGs paint their
        own dark background and off-white line work, so any surface that shows
        them (carousel cards, item thumbnails, detail headers) uses this palette
        in both themes instead of following the page background. */
-    --art-surface: #16161a;
-    --art-border: rgba(255, 255, 255, 0.1);
-    --art-text: #f5f4f1;
-    --art-text-muted: rgba(245, 244, 241, 0.62);
-    --art-text-dim: rgba(245, 244, 241, 0.4);
+    --art-surface: #1a1310;
+    --art-border: rgba(247, 234, 214, 0.12);
+    --art-text: #f7ead6;
+    --art-text-muted: rgba(247, 234, 214, 0.66);
+    --art-text-dim: rgba(247, 234, 214, 0.42);
 
     /* Accent pair. `SiteService` writes --accent-dark / --accent-light from the
        active preset, so the demo can re-brand without touching CSS. */
@@ -84,27 +84,27 @@
   }
 
   .light-theme {
-    /* Apple's own systemGray palette (light mode values) */
-    --bg-main: #f2f2f7;        /* systemGray6 — iOS grouped background */
-    --bg-surface: #ffffff;     /* systemBackground */
-    --bg-hover: #e5e5ea;       /* systemGray5 */
-    --border-main: #d1d1d6;    /* systemGray4 */
-    --border-light: #c7c7cc;   /* systemGray3 */
-    --text-main: #000000;      /* label */
-    --text-sec: #3c3c43;       /* secondaryLabel (flattened) */
-    --text-neutral: #48484a;
-    --text-muted: #8e8e93;     /* systemGray */
-    --text-dim: #aeaeb2;       /* systemGray2 */
+    /* Cream paper palette for Donde Adri (light mode values). */
+    --bg-main: #f8efe3;
+    --bg-surface: #fffaf3;
+    --bg-hover: #efe1d0;
+    --border-main: #ddcdb8;
+    --border-light: #cbb9a2;
+    --text-main: #1a120c;
+    --text-sec: #4a3a2e;
+    --text-neutral: #5c4a3a;
+    --text-muted: #85715d;
+    --text-dim: #a8927c;
 
     --color-accent: var(--accent-light);
 
     /* The artwork palette stays dark in light mode: the SVG line work is
        off-white and would disappear on a white card. */
-    --art-surface: #16161a;
-    --art-border: rgba(255, 255, 255, 0.1);
-    --art-text: #f5f4f1;
-    --art-text-muted: rgba(245, 244, 241, 0.62);
-    --art-text-dim: rgba(245, 244, 241, 0.4);
+    --art-surface: #1a1310;
+    --art-border: rgba(247, 234, 214, 0.12);
+    --art-text: #f7ead6;
+    --art-text-muted: rgba(247, 234, 214, 0.66);
+    --art-text-dim: rgba(247, 234, 214, 0.42);
 
     /* Carousel side cards are dimmed in dark mode; in light mode the same
        brightness(0.5) would paint a grey band behind the front card. */

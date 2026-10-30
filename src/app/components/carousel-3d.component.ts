@@ -91,7 +91,7 @@ export interface DisplayCard {
               <div class="relative z-10 flex flex-col items-center text-center gap-2 transform transition-all duration-700 w-full"
                    [ngClass]="{'translate-y-0 scale-100': cardStyles()[i]?.isFront, 'translate-y-4 scale-90 opacity-60': !cardStyles()[i]?.isFront}">
                 
-                @if (card.icon && viewState() === 'categories') {
+                @if (card.icon && !card.image && viewState() === 'categories') {
                   <mat-icon class="text-4xl !w-10 !h-10 transition-colors duration-500 mb-2"
                             [style.color]="cardStyles()[i]?.isFront ? 'var(--art-text-muted)' : 'var(--art-text-dim)'"
                             [ngClass]="{'drop-shadow-md': cardStyles()[i]?.isFront}">

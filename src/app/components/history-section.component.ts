@@ -51,7 +51,7 @@ import { IconComponent } from '../shared/icon.component';
                 </div>
               }
 
-              @if (emailHref() || phoneHref()) {
+              @if (emailHref() || phoneHref() || socialLinks().length) {
                 <div class="pt-6 border-t border-[var(--border-main)] flex flex-col gap-3">
                   @if (emailHref(); as href) {
                     <a [href]="href" class="flex items-center gap-3 text-[var(--text-sec)] hover:text-[var(--text-main)] transition-colors text-sm">
@@ -63,6 +63,15 @@ import { IconComponent } from '../shared/icon.component';
                     <a [href]="href" class="flex items-center gap-3 text-[var(--text-sec)] hover:text-[var(--text-main)] transition-colors text-sm">
                       <mat-icon class="text-[18px]">phone</mat-icon>
                       {{ site.content().contact.phone }}
+                    </a>
+                  }
+                  @for (link of socialLinks(); track link.url) {
+                    <a [href]="link.url"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="flex items-center gap-3 text-[var(--text-sec)] hover:text-[var(--text-main)] transition-colors text-sm">
+                      <mat-icon class="text-[18px]">{{ link.icon }}</mat-icon>
+                      {{ link.label }}
                     </a>
                   }
                 </div>
@@ -80,6 +89,41 @@ export class HistorySectionComponent {
   readonly promoEnabled = computed(() => this.site.features().promo);
   readonly emailHref = computed(() => this.site.contactLink('email'));
   readonly phoneHref = computed(() => this.site.contactLink('phone'));
+
+  readonly socialLinks = computed(() => {
+    const contact = this.site.content().contact;
+    const handle = (url: string): string => {
+      const clean = url.replace(/\/$/, '');
+      const last = clean.split('/').pop() ?? '';
+      return last.startsWith('@') ? last : `@${last}`;
+    };
+
+    return [
+      contact.instagram
+        ? {
+            label: `Instagram · ${handle(contact.instagram)}`,
+            url: contact.instagram,
+            icon: 'photo_camera',
+          }
+        : null,
+      contact.tiktok
+        ? {
+            label: `TikTok · ${handle(contact.tiktok)}`,
+            url: contact.tiktok,
+            icon: 'music_note',
+          }
+        : null,
+      contact.facebook
+        ? {
+            label: 'Facebook',
+            url: contact.facebook,
+            icon: 'public',
+          }
+        : null,
+    ].filter(
+      (link): link is { label: string; url: string; icon: string } => link !== null,
+    );
+  });
 
   activeBox = input<PanelId>(null);
   setActiveBox = output<PanelId>();

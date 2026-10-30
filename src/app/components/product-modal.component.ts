@@ -137,7 +137,9 @@ export class ProductModalComponent {
   readonly showPrice = computed(
     () => this.site.features().prices && this.product()?.price != null,
   );
-  readonly canOrder = computed(() => this.site.features().cart);
+  readonly canOrder = computed(
+    () => this.site.features().cart && this.product()?.price != null,
+  );
   readonly emailHref = computed(() => this.site.contactLink('email'));
   readonly phoneHref = computed(() => this.site.contactLink('phone'));
 

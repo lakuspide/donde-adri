@@ -114,6 +114,10 @@ export interface SiteLocation {
 export interface SiteContact {
   email: string;
   phone: string;
+  /** Optional social profiles, shown in the about panel when present. */
+  instagram?: string;
+  tiktok?: string;
+  facebook?: string;
 }
 
 export interface SiteTermsSection {
