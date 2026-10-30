@@ -14,24 +14,16 @@ import { SiteService } from '../services/site.service';
   imports: [CommonModule, IconComponent],
   template: `
     <section
-      class="absolute inset-0 w-full h-[100dvh] flex flex-col items-center justify-center overflow-hidden z-[50] transition-transform duration-1000 ease-in-out bg-[var(--bg-main)]"
+      class="absolute inset-0 w-full h-[100dvh] flex flex-col items-center justify-center overflow-hidden z-[50] transition-transform duration-1000 ease-in-out"
       [class.-translate-y-full]="appMode() === 'catalog'"
       [attr.inert]="appMode() === 'catalog' ? '' : null"
       [attr.aria-hidden]="appMode() === 'catalog' ? 'true' : null"
       (touchstart)="heroTouchStart.emit($event)"
       (touchend)="heroTouchEnd.emit($event)">
 
-      <!-- Real photograph of the restaurant, dimmed so the copy stays the
-           focus. Decorative only: the heading carries the meaning. -->
-      @if (site.content().hero.background; as photo) {
-        <img [src]="photo"
-             alt=""
-             aria-hidden="true"
-             class="absolute inset-0 w-full h-full object-cover opacity-45" />
-        <div class="absolute inset-0 bg-gradient-to-b from-[var(--bg-main)]/55 via-[var(--bg-main)]/80 to-[var(--bg-main)]"></div>
-      } @else {
-        <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
-      }
+      <!-- The room photo lives in the app background, so the intro only adds a
+           scrim: a soft pool behind the copy and a fade at both edges. -->
+      <div class="absolute inset-0 hero-scrim"></div>
 
       <!-- Content -->
       <div class="relative z-10 flex flex-col items-center text-center px-6 mt-12">

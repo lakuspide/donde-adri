@@ -29,7 +29,7 @@ import { IconComponent } from '../shared/icon.component';
           <mat-icon class="text-[var(--text-dim)] text-[18px] group-hover:text-[var(--text-muted)] transition-colors relative">chevron_right</mat-icon>
         </button>
       } @else {
-        <div class="fixed inset-0 z-[150] bg-[var(--bg-main)]">
+        <div class="fixed inset-0 z-[150] bg-[var(--bg-main)]/88 backdrop-blur-xl">
           <!-- The close button stays outside the animated scroller: a transform
                on an ancestor would pin fixed children to the scrolling box. -->
           <button (click)="setActiveBox.emit(null)"

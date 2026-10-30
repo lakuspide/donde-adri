@@ -20,6 +20,16 @@
    focus or `scrollIntoView` pan the box sideways, which shifted the whole page
    and left a dead gap on the right. `clip` removes the scroll port entirely;
    the `hidden` line is the fallback for browsers without `clip`. */
+/* Scrims for the app-wide photograph. Kept as utilities so the two theme
+   values stay in CSS instead of being duplicated in component templates. */
+@utility photo-veil {
+  background: var(--photo-veil);
+}
+
+@utility hero-scrim {
+  background: var(--hero-scrim);
+}
+
 @utility scroll-x-locked {
   overflow-x: hidden;
   overflow-x: clip;
@@ -63,9 +73,9 @@
     --border-light: #454545;
     --text-main: #ffffff;
     --text-sec: #f0f0f0;
-    --text-neutral: #d2d2d2;
-    --text-muted: #9e9e9e;
-    --text-dim: #6b6b6b;
+    --text-neutral: #dcdcdc;
+    --text-muted: #b4b4b4;
+    --text-dim: #8a8a8a;
 
     /* Fixed dark canvas for the bundled sector artwork. The SVGs paint their
        own dark background and off-white line work, so any surface that shows
@@ -84,6 +94,11 @@
     --color-accent: var(--accent-dark);
     /* Text/icon colour that stays legible on top of the accent. */
     --color-on-accent: #14100a;
+
+    /* Scrims over the room photograph: light enough that the photo reads,
+       dark enough for the copy on top of it. */
+    --photo-veil: linear-gradient(to bottom, rgba(10, 10, 10, 0.70), rgba(10, 10, 10, 0.34), rgba(10, 10, 10, 0.86));
+    --hero-scrim: radial-gradient(78% 52% at 50% 50%, rgba(6, 6, 6, 0.78) 0%, rgba(6, 6, 6, 0.40) 58%, rgba(6, 6, 6, 0.04) 100%);
   }
 
   .light-theme {
@@ -101,6 +116,9 @@
 
     --color-accent: var(--accent-light);
     --color-on-accent: #ffffff;
+
+    --photo-veil: linear-gradient(to bottom, rgba(250, 247, 242, 0.74), rgba(250, 247, 242, 0.44), rgba(250, 247, 242, 0.92));
+    --hero-scrim: radial-gradient(78% 52% at 50% 50%, rgba(250, 247, 242, 0.84) 0%, rgba(250, 247, 242, 0.52) 58%, rgba(250, 247, 242, 0.06) 100%);
 
     /* The artwork palette stays dark in light mode: the SVG line work is
        off-white and would disappear on a white card. */
@@ -242,7 +260,7 @@ body {
   transform: translate(-50%, -50%);
   width: 150vw;
   height: 150vh;
-  background: radial-gradient(circle at center, rgba(10, 132, 255, 0.05) 0%, transparent 60%);
+  background: radial-gradient(circle at center, rgba(252, 209, 22, 0.07) 0%, transparent 62%);
   z-index: 1;
   pointer-events: none;
   animation: pulse-glow 10s ease-in-out infinite alternate;

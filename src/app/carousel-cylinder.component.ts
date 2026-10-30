@@ -30,12 +30,21 @@ const ITEMS_PER_PAGE = 16;
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, IconComponent, ProductModalComponent, CheckoutDrawerComponent, SidebarMenuComponent, LoginModalComponent, LocationsSectionComponent, TermsSectionComponent, HistorySectionComponent, TopHeaderComponent, HeroSectionComponent, Carousel3dComponent, SectorSwitcherComponent],
   template: `
-    <div class="w-full min-h-screen bg-[var(--bg-main)] text-[var(--text-sec)] font-sans overflow-x-hidden relative">
-      
-      <!-- Fixed Background Image (Wireframe) -->
+    <div class="w-full min-h-screen text-[var(--text-sec)] font-sans overflow-x-hidden relative">
+
+      <!-- Restaurant photo behind every screen. The scrim is lighter in the
+           middle so the room stays visible while text keeps its contrast. -->
       <div class="fixed inset-0 w-full h-full z-0 pointer-events-none bg-[var(--bg-main)]">
-        <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-[var(--bg-main)]/80 via-transparent to-[var(--bg-main)]/90"></div>
+        @if (heroPhoto(); as photo) {
+          <img [src]="photo"
+               alt=""
+               aria-hidden="true"
+               class="absolute inset-0 w-full h-full object-cover object-center" />
+          <div class="absolute inset-0 photo-veil"></div>
+        } @else {
+          <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
+          <div class="absolute inset-0 bg-gradient-to-b from-[var(--bg-main)]/80 via-transparent to-[var(--bg-main)]/90"></div>
+        }
       </div>
 
       <!-- HERO SECTION -->
@@ -55,6 +64,8 @@ const ITEMS_PER_PAGE = 16;
         
         <!-- Sensory Glow -->
         <div class="catalog-glow absolute inset-0 pointer-events-none z-0"></div>
+        <!-- Fade at the bottom so the pager and hint stay readable over the photo. -->
+        <div class="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[var(--bg-main)]/90 via-[var(--bg-main)]/45 to-transparent pointer-events-none z-0"></div>
         
         <!-- FIXED TOP HEADER -->
         <div class="flex-none w-full pt-safe z-[200]">
@@ -154,7 +165,7 @@ const ITEMS_PER_PAGE = 16;
                      capped and centered on tablets and desktops. -->
                 <div class="flex flex-wrap justify-center gap-2 pb-24 w-full max-w-5xl mx-auto">
                   @for (item of page; track item.id) {
-                    <div class="bg-[var(--text-main)]/5 border border-[var(--border-main)] rounded-xl p-2 flex flex-col items-center cursor-pointer hover:bg-[var(--text-main)]/10 transition-colors active:scale-95 min-w-0 grow-0 shrink-0 basis-[calc(50%_-_0.25rem)] md:basis-[calc(25%_-_0.375rem)]"
+                    <div class="bg-[var(--bg-surface)]/72 backdrop-blur-md border border-[var(--border-main)] rounded-xl p-2 flex flex-col items-center cursor-pointer hover:bg-[var(--bg-hover)]/85 transition-colors active:scale-95 min-w-0 grow-0 shrink-0 basis-[calc(50%_-_0.25rem)] md:basis-[calc(25%_-_0.375rem)]"
                          role="button"
                          tabindex="0"
                          [attr.data-catalog-item]="item.id"
@@ -357,6 +368,9 @@ export class CarouselCylinderComponent {
 
   appMode = signal<'intro' | 'catalog'>('intro');
   activeBox = signal<PanelId>(null);
+
+  /** Photograph used as the app-wide background (falls back to no photo). */
+  readonly heroPhoto = computed(() => this.site.content().hero.background ?? null);
 
   enterCatalog() {
     this.appMode.set('catalog');

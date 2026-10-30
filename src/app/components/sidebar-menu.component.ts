@@ -29,7 +29,7 @@ import { PanelId } from '../models/panel';
            aria-label="Cerrar navegación"></div>
 
       <!-- Sidebar content -->
-      <div class="relative w-80 max-w-[80vw] h-full bg-[var(--bg-surface)] border-r border-[var(--border-main)] shadow-2xl flex flex-col animate-slide-in-left"
+      <div class="relative w-80 max-w-[80vw] h-full bg-[var(--bg-surface)]/92 backdrop-blur-xl border-r border-[var(--border-main)] shadow-2xl flex flex-col animate-slide-in-left"
            role="dialog"
            aria-modal="true"
            aria-label="Navegación">
