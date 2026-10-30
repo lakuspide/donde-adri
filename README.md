@@ -18,6 +18,8 @@ PWA creada desde [`lakuspide/pwa-template`](https://github.com/lakuspide/pwa-tem
 
 Los precios salen de la carta facilitada por el restaurante. Hamburguesa, perro caliente, desgranado y 1/4 Voll-Damm quedan como «Disponible bajo consulta» hasta confirmar su precio: esos artículos no se pueden añadir al carrito.
 
+El carrito sirve para preparar la lista: al confirmar, la web muestra el resumen y un botón de llamada. El pedido se cierra por teléfono, no se envía nada desde el navegador.
+
 ## Arte provisional
 
 El logo y las fotos reales todavía no están en el repositorio. Mientras llegan:

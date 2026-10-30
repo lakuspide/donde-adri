@@ -132,14 +132,13 @@ describe('CarouselCylinderComponent', () => {
     }
   });
 
-  it('clears the cart once the order is confirmed', () => {
+  it('keeps the cart while the visitor is ordering by phone', () => {
     cart.addItem(
       { id: 'A', name: 'Item A', price: 10, description: 'd', image: 'images/catalog-1.svg' },
       2,
     );
 
-    component.onOrderConfirmed();
-
-    expect(cart.items().length).toBe(0);
+    expect(cart.items().length).toBe(1);
+    expect(cart.totalPrice()).toBe(20);
   });
 });

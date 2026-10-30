@@ -320,7 +320,30 @@ const MENU: SitePreset = {
       instagram: 'https://www.instagram.com/dondeadri1/',
       tiktok: 'https://www.tiktok.com/@dondeadri1',
     },
-    terms: standardTerms('Donde Adri', 'octubre de 2026'),
+    terms: {
+      title: 'Términos y condiciones',
+      intro:
+        'Estos términos se aplican al uso de esta carta digital y a los pedidos que se acuerdan por teléfono con Donde Adri.',
+      sections: [
+        {
+          heading: 'Carta y precios',
+          body: 'La carta recoge los platos y bebidas habituales. Los precios incluyen impuestos y pueden cambiar sin previo aviso; los artículos marcados como «Disponible bajo consulta» se confirman en el local o por teléfono. La disponibilidad depende del día y de la elaboración del momento.',
+        },
+        {
+          heading: 'Pedidos',
+          body: 'Esta aplicación sirve para consultar la carta y preparar tu pedido. El pedido no se envía desde la web: se confirma llamando al +34 625 31 37 79, donde se acuerdan la recogida, el importe final y la forma de pago.',
+        },
+        {
+          heading: 'Alérgenos e intolerancias',
+          body: 'Nuestros platos se preparan en una cocina donde se manipulan cereales con gluten, huevo, leche, frutos secos, pescado, soja y sésamo. Si tienes alguna alergia o intolerancia, dínoslo al hacer el pedido y te indicaremos qué opciones encajan con tu caso.',
+        },
+        {
+          heading: 'Privacidad',
+          body: 'No pedimos datos personales para consultar la carta. El carrito se guarda solo en tu navegador y puedes vaciarlo cuando quieras. Si nos llamas, tus datos se usan únicamente para atender el pedido.',
+        },
+      ],
+      updated: 'Última actualización: octubre de 2026',
+    },
   },
   catalog: catalog('carta', [
     {

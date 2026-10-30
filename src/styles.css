@@ -81,6 +81,8 @@
     --accent-dark: #0a84ff;
     --accent-light: #007aff;
     --color-accent: var(--accent-dark);
+    /* Text/icon colour that stays legible on top of the accent. */
+    --color-on-accent: #1a120c;
   }
 
   .light-theme {
@@ -97,6 +99,7 @@
     --text-dim: #a8927c;
 
     --color-accent: var(--accent-light);
+    --color-on-accent: #ffffff;
 
     /* The artwork palette stays dark in light mode: the SVG line work is
        off-white and would disappear on a white card. */

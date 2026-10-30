@@ -285,11 +285,7 @@ const ITEMS_PER_PAGE = 16;
     <!-- Checkout Overlay (System Log) -->
     @defer (when showCheckout() && site.features().checkout) {
       @if (showCheckout() && site.features().checkout) {
-        <app-checkout-drawer 
-          (closeModal)="closeCheckout()"
-          (requestLogin)="openLoginModal()"
-          (orderConfirmed)="onOrderConfirmed()">
-        </app-checkout-drawer>
+        <app-checkout-drawer (closeModal)="closeCheckout()"></app-checkout-drawer>
       }
     }
 
@@ -715,9 +711,4 @@ export class CarouselCylinderComponent {
     this.showCheckout.set(false);
   }
 
-  onOrderConfirmed() {
-    // The drawer keeps its confirmation screen open until the visitor closes it
-    // (button or Escape); only the cart is reset here.
-    this.cartService.clearCart();
-  }
 }
