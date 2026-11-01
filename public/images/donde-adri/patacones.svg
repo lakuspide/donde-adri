@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Super Patacón">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0d0a08"/>
-      <stop offset="1" stop-color="#241910"/>
+      <stop offset="0" stop-color="#0a0a0a"/>
+      <stop offset="1" stop-color="#171717"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.5" cy="0.38" r="0.62">
-      <stop offset="0" stop-color="#e0a458" stop-opacity="0.28"/>
-      <stop offset="1" stop-color="#e0a458" stop-opacity="0"/>
+      <stop offset="0" stop-color="#fcd116" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#fcd116" stop-opacity="0"/>
     </radialGradient>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
       <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
@@ -16,7 +16,7 @@
   <rect width="800" height="800" fill="url(#grid)"/>
   <rect width="800" height="800" fill="url(#glow)"/>
   <g transform="translate(400 400) scale(0.9) translate(-400 -400)">
-    <g fill="none" stroke="#f7ead6" stroke-opacity="0.92" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke="#ffffff" stroke-opacity="0.92" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
       <ellipse cx="400" cy="450" rx="200" ry="125"/>
       <ellipse cx="400" cy="430" rx="155" ry="92" opacity=".55"/>
       <circle cx="335" cy="390" r="38"/>
@@ -24,11 +24,11 @@
       <circle cx="390" cy="340" r="26"/>
       <path d="M300 490c60 28 140 28 200 0" opacity=".4"/>
     </g>
-    <g fill="#e0a458" fill-opacity="0.92">
+    <g fill="#fcd116" fill-opacity="0.92">
       <ellipse cx="400" cy="430" rx="155" ry="92" opacity=".35"/>
       <circle cx="335" cy="390" r="38"/>
       <circle cx="430" cy="420" r="32"/>
-      <circle cx="335" cy="390" r="8" fill="#c8452f"/>
+      <circle cx="335" cy="390" r="8" fill="#ce1126"/>
     </g>
   </g>
 </svg>

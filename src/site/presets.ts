@@ -297,17 +297,31 @@ const MENU: SitePreset = {
       meta: 'Cocina colombiana · Terrassa · Para llevar',
       swipeHint: 'Desliza hacia arriba',
       enterLabel: 'Ver la carta',
-      background: 'images/donde-adri/fotos/interior.jpg',
+      background: 'images/donde-adri/fotos/interior-1440.webp',
     },
     promo: {
       label: 'Especialidad de la casa',
       detail: 'Bandeja paisa · 17,50 €',
-      image: 'images/donde-adri/fotos/bandeja-paisa.jpg',
+      image: 'images/donde-adri/fotos/bandeja-paisa-banner-960.webp',
     },
     about: {
       title: 'Sabor de hogar',
       lead: 'Cocina colombiana de todos los días, hecha al momento en Terrassa.',
-      photo: 'images/donde-adri/fotos/fachada.jpg',
+      photo: 'images/donde-adri/fotos/fachada-960.webp',
+      gallery: [
+        {
+          src: 'images/donde-adri/fotos/cazuela-mariscos-960.webp',
+          alt: 'Cazuela de mariscos',
+        },
+        {
+          src: 'images/donde-adri/fotos/sancocho-960.webp',
+          alt: 'Sancocho de costilla con papa y mazorca',
+        },
+        {
+          src: 'images/donde-adri/fotos/bebida-frutas-960.webp',
+          alt: 'Bebida de frutos rojos de la casa',
+        },
+      ],
       paragraphs: [
         'En Donde Adri cocinamos como en casa: arepas de maíz, bandeja paisa, parrilladas, sobrebarriga y batidos naturales de fruta. Todo se prepara al momento, con recetas de siempre y producto fresco.',
         'Estamos en Carrer de Manresa, 1, local 1, en Terrassa. Ven a comer, a picar algo o a celebrar; también puedes pedir para recoger. Síguenos en Instagram y TikTok como @dondeadri1.',
@@ -443,32 +457,61 @@ const MENU: SitePreset = {
       name: "Sándwiches Qbano's",
       subtitle: 'Ternera, pollo o mixto',
       icon: 'lunch_dining',
-      image: 'images/donde-adri/sandwiches.svg',
+      image: 'images/donde-adri/fotos/sandwich-qbanos-960.webp',
       description: "Sándwiches Qbano's con pan crujiente y relleno al momento.",
       items: [
-        { name: 'Ternera', price: 11.5 },
-        { name: 'Pollo', price: 11.5 },
-        { name: 'Mixto +1', price: 11.5 },
+        {
+          name: 'Ternera',
+          price: 11.5,
+          image: 'images/donde-adri/fotos/sandwich-qbanos-960.webp',
+        },
+        {
+          name: 'Pollo',
+          price: 11.5,
+          image: 'images/donde-adri/fotos/sandwich-qbanos-960.webp',
+        },
+        {
+          name: 'Mixto +1',
+          price: 11.5,
+          image: 'images/donde-adri/fotos/sandwich-qbanos-960.webp',
+        },
       ],
     },
     {
       name: 'Super Patacón',
       subtitle: 'Con relleno a elegir',
       icon: 'tapas',
-      image: 'images/donde-adri/patacones.svg',
+      image: 'images/donde-adri/fotos/super-patacon-960.webp',
       description: 'Patacón grande y crujiente con el relleno que elijas. Precio aproximado.',
       items: [
-        { name: 'Ternera', price: 13 },
-        { name: 'Pollo', price: 13 },
-        { name: 'Mixto +1', price: 13 },
-        { name: 'Chorizo', price: 13 },
+        {
+          name: 'Ternera',
+          price: 13,
+          image: 'images/donde-adri/fotos/super-patacon-960.webp',
+        },
+        {
+          name: 'Pollo',
+          price: 13,
+          image: 'images/donde-adri/fotos/super-patacon-960.webp',
+        },
+        {
+          name: 'Mixto +1',
+          price: 13,
+          image: 'images/donde-adri/fotos/super-patacon-960.webp',
+        },
+        {
+          name: 'Chorizo',
+          price: 13,
+          image: 'images/donde-adri/fotos/super-patacon-960.webp',
+        },
       ],
     },
     {
       name: 'Comida rápida',
       subtitle: 'Hamburguesa, perro y desgranado',
       icon: 'fastfood',
-      image: 'images/donde-adri/comida-rapida.svg',
+      image: 'images/donde-adri/fotos/hamburguesa-960.webp',
+      itemImage: 'images/donde-adri/comida-rapida.svg',
       description: 'Comida rápida de la casa, preparada al momento.',
       items: [
         {
@@ -476,6 +519,7 @@ const MENU: SitePreset = {
           price: null,
           description:
             'Pan, carne, bacon, cebolla, salsa de piña, patatas trituradas, queso, lechuga, tomate y salsas.',
+          image: 'images/donde-adri/fotos/hamburguesa-960.webp',
         },
         {
           name: 'Perro caliente',
@@ -495,7 +539,8 @@ const MENU: SitePreset = {
       name: 'Parrillada y picada',
       subtitle: 'Para compartir',
       icon: 'outdoor_grill',
-      image: 'images/donde-adri/parrillada.svg',
+      image: 'images/donde-adri/fotos/carne-asada-960.webp',
+      itemImage: 'images/donde-adri/parrillada.svg',
       description: 'Parrillada y picada para compartir, con arepa, patacón y ensalada.',
       items: [
         {
@@ -503,6 +548,7 @@ const MENU: SitePreset = {
           price: 24,
           description:
             'Costilla ahumada, chorizo, churrasco, pollo, cerdo, ternera, arepa, papa y ensalada.',
+          image: 'images/donde-adri/fotos/carne-asada-960.webp',
         },
         {
           name: 'Picada',
@@ -541,7 +587,7 @@ const MENU: SitePreset = {
       name: 'Platos típicos',
       subtitle: 'Cocina colombiana',
       icon: 'restaurant',
-      image: 'images/donde-adri/fotos/bandeja-paisa.jpg',
+      image: 'images/donde-adri/fotos/bandeja-paisa-960.webp',
       itemImage: 'images/donde-adri/platos-tipicos.svg',
       description: 'Platos de siempre, con arroz, patacón y ensalada.',
       items: [
@@ -556,14 +602,14 @@ const MENU: SitePreset = {
           price: 16,
           description:
             'Dorada frita acompañada de arroz blanco, patacón y ensalada.',
-          image: 'images/donde-adri/fotos/dorada-frita.jpg',
+          image: 'images/donde-adri/fotos/dorada-frita-960.webp',
         },
         {
           name: 'Bandeja paisa',
           price: 17.5,
           description:
             'Frijoles, arroz blanco, chicharrón, carne molida, huevo frito, chorizo, patacón, aguacate y arepa.',
-          image: 'images/donde-adri/fotos/bandeja-paisa.jpg',
+          image: 'images/donde-adri/fotos/bandeja-paisa-960.webp',
         },
         {
           name: 'Chuletas de cerdo',
@@ -616,14 +662,27 @@ const MENU: SitePreset = {
       name: 'Aperitivos',
       subtitle: 'Para picar',
       icon: 'tapas',
-      image: 'images/donde-adri/aperitivos.svg',
+      image: 'images/donde-adri/fotos/empanadas-960.webp',
+      itemImage: 'images/donde-adri/aperitivos.svg',
       description: 'Para picar antes o mientras llega la comida.',
       items: [
-        { name: 'Empanada', price: 2.5 },
-        { name: 'Empanadas dominicanas', price: 3 },
+        {
+          name: 'Empanada',
+          price: 2.5,
+          image: 'images/donde-adri/fotos/empanadas-960.webp',
+        },
+        {
+          name: 'Empanadas dominicanas',
+          price: 3,
+          image: 'images/donde-adri/fotos/empanadas-960.webp',
+        },
         { name: 'Salchipapas', price: 7.5 },
         { name: 'Salchicriolla', price: 9.5 },
-        { name: 'Alitas', price: 8.5 },
+        {
+          name: 'Alitas',
+          price: 8.5,
+          image: 'images/donde-adri/fotos/alitas-960.webp',
+        },
         { name: 'Bofe', price: 8.5 },
       ],
     },

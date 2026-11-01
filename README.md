@@ -26,13 +26,25 @@ La identidad sale del rótulo del local: fondo negro, letras script blancas, «B
 
 - **Paleta:** negro `#0a0a0a`, blanco `#ffffff`, amarillo `#fcd116`, azul `#003893`, rojo `#ce1126`.
 - **Letra del rótulo:** [Kaushan Script](https://fonts.google.com/specimen/Kaushan+Script) (SIL Open Font License), vectorizada en los SVG para que no dependa de fuentes externas.
-- **Piezas:** `public/images/sectors/donde-adri.svg` (emblema de la portada), `public/images/donde-adri/wordmark.svg` (logotipo), `public/icons/*` y `public/favicon.ico` (monograma DA con la bandera), `public/images/donde-adri/og-card.png` (vista previa al compartir).
+- **Piezas:** `public/images/sectors/donde-adri.svg` (emblema de la portada), `public/images/donde-adri/wordmark.svg` (logotipo), `public/icons/*` y `public/favicon.ico` (monograma DA con la bandera), `public/images/donde-adri/og-card.jpg` (vista previa al compartir).
 
 ## Fotografías
 
-Las cuatro primeras fotos reales salen de la ficha de Google del restaurante y están en `public/images/donde-adri/fotos/`: fachada, bandeja paisa, dorada frita e interior. La fachada se usa en «Sobre nosotros», el interior como fondo de la portada y la bandeja en la tarjeta de especialidad.
+Las fotos reales están en `fotos-originales/` (fuera de `public/`, así no se despliegan) y se publican ya optimizadas en `public/images/donde-adri/fotos/`:
 
-El resto de categorías siguen con ilustraciones provisionales en `public/images/donde-adri/*.svg`. Para cambiar una categoría por fotos reales basta añadir los `.jpg` a `fotos/` y apuntar `image` (categoría) o `image` de cada artículo en `src/site/presets.ts`.
+- **Local:** fachada (Google) e interior, que hace de fondo fijo en toda la app.
+- **Platos:** bandeja paisa, dorada frita, carne asada, hamburguesa, sándwiches Qbano's, super patacón, alitas, empanadas, cazuela de mariscos y sancocho.
+- **Bebidas:** bebida de frutos rojos, usada en la galería de «Sobre nosotros».
+
+Cada foto se publica en WebP a 480, 960 y 1440 px de ancho. Las plantillas usan `photoSrcset()` para que el móvil descargue la versión pequeña y solo las imágenes visibles se carguen (`loading="lazy"`); el fondo de la portada se precarga y viaja en la primera petición.
+
+Para rehacer las versiones optimizadas después de añadir o cambiar un original:
+
+```bash
+npm run fotos
+```
+
+El script recorta las fotos que traen texto de anuncio y escribe los `.webp` en `public/images/donde-adri/fotos/`. Para usar una foto nueva en una categoría o en un plato, apunta su `image` en `src/site/presets.ts` al archivo `-960.webp` correspondiente.
 
 ## Desarrollo
 

@@ -1,0 +1,96 @@
+/**
+ * Normaliza y comprime las fotos del local.
+ *
+ * Los originales viven en `fotos-originales/` (fuera de `public/`, así no se
+ * despliegan). Este script genera WebP a varios anchos en
+ * `public/images/donde-adri/fotos/`, con recorte opcional para quitar los
+ * rótulos publicitarios que traen algunas imágenes.
+ *
+ * Uso: `npm run fotos`
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import sharp from 'sharp';
+
+const root = path.resolve(import.meta.dirname, '..');
+const source = path.join(root, 'fotos-originales');
+const target = path.join(root, 'public/images/donde-adri/fotos');
+
+/**
+ * `crop` recorta antes de escalar: [izquierda, superior, ancho, alto] en
+ * píxeles del original. Las fotos con texto de anuncio se recortan a la
+ * comida para que no compitan con el texto de la interfaz.
+ */
+const photos = [
+  { file: 'fachada.jpg', out: 'fachada', widths: [480, 640, 960, 1440] },
+  { file: 'interior.jpg', out: 'interior', widths: [480, 640, 960, 1440] },
+  { file: 'bandeja-paisa.jpg', out: 'bandeja-paisa', widths: [480, 640, 960] },
+  {
+    // Wide crop for the home promo banner: the plate, not the beans pot.
+    file: 'bandeja-paisa.jpg',
+    out: 'bandeja-paisa-banner',
+    widths: [480, 640, 960],
+    crop: [60, 720, 1030, 560],
+  },
+  { file: 'dorada-frita.jpg', out: 'dorada-frita', widths: [480, 640, 960] },
+  { file: 'carne-asada.jpg', out: 'carne-asada', widths: [480, 640, 960] },
+  { file: 'hamburguesa.jpg', out: 'hamburguesa', widths: [480, 640, 960] },
+  { file: 'sandwich-qbanos.jpg', out: 'sandwich-qbanos', widths: [480, 640, 960] },
+  { file: 'super-patacon.jpg', out: 'super-patacon', widths: [480, 640, 960] },
+  { file: 'alitas.jpg', out: 'alitas', widths: [480, 640, 960] },
+  {
+    file: 'empanadas.jpg',
+    out: 'empanadas',
+    widths: [480, 640, 960],
+    crop: [60, 20, 1190, 840],
+  },
+  {
+    file: 'cazuela-mariscos.jpg',
+    out: 'cazuela-mariscos',
+    widths: [480, 640, 960],
+    crop: [70, 460, 1080, 600],
+  },
+  {
+    file: 'sancocho.jpg',
+    out: 'sancocho',
+    widths: [480, 640, 960],
+    crop: [0, 800, 1066, 800],
+  },
+  { file: 'bebida-frutas.jpg', out: 'bebida-frutas', widths: [480, 640, 960] },
+];
+
+fs.mkdirSync(target, { recursive: true });
+
+let total = 0;
+for (const photo of photos) {
+  const input = path.join(source, photo.file);
+  if (!fs.existsSync(input)) {
+    console.warn(`Falta ${photo.file}, se omite.`);
+    continue;
+  }
+
+  for (const width of photo.widths) {
+    let pipeline = sharp(input).rotate();
+    if (photo.crop) {
+      const [left, top, cropWidth, cropHeight] = photo.crop;
+      pipeline = pipeline.extract({
+        left,
+        top,
+        width: cropWidth,
+        height: cropHeight,
+      });
+    }
+
+    const name = `${photo.out}-${width}.webp`;
+    const output = path.join(target, name);
+    const info = await pipeline
+      .resize({ width, withoutEnlargement: true })
+      .webp({ quality: 72, effort: 6, smartSubsample: true })
+      .toFile(output);
+
+    total += info.size;
+    console.log(`${name.padEnd(32)} ${(info.size / 1024).toFixed(1)} kB`);
+  }
+}
+
+console.log(`\n${(total / 1024).toFixed(0)} kB en total.`);

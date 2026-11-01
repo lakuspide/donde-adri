@@ -11,7 +11,8 @@
     "watch": "ng build --watch --configuration development",
     "preview": "npx --yes http-server dist/app/browser -p 4200 -c-1",
     "test": "ng test",
-    "lint": "ng lint"
+    "lint": "ng lint",
+    "fotos": "node scripts/build-photos.mjs"
   },
   "dependencies": {
     "@angular/common": "^21.0.0",
@@ -37,6 +38,7 @@
     "eslint": "^9.39.1",
     "jsdom": "^27.0.0",
     "postcss": "^8.5.3",
+    "sharp": "^0.35.5",
     "tailwindcss": "^4.1.12",
     "typescript": "~5.9.2",
     "typescript-eslint": "8.47.0",

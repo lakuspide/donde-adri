@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { PanelId } from '../models/panel';
 import { SiteService } from '../services/site.service';
 import { IconComponent } from '../shared/icon.component';
+import { photoSrcset } from '../shared/photo';
 
 /**
  * About / promo section.
@@ -23,7 +24,14 @@ import { IconComponent } from '../shared/icon.component';
           @if (promoImage(); as photo) {
             <!-- A photo card keeps its own dark scrim in both themes, like the
                  sign: white lettering on black always reads. -->
-            <img [src]="photo" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-[50%_38%] opacity-80 transition-opacity duration-500 group-hover:opacity-95" />
+            <img [src]="photo"
+                 [attr.srcset]="srcset(photo)"
+                 sizes="(min-width: 768px) 448px, 72vw"
+                 alt=""
+                 aria-hidden="true"
+                 loading="lazy"
+                 decoding="async"
+                 class="absolute inset-0 w-full h-full object-cover object-[50%_38%] opacity-80 transition-opacity duration-500 group-hover:opacity-95" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/25"></div>
           } @else {
             <div class="absolute inset-0 bg-[var(--bg-surface)] opacity-40 group-hover:opacity-50 transition-opacity"></div>
@@ -55,8 +63,11 @@ import { IconComponent } from '../shared/icon.component';
           <div class="w-full max-w-md bg-[var(--bg-surface)]/85 backdrop-blur-md border border-[var(--border-main)] rounded-[2.5rem] p-8 shadow-2xl mt-8">
             @if (site.content().about.photo; as photo) {
               <img [src]="photo"
+                   [attr.srcset]="srcset(photo)"
+                   sizes="(min-width: 768px) 448px, 72vw"
                    alt="Fachada de Donde Adri"
                    loading="lazy"
+                   decoding="async"
                    class="w-full h-44 object-cover rounded-[1.75rem] border border-[var(--border-main)] mb-8" />
             }
             <h2 class="font-montserrat font-black text-2xl text-[var(--text-main)] mb-8 text-center drop-shadow-md">{{ site.content().about.title }}</h2>
@@ -64,6 +75,20 @@ import { IconComponent } from '../shared/icon.component';
               <p class="italic text-xl text-[var(--text-muted)] mb-8 text-center border-b border-[var(--border-main)] pb-6">{{ site.content().about.lead }}</p>
               @for (paragraph of site.content().about.paragraphs; track $index) {
                 <p>{{ paragraph }}</p>
+              }
+
+              @if (gallery().length) {
+                <div class="grid grid-cols-3 gap-2 pt-2">
+                  @for (item of gallery(); track item.src) {
+                    <img [src]="item.src"
+                         [attr.srcset]="srcset(item.src)"
+                         sizes="(min-width: 768px) 144px, 30vw"
+                         [alt]="item.alt"
+                         loading="lazy"
+                         decoding="async"
+                         class="w-full aspect-square object-cover rounded-xl border border-[var(--border-main)]" />
+                  }
+                </div>
               }
 
               @if (promoEnabled()) {
@@ -114,6 +139,12 @@ export class HistorySectionComponent {
   readonly promoImage = computed(() =>
     this.promoEnabled() ? (this.site.content().promo.image ?? null) : null,
   );
+
+  /** Extra photographs shown inside the about panel. */
+  readonly gallery = computed(() => this.site.content().about.gallery ?? []);
+
+  /** Responsive variants for the generated photographs. */
+  readonly srcset = photoSrcset;
   readonly emailHref = computed(() => this.site.contactLink('email'));
   readonly phoneHref = computed(() => this.site.contactLink('phone'));
 

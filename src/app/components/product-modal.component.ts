@@ -14,6 +14,7 @@ import { SiteService } from '../services/site.service';
 import { createParticleExplosion } from '../shared/particle-effect';
 import { IconComponent } from '../shared/icon.component';
 import { PricePipe } from '../shared/price.pipe';
+import { photoSrcset } from '../shared/photo';
 
 /**
  * Item detail.
@@ -40,7 +41,15 @@ import { PricePipe } from '../shared/price.pipe';
       <!-- Full Screen Background Image. A real photograph is shown bright,
            with a softer scrim; the line illustrations stay dimmed. -->
       <div class="absolute inset-0 w-full h-full bg-[var(--bg-main)]">
-         <img [src]="product()?.image" alt="" class="absolute inset-0 w-full h-full object-cover" [class.opacity-90]="hasPhoto()" [class.opacity-40]="!hasPhoto()" referrerpolicy="no-referrer" />
+         <img [src]="product()?.image"
+              [attr.srcset]="srcset(product()?.image)"
+              sizes="100vw"
+              alt=""
+              decoding="async"
+              class="absolute inset-0 w-full h-full object-cover"
+              [class.opacity-90]="hasPhoto()"
+              [class.opacity-40]="!hasPhoto()"
+              referrerpolicy="no-referrer" />
          @if (hasPhoto()) {
            <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg-main)] via-[var(--bg-main)]/35 to-[var(--bg-main)]/15"></div>
          } @else {
@@ -141,6 +150,9 @@ export class ProductModalComponent {
   readonly showPrice = computed(
     () => this.site.features().prices && this.product()?.price != null,
   );
+  /** Responsive variants for the generated photographs. */
+  readonly srcset = photoSrcset;
+
   /** True when the item shows a photograph instead of the line artwork. */
   readonly hasPhoto = computed(() =>
     /\.(jpe?g|png|webp|avif)$/i.test(this.product()?.image ?? ''),

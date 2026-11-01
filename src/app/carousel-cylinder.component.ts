@@ -14,6 +14,7 @@ import { TermsSectionComponent } from './components/terms-section.component';
 import { HistorySectionComponent } from './components/history-section.component';
 import { TopHeaderComponent } from './components/top-header.component';
 import { HeroSectionComponent } from './components/hero-section.component';
+import { photoSrcset } from './shared/photo';
 import { SectorSwitcherComponent } from './components/sector-switcher.component';
 import { Carousel3dComponent, DisplayCard } from './components/carousel-3d.component';
 import { PwaUpdateService } from './services/pwa-update.service';
@@ -37,8 +38,12 @@ const ITEMS_PER_PAGE = 16;
       <div class="fixed inset-0 w-full h-full z-0 pointer-events-none bg-[var(--bg-main)]">
         @if (heroPhoto(); as photo) {
           <img [src]="photo"
+               [attr.srcset]="srcset(photo)"
+               sizes="100vw"
                alt=""
                aria-hidden="true"
+               fetchpriority="high"
+               decoding="async"
                class="absolute inset-0 w-full h-full object-cover object-center" />
           <div class="absolute inset-0 photo-veil"></div>
         } @else {
@@ -173,7 +178,14 @@ const ITEMS_PER_PAGE = 16;
                          (click)="onCardSelect(item)"
                          (keydown.enter)="onCardSelect(item)">
                       <div class="w-full aspect-[4/3] bg-[var(--art-surface)] rounded-lg mb-1.5 overflow-hidden relative border border-[var(--art-border)]">
-                         <img [src]="item.image" [alt]="item.title" draggable="false" class="absolute inset-0 w-full h-full object-cover">
+                         <img [src]="item.image"
+                              [attr.srcset]="srcset(item.image)"
+                              sizes="(min-width: 768px) 25vw, 46vw"
+                              [alt]="item.title"
+                              loading="lazy"
+                              decoding="async"
+                              draggable="false"
+                              class="absolute inset-0 w-full h-full object-cover">
                       </div>
                       <span class="text-xs font-bold text-center text-[var(--text-sec)] line-clamp-2 leading-tight w-full">{{item.title}}</span>
                       <span class="text-[10px] text-[var(--text-muted)] mt-1">{{item.price}}</span>
@@ -371,6 +383,9 @@ export class CarouselCylinderComponent {
 
   /** Photograph used as the app-wide background (falls back to no photo). */
   readonly heroPhoto = computed(() => this.site.content().hero.background ?? null);
+
+  /** Responsive variants for the generated photographs. */
+  readonly srcset = photoSrcset;
 
   enterCatalog() {
     this.appMode.set('catalog');

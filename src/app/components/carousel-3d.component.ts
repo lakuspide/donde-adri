@@ -8,6 +8,7 @@ import {
   frontIndex,
 } from '../shared/carousel-layout';
 import { CatalogCategory, CatalogItem } from '../models/catalog';
+import { photoSrcset } from '../shared/photo';
 
 export interface DisplayCard {
   id: string;
@@ -75,9 +76,16 @@ export interface DisplayCard {
               <!-- Subtle Glow on Card -->
               <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[var(--text-dim)]/5 to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-700"></div>
               
-              <!-- Background Image -->
-              @if (card.image) {
-                <img [src]="card.image" alt="" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 opacity-100"
+              <!-- Background Image. Far cards are nearly transparent, so their
+                   photograph is only mounted when they get close to the front. -->
+              @if (card.image && isNear(i)) {
+                <img [src]="card.image"
+                     [attr.srcset]="srcset(card.image)"
+                     sizes="(min-width: 768px) 420px, 72vw"
+                     alt=""
+                     loading="lazy"
+                     decoding="async"
+                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 opacity-100"
                      [ngClass]="{'scale-110': cardStyles()[i]?.isFront, 'scale-100 opacity-65': !cardStyles()[i]?.isFront}"
                      referrerpolicy="no-referrer" />
                 <!-- Dark Gradient Overlay for text readability -->
@@ -155,6 +163,9 @@ export interface DisplayCard {
   `
 })
 export class Carousel3dComponent {
+  /** Responsive variants for the generated photographs. */
+  readonly srcset = photoSrcset;
+
   cards = input.required<DisplayCard[]>();
   viewState = input<'categories' | 'items'>('categories');
   isTransitioning = input<boolean>(false);
@@ -180,6 +191,11 @@ export class Carousel3dComponent {
 
   getDiff(index: number, p: number, N: number): number {
     return cardDistance(index, p, N);
+  }
+
+  /** True for the cards close enough to the front to show their photograph. */
+  isNear(index: number): boolean {
+    return Math.abs(this.getDiff(index, this.progress(), this.cards().length)) <= 2;
   }
 
   cardStyles = computed(() => {

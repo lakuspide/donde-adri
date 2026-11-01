@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Comida rápida">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0d0a08"/>
-      <stop offset="1" stop-color="#241910"/>
+      <stop offset="0" stop-color="#0a0a0a"/>
+      <stop offset="1" stop-color="#171717"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.5" cy="0.38" r="0.62">
-      <stop offset="0" stop-color="#e0a458" stop-opacity="0.28"/>
-      <stop offset="1" stop-color="#e0a458" stop-opacity="0"/>
+      <stop offset="0" stop-color="#fcd116" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#fcd116" stop-opacity="0"/>
     </radialGradient>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
       <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
@@ -16,14 +16,14 @@
   <rect width="800" height="800" fill="url(#grid)"/>
   <rect width="800" height="800" fill="url(#glow)"/>
   <g transform="translate(400 400) scale(0.9) translate(-400 -400)">
-    <g fill="none" stroke="#f7ead6" stroke-opacity="0.92" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke="#ffffff" stroke-opacity="0.92" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
       <path d="M255 430c0-105 65-165 145-165s145 60 145 165Z"/>
       <path d="M245 430h310"/>
       <path d="M265 465h270"/>
       <path d="M280 500h240"/>
       <path d="M300 385c20-18 40 18 60 0s40 18 60 0 40 18 60 0" opacity=".45"/>
     </g>
-    <g fill="#e0a458" fill-opacity="0.92">
+    <g fill="#fcd116" fill-opacity="0.92">
       <path d="M270 440h260l-16 24H286Z" opacity=".8"/>
       <path d="M275 470h250v18H275Z" opacity=".6"/>
       <circle cx="335" cy="350" r="7"/>

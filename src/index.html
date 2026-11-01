@@ -21,7 +21,7 @@
       content="Arepas, bandeja paisa, parrilladas y batidos naturales, con sabor de hogar. Carta, precios y pedidos para recoger."
     />
     <meta property="og:url" content="https://dondeadri.lakuspide.cloud/" />
-    <meta property="og:image" content="https://dondeadri.lakuspide.cloud/images/donde-adri/og-card.png" />
+    <meta property="og:image" content="https://dondeadri.lakuspide.cloud/images/donde-adri/og-card.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Donde Adri, cocina colombiana en Terrassa" />
@@ -32,7 +32,7 @@
       name="twitter:description"
       content="Arepas, bandeja paisa, parrilladas y batidos naturales, con sabor de hogar."
     />
-    <meta name="twitter:image" content="https://dondeadri.lakuspide.cloud/images/donde-adri/og-card.png" />
+    <meta name="twitter:image" content="https://dondeadri.lakuspide.cloud/images/donde-adri/og-card.jpg" />
 
     <!-- Theme colour is kept in sync with the app theme by ThemeService. -->
     <meta name="theme-color" content="#0a0a0a" />
@@ -48,6 +48,17 @@
     <link rel="apple-touch-icon" href="icons/icon-192x192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
 
+    <!-- The room photo is the first paint of the app; fetch it with the shell
+         instead of waiting for the component to mount. -->
+    <link
+      rel="preload"
+      as="image"
+      href="images/donde-adri/fotos/interior-960.webp"
+      imagesrcset="images/donde-adri/fotos/interior-480.webp 480w, images/donde-adri/fotos/interior-960.webp 960w, images/donde-adri/fotos/interior-1440.webp 1440w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+
     <!-- Structured data so Google can show the address, hours and socials. -->
     <script type="application/ld+json">
       {
@@ -56,7 +67,7 @@
         "name": "Donde Adri",
         "description": "Bar restaurante de cocina colombiana en Terrassa. Arepas, bandeja paisa, parrilladas y batidos naturales.",
         "url": "https://dondeadri.lakuspide.cloud/",
-        "image": "https://dondeadri.lakuspide.cloud/images/donde-adri/og-card.png",
+        "image": "https://dondeadri.lakuspide.cloud/images/donde-adri/og-card.jpg",
         "telephone": "+34625313779",
         "priceRange": "€€",
         "servesCuisine": ["Colombiana", "Latinoamericana"],

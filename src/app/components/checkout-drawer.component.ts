@@ -12,6 +12,7 @@ import { CartItem } from '../models/catalog';
 import { IconComponent } from '../shared/icon.component';
 import { PricePipe } from '../shared/price.pipe';
 import { SiteService } from '../services/site.service';
+import { photoSrcset } from '../shared/photo';
 
 @Component({
   selector: 'app-checkout-drawer',
@@ -48,7 +49,14 @@ import { SiteService } from '../services/site.service';
                 <div class="relative flex items-center p-4 rounded-2xl border border-[var(--border-main)] overflow-hidden min-h-[120px]">
                   <!-- Background Image with Gradient Overlay -->
                   <div class="absolute inset-0 w-full h-full bg-black">
-                    <img [src]="item.image" class="absolute inset-0 w-full h-full object-cover opacity-50" alt="" referrerpolicy="no-referrer">
+                    <img [src]="item.image"
+                         [attr.srcset]="srcset(item.image)"
+                         sizes="(min-width: 768px) 448px, 100vw"
+                         class="absolute inset-0 w-full h-full object-cover opacity-50"
+                         alt=""
+                         loading="lazy"
+                         decoding="async"
+                         referrerpolicy="no-referrer">
                     <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-black/90"></div>
                   </div>
                   
@@ -191,6 +199,9 @@ import { SiteService } from '../services/site.service';
   `
 })
 export class CheckoutDrawerComponent {
+
+  /** Responsive variants for the generated photographs. */
+  readonly srcset = photoSrcset;
   cartService = inject(CartService);
   readonly site = inject(SiteService);
 

@@ -97,12 +97,20 @@ export interface SitePromo {
   image?: string;
 }
 
+export interface SiteAboutPhoto {
+  /** Image path, relative to `public/`. */
+  src: string;
+  alt: string;
+}
+
 export interface SiteAbout {
   title: string;
   lead: string;
   paragraphs: string[];
   /** Optional photograph shown at the top of the panel, relative to `public/`. */
   photo?: string;
+  /** Optional extra photographs shown as a strip inside the panel. */
+  gallery?: SiteAboutPhoto[];
 }
 
 export interface SiteLocation {
