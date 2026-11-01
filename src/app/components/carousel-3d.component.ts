@@ -61,7 +61,7 @@ export interface DisplayCard {
                [style.pointer-events]="cardStyles()[i]?.opacity === 0 ? 'none' : 'auto'">
             
             <!-- Card -->
-            <div class="w-full h-full relative rounded-[24px] bg-[var(--art-surface)] border border-[var(--art-border)] flex flex-col items-center justify-end p-6 cursor-pointer overflow-hidden transition-all duration-500 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/50 shadow-2xl group/card"
+            <div class="w-full h-full relative rounded-[24px] bg-[var(--bg-surface)]/24 border border-white/20 flex flex-col items-center justify-end p-6 cursor-pointer overflow-hidden transition-all duration-500 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/50 shadow-2xl group/card"
                  role="button"
                  tabindex="0"
                  [attr.aria-label]="'Seleccionar ' + card.title"
@@ -78,7 +78,7 @@ export interface DisplayCard {
               
               <!-- Background Image. Far cards are nearly transparent, so their
                    photograph is only mounted when they get close to the front. -->
-              @if (card.image && isNear(i)) {
+              @if (card.image && srcset(card.image) && isNear(i)) {
                 <img [src]="card.image"
                      [attr.srcset]="srcset(card.image)"
                      sizes="(min-width: 768px) 420px, 72vw"
