@@ -57,6 +57,22 @@ const photos = [
     crop: [0, 800, 1066, 800],
   },
   { file: 'bebida-frutas.jpg', out: 'bebida-frutas', widths: [480, 640, 960] },
+  { file: 'mora.jpg', out: 'fruta-mora', widths: [480, 640, 960] },
+  { file: 'maracuya.jpg', out: 'fruta-maracuya', widths: [480, 640, 960] },
+  { file: 'guanabana.jpg', out: 'fruta-guanabana', widths: [480, 640, 960] },
+  { file: 'pina.jpg', out: 'fruta-pina', widths: [480, 640, 960] },
+  { file: 'guayaba.jpg', out: 'fruta-guayaba', widths: [480, 640, 960] },
+  { file: 'lulo.jpg', out: 'fruta-lulo', widths: [480, 640, 960] },
+  { file: 'tomate-arbol.jpg', out: 'fruta-tomate-arbol', widths: [480, 640, 960] },
+  { file: 'mango.jpg', out: 'fruta-mango', widths: [480, 640, 960] },
+  { file: 'papaya.jpg', out: 'fruta-papaya', widths: [480, 640, 960] },
+  { file: 'cola.jpg', out: 'refresco-cola', widths: [480, 640, 960] },
+  { file: 'refresco-naranja.jpg', out: 'refresco-naranja', widths: [480, 640, 960] },
+  { file: 'refresco-limon.jpg', out: 'refresco-limon', widths: [480, 640, 960] },
+  { file: 'sprite.jpg', out: 'refresco-lima-limon', widths: [480, 640, 960] },
+  { file: 'te-helado.jpg', out: 'refresco-te-helado', widths: [480, 640, 960] },
+  { file: 'tonica.jpg', out: 'refresco-tonica', widths: [480, 640, 960] },
+  { file: 'tonica-pink.jpg', out: 'refresco-tonica-pink', widths: [480, 640, 960] },
 ];
 
 fs.mkdirSync(target, { recursive: true });

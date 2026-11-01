@@ -35,8 +35,12 @@ Las fotos reales están en `fotos-originales/` (fuera de `public/`, así no se d
 - **Local:** fachada (Google) e interior, que hace de fondo fijo en toda la app.
 - **Platos:** bandeja paisa, dorada frita, carne asada, hamburguesa, sándwiches Qbano's, super patacón, alitas, empanadas, cazuela de mariscos y sancocho.
 - **Bebidas:** bebida de frutos rojos, usada en la galería de «Sobre nosotros».
+- **Batidos y zumos:** fotografías gratuitas de Wikimedia Commons para mora, maracuyá, guanábana, piña, guayaba, lulo, tomate de árbol, mango y papaya.
+- **Refrescos:** imágenes ilustrativas de cola, naranja, limón, lima-limón, té helado y tónicas.
 
-Cada foto se publica en WebP a 480, 960 y 1440 px de ancho. Las plantillas usan `photoSrcset()` para que el móvil descargue la versión pequeña y solo las imágenes visibles se carguen (`loading="lazy"`); el fondo de la portada se precarga y viaja en la primera petición.
+Las atribuciones y licencias de las fotos de frutas y refrescos están en `fotos-originales/ATRIBUCIONES.md`.
+
+Las fotos se publican en WebP a 480, 640 y 960 px; las fotos de fondo también tienen variante de 1440 px. Las plantillas usan `photoSrcset()` para que el móvil descargue la versión pequeña y solo las imágenes visibles se carguen (`loading="lazy"`); el fondo de la portada se precarga y viaja en la primera petición.
 
 Para rehacer las versiones optimizadas después de añadir o cambiar un original:
 
