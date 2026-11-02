@@ -267,7 +267,7 @@ const MENU: SitePreset = {
   description:
     'Bar restaurante de cocina colombiana en Terrassa: carta, precios y pedidos para recoger.',
   icon: 'restaurant',
-  heroImage: 'images/sectors/donde-adri.svg',
+  heroImage: 'images/donde-adri/fotos/logo-480.webp',
   features: {
     prices: true,
     cart: true,

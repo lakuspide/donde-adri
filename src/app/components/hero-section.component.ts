@@ -27,8 +27,8 @@ import { SiteService } from '../services/site.service';
 
       <!-- Content -->
       <div class="relative z-10 flex flex-col items-center text-center px-6 mt-12">
-        <div class="w-24 h-24 mb-6 rounded-[28px] border border-[var(--border-main)] bg-[var(--bg-surface)]/60 p-1.5 shadow-2xl overflow-hidden">
-          <img [src]="site.heroImage()" alt="" class="w-full h-full object-cover rounded-[22px]" />
+        <div class="w-32 h-32 mb-5 rounded-[30px] border border-[var(--border-main)] bg-white/90 p-1.5 shadow-2xl overflow-hidden">
+          <img [src]="site.heroImage()" alt="" class="w-full h-full object-contain rounded-[22px]" />
         </div>
         <p class="text-[var(--text-dim)] font-montserrat tracking-wide text-[10px] mb-4 drop-shadow-md">{{ site.identity().tagline }}</p>
         <h1 class="font-montserrat font-black text-5xl md:text-7xl leading-tight tracking-tighter text-[var(--text-main)] mb-2 drop-shadow-md whitespace-pre-line">{{ title() }}</h1>

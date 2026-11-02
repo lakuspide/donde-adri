@@ -26,7 +26,8 @@ La identidad sale del rótulo del local: fondo negro, letras script blancas, «B
 
 - **Paleta:** negro `#0a0a0a`, blanco `#ffffff`, amarillo `#fcd116`, azul `#003893`, rojo `#ce1126`.
 - **Letra del rótulo:** [Kaushan Script](https://fonts.google.com/specimen/Kaushan+Script) (SIL Open Font License), vectorizada en los SVG para que no dependa de fuentes externas.
-- **Piezas:** `public/images/sectors/donde-adri.svg` (emblema de la portada), `public/images/donde-adri/wordmark.svg` (logotipo), `public/icons/*` y `public/favicon.ico` (monograma DA con la bandera), `public/images/donde-adri/og-card.jpg` (vista previa al compartir).
+- **Logo actual:** el archivo original está en `fotos-originales/logo.webp`; `npm run fotos` genera su versión WebP optimizada para la portada y la tarjeta al compartir.
+- **Piezas:** `public/images/sectors/donde-adri.svg` (emblema del sector), `public/images/donde-adri/wordmark.svg` (logotipo tipográfico), `public/icons/*` y `public/favicon.ico` (monograma DA para tamaños pequeños), `public/images/donde-adri/og-card.jpg` (vista previa al compartir).
 
 ## Fotografías
 

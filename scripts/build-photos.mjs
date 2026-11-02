@@ -57,6 +57,7 @@ const photos = [
     crop: [0, 800, 1066, 800],
   },
   { file: 'bebida-frutas.jpg', out: 'bebida-frutas', widths: [480, 640, 960] },
+  { file: 'logo.webp', out: 'logo', widths: [480, 960], quality: 88 },
   { file: 'mora.jpg', out: 'fruta-mora', widths: [480, 640, 960] },
   { file: 'maracuya.jpg', out: 'fruta-maracuya', widths: [480, 640, 960] },
   { file: 'guanabana.jpg', out: 'fruta-guanabana', widths: [480, 640, 960] },
@@ -101,12 +102,35 @@ for (const photo of photos) {
     const output = path.join(target, name);
     const info = await pipeline
       .resize({ width, withoutEnlargement: true })
-      .webp({ quality: 72, effort: 6, smartSubsample: true })
+      .webp({ quality: photo.quality ?? 72, effort: 6, smartSubsample: true })
       .toFile(output);
 
     total += info.size;
     console.log(`${name.padEnd(32)} ${(info.size / 1024).toFixed(1)} kB`);
   }
 }
+
+// Social preview: keep the restaurant recognizable in link cards, with the
+// newly uploaded transparent logo centered over a subdued photo of the room.
+const socialTarget = path.join(root, 'public/images/donde-adri/og-card.jpg');
+const socialBackground = await sharp(path.join(source, 'interior.jpg'))
+  .rotate()
+  .resize(1200, 630, { fit: 'cover' })
+  .modulate({ brightness: 0.48, saturation: 0.72 })
+  .blur(4)
+  .toBuffer();
+const socialLogo = await sharp(path.join(source, 'logo.webp'))
+  .resize(620, 560, { fit: 'inside', withoutEnlargement: false })
+  .png()
+  .toBuffer();
+const socialScrim = Buffer.from(
+  '<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s"><stop stop-color="#050505" stop-opacity=".52"/><stop offset=".5" stop-color="#050505" stop-opacity=".18"/><stop offset="1" stop-color="#050505" stop-opacity=".52"/></linearGradient></defs><rect width="1200" height="630" fill="url(#s)"/></svg>',
+);
+await sharp(socialBackground)
+  .composite([{ input: socialScrim }, { input: socialLogo, gravity: 'centre' }])
+  .jpeg({ quality: 88, mozjpeg: true })
+  .toFile(socialTarget);
+const socialSize = fs.statSync(socialTarget).size;
+console.log(`og-card.jpg`.padEnd(32) + ` ${(socialSize / 1024).toFixed(1)} kB`);
 
 console.log(`\n${(total / 1024).toFixed(0)} kB en total.`);

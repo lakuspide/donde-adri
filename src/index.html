@@ -10,9 +10,8 @@
       content="Bar restaurante de cocina colombiana en Terrassa. Arepas, bandeja paisa, parrilladas y batidos naturales, con sabor de hogar."
     />
 
-    <!-- Link preview (WhatsApp, Instagram DMs, X, Facebook). The card is a
-         static render of the provisional brand mark; swap it with the real
-         logo when it arrives. -->
+    <!-- Link preview (WhatsApp, Instagram DMs, X, Facebook), generated from
+         the restaurant photo and its current logo. -->
     <meta property="og:type" content="restaurant.restaurant" />
     <meta property="og:site_name" content="Donde Adri" />
     <meta property="og:title" content="Donde Adri · Cocina colombiana en Terrassa" />
@@ -58,6 +57,7 @@
       imagesizes="100vw"
       fetchpriority="high"
     />
+    <link rel="preload" as="image" href="images/donde-adri/fotos/logo-480.webp" />
 
     <!-- Structured data so Google can show the address, hours and socials. -->
     <script type="application/ld+json">
