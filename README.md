@@ -35,6 +35,7 @@ Las fotos reales están en `fotos-originales/` (fuera de `public/`, así no se d
 
 - **Local:** fachada (Google) e interior, que hace de fondo fijo en toda la app.
 - **Platos:** bandeja paisa, dorada frita, carne asada, hamburguesa, sándwiches Qbano's, super patacón, alitas, empanadas, cazuela de mariscos y sancocho.
+- **Arepas y chuletas:** fotos del local en la tarjeta de la categoría Arepas y en los tres platos de chuletas.
 - **Bebidas:** bebida de frutos rojos, usada en la galería de «Sobre nosotros».
 - **Batidos y zumos:** fotos definitivas de cada fruta subidas al repositorio, más una composición con todas las frutas para la categoría.
 - **Refrescos:** imágenes ilustrativas de cola, naranja, limón, lima-limón, té helado y tónicas.

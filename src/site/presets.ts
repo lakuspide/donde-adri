@@ -570,7 +570,8 @@ const MENU: SitePreset = {
       name: 'Arepas de maíz',
       subtitle: 'Hechas al momento',
       icon: 'bakery_dining',
-      image: 'images/donde-adri/arepas.svg',
+      image: 'images/donde-adri/fotos/arepas-960.webp',
+      itemImage: 'images/donde-adri/arepas.svg',
       description: 'Arepas de maíz rellenas, hechas al momento.',
       items: [
         { name: 'Queso', price: 6, description: 'Arepa de maíz con queso.' },
@@ -618,18 +619,21 @@ const MENU: SitePreset = {
           price: 13.5,
           description:
             'Con arroz blanco, patatas fritas y ensalada.',
+          image: 'images/donde-adri/fotos/chuletas-960.webp',
         },
         {
           name: 'Chuletas de pollo',
           price: 13.5,
           description:
             'Con arroz blanco, patatas fritas y ensalada.',
+          image: 'images/donde-adri/fotos/chuletas-960.webp',
         },
         {
           name: 'Chuletas de ternera',
           price: 13.5,
           description:
             'Con arroz blanco, patatas fritas y ensalada.',
+          image: 'images/donde-adri/fotos/chuletas-960.webp',
         },
         {
           name: 'Sobrebarriga',

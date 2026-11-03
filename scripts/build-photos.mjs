@@ -41,6 +41,8 @@ const photos = [
   { file: 'fruta-tomate-arbol.jpg', out: 'fruta-tomate-arbol', widths: [480, 640, 960] },
   { file: 'fruta-mango.jpg', out: 'fruta-mango', widths: [480, 640, 960] },
   { file: 'fruta-papaya.jpg', out: 'fruta-papaya', widths: [480, 640, 960] },
+  { file: 'arepas.jpg', out: 'arepas', widths: [480, 640, 960] },
+  { file: 'chuletas.jpg', out: 'chuletas', widths: [480, 640, 960] },
   { file: 'bandeja-paisa.jpg', out: 'bandeja-paisa', widths: [480, 640, 960] },
   {
     // Wide crop for the home promo banner: the plate, not the beans pot.
