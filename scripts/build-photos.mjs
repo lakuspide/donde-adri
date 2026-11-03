@@ -24,6 +24,23 @@ const target = path.join(root, 'public/images/donde-adri/fotos');
 const photos = [
   { file: 'fachada.jpg', out: 'fachada', widths: [480, 640, 960, 1440] },
   { file: 'interior.jpg', out: 'interior', widths: [480, 640, 960, 1440] },
+  { file: 'frutas-categoria.jpg', out: 'frutas-categoria', widths: [480, 640, 960] },
+  { file: 'fruta-mora.jpg', out: 'fruta-mora', widths: [480, 640, 960] },
+  { file: 'fruta-maracuya.jpg', out: 'fruta-maracuya', widths: [480, 640, 960] },
+  { file: 'fruta-guanabana.jpg', out: 'fruta-guanabana', widths: [480, 640, 960] },
+  {
+    // The uploaded mixed-fruit photo is the only new source that shows the
+    // pineapple; crop its fruit and crown for the individual juice card.
+    file: 'frutas-categoria.jpg',
+    out: 'fruta-pina',
+    widths: [480, 640, 960],
+    crop: [600, 600, 720, 540],
+  },
+  { file: 'fruta-guayaba.jpg', out: 'fruta-guayaba', widths: [480, 640, 960] },
+  { file: 'fruta-lulo.jpg', out: 'fruta-lulo', widths: [480, 640, 960] },
+  { file: 'fruta-tomate-arbol.jpg', out: 'fruta-tomate-arbol', widths: [480, 640, 960] },
+  { file: 'fruta-mango.jpg', out: 'fruta-mango', widths: [480, 640, 960] },
+  { file: 'fruta-papaya.jpg', out: 'fruta-papaya', widths: [480, 640, 960] },
   { file: 'bandeja-paisa.jpg', out: 'bandeja-paisa', widths: [480, 640, 960] },
   {
     // Wide crop for the home promo banner: the plate, not the beans pot.
@@ -58,15 +75,6 @@ const photos = [
   },
   { file: 'bebida-frutas.jpg', out: 'bebida-frutas', widths: [480, 640, 960] },
   { file: 'logo.webp', out: 'logo', widths: [480, 960], quality: 88 },
-  { file: 'mora.jpg', out: 'fruta-mora', widths: [480, 640, 960] },
-  { file: 'maracuya.jpg', out: 'fruta-maracuya', widths: [480, 640, 960] },
-  { file: 'guanabana.jpg', out: 'fruta-guanabana', widths: [480, 640, 960] },
-  { file: 'pina.jpg', out: 'fruta-pina', widths: [480, 640, 960] },
-  { file: 'guayaba.jpg', out: 'fruta-guayaba', widths: [480, 640, 960] },
-  { file: 'lulo.jpg', out: 'fruta-lulo', widths: [480, 640, 960] },
-  { file: 'tomate-arbol.jpg', out: 'fruta-tomate-arbol', widths: [480, 640, 960] },
-  { file: 'mango.jpg', out: 'fruta-mango', widths: [480, 640, 960] },
-  { file: 'papaya.jpg', out: 'fruta-papaya', widths: [480, 640, 960] },
   { file: 'cola.jpg', out: 'refresco-cola', widths: [480, 640, 960] },
   { file: 'refresco-naranja.jpg', out: 'refresco-naranja', widths: [480, 640, 960] },
   { file: 'refresco-limon.jpg', out: 'refresco-limon', widths: [480, 640, 960] },

@@ -36,7 +36,7 @@ Las fotos reales están en `fotos-originales/` (fuera de `public/`, así no se d
 - **Local:** fachada (Google) e interior, que hace de fondo fijo en toda la app.
 - **Platos:** bandeja paisa, dorada frita, carne asada, hamburguesa, sándwiches Qbano's, super patacón, alitas, empanadas, cazuela de mariscos y sancocho.
 - **Bebidas:** bebida de frutos rojos, usada en la galería de «Sobre nosotros».
-- **Batidos y zumos:** fotografías gratuitas de Wikimedia Commons para mora, maracuyá, guanábana, piña, guayaba, lulo, tomate de árbol, mango y papaya.
+- **Batidos y zumos:** fotos definitivas de cada fruta subidas al repositorio, más una composición con todas las frutas para la categoría.
 - **Refrescos:** imágenes ilustrativas de cola, naranja, limón, lima-limón, té helado y tónicas.
 
 Las atribuciones y licencias de las fotos de frutas y refrescos están en `fotos-originales/ATRIBUCIONES.md`.

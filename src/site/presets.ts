@@ -375,7 +375,7 @@ const MENU: SitePreset = {
       name: 'Batidos y zumos',
       subtitle: 'Naturales · 5,00 €',
       icon: 'local_drink',
-      image: 'images/donde-adri/fotos/bebida-frutas-960.webp',
+      image: 'images/donde-adri/fotos/frutas-categoria-960.webp',
       itemImage: 'images/donde-adri/batidos.svg',
       description: 'Batidos y zumos naturales hechos al momento con fruta fresca.',
       items: [
