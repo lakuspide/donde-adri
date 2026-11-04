@@ -14,13 +14,13 @@ import { logoSrcset } from '../shared/photo';
          [class.mt-0]="compact()" [class.mb-0]="compact()" [class.px-3]="compact()">
       <button (click)="resetView.emit()" aria-label="Volver al inicio del catálogo"
               class="flex w-full items-center justify-center bg-transparent transition-transform duration-200 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              [class.h-20]="!compact()" [class.h-12]="compact()">
+              [class.h-20]="!compact()" [class.h-10]="compact()">
         <img [src]="site.heroImage()"
              [attr.srcset]="logoSet()"
              sizes="96px"
              alt="Donde Adri"
              class="object-contain drop-shadow-[0_4px_14px_rgba(0,0,0,0.35)] transition-[height] duration-200"
-             [class.h-20]="!compact()" [class.h-12]="compact()"
+             [class.h-20]="!compact()" [class.h-10]="compact()"
              decoding="async" />
       </button>
     </div>

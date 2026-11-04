@@ -75,7 +75,7 @@ const ITEMS_PER_PAGE = 16;
              [class.overflow-y-auto]="activeBox() === null"
              [class.overflow-hidden]="activeBox() !== null">
              
-          <div class="w-full flex flex-col items-center pb-12 relative"
+          <div class="w-full flex flex-col items-center pb-[max(1rem,env(safe-area-inset-bottom))] relative"
                [class.min-h-full]="activeBox() === null"
                [class.h-full]="activeBox() !== null">
           
@@ -83,7 +83,8 @@ const ITEMS_PER_PAGE = 16;
           @if (site.features().about && (activeBox() === null || activeBox() === 'about')) {
             <app-history-section
               [activeBox]="activeBox()"
-              (setActiveBox)="activeBox.set($event)">
+              (setActiveBox)="activeBox.set($event)"
+              (openMenu)="showMenu.set(true)">
             </app-history-section>
           }
 
@@ -91,31 +92,14 @@ const ITEMS_PER_PAGE = 16;
           @if (activeBox() === null || activeBox() === 'catalog') {
             <!-- The carousel cards are the controls; selecting one also leaves
                  the compact home teaser layout for the full catalog view. -->
-             <div id="system-section" class="relative w-full flex-1 flex flex-col items-center justify-center pointer-events-auto mb-2 touch-pan-y transition-all duration-300">
+             <div id="system-section" class="relative w-full flex-1 min-h-0 flex flex-col items-center justify-center pointer-events-auto mb-1 touch-pan-y transition-all duration-300">
 
-              <!-- Carousel Controls (Back Button) -->
-              @if (activeBox() === 'catalog') {
-                <div class="absolute bottom-2 left-1/2 -translate-x-1/2 z-[300] pointer-events-auto transition-all duration-500"
-                     [class.opacity-0]="viewState() === 'categories'"
-                     [class.pointer-events-none]="viewState() === 'categories'">
-                  <!-- Back Button -->
-                  <button (click)="goBack(); $event.stopPropagation()" 
-                           class="flex items-center gap-2 bg-black/25 backdrop-blur-sm border border-white/35 px-5 py-2.5 rounded-full hover:bg-black/35 transition-all text-white shadow-md active:scale-95">
-                    <mat-icon class="text-[var(--text-muted)]">arrow_back</mat-icon>
-                    <span class="text-sm font-card">Volver</span>
-                  </button>
-                </div>
-              }
+              <!-- The back control lives in the footer, below the list, so it
+                   never sits on top of a product card. -->
 
-      <!-- CatalogCategory Title (when in items view) -->
-       <div class="absolute top-20 md:top-24 left-0 w-full flex flex-col items-center z-[200] pointer-events-none transition-all duration-300"
-           [ngClass]="{'opacity-0 -translate-y-4': viewState() === 'categories'}">
-        <mat-icon class="text-[var(--text-muted)] text-3xl mb-2 drop-shadow-md">{{ activeCategory()?.icon }}</mat-icon>
-        <h1 class="font-montserrat font-black text-3xl text-[var(--text-main)] text-center leading-none drop-shadow-lg">
-          {{ activeCategory()?.name }}
-        </h1>
-        <div class="mt-4 w-12 h-px bg-gradient-to-r from-transparent via-[var(--text-dim)] to-transparent"></div>
-      </div>
+      <!-- The category name is announced to screen readers, but the visual
+           heading is omitted: the selected carousel card already provides it. -->
+      <h1 class="sr-only">{{ activeCategory()?.name }}</h1>
 
       <!-- 3D Carousel Component (Only for Categories) -->
       <div [class.hidden]="viewState() !== 'categories'" class="w-full flex-1 flex flex-col items-center justify-center">
@@ -137,8 +121,7 @@ const ITEMS_PER_PAGE = 16;
 
       <!-- Grid View for Items: 16 per page, horizontal pager, vertical scroll inside a page -->
       <div [class.hidden]="viewState() !== 'items'"
-           class="w-full flex flex-col transition-opacity duration-300"
-           [ngClass]="viewState() === 'items' ? 'h-[54dvh] md:h-[60vh]' : 'h-[60vh]'"
+           class="w-full flex-1 min-h-0 flex flex-col transition-opacity duration-300"
            [class.opacity-0]="isTransitioning()">
 
         <div class="relative flex-1 min-h-0 overflow-hidden">
@@ -153,13 +136,13 @@ const ITEMS_PER_PAGE = 16;
                (pointerup)="onPagePointerUp($event)"
                (pointercancel)="onPagePointerUp($event)">
             @for (page of paginatedItems(); track $index) {
-             <div class="w-full min-w-0 h-full flex-shrink-0 px-4 pt-20 md:pt-28 pb-2 overflow-y-auto scroll-x-locked overscroll-contain touch-pan-y"
+             <div class="w-full min-w-0 h-full flex-shrink-0 px-4 pt-3 md:pt-4 pb-16 overflow-y-auto scroll-x-locked overscroll-contain touch-pan-y"
                    [attr.data-page-index]="$index">
                 <!-- 2 cards per row on phones, 4 from tablet up (16 is a
                      multiple of both). A wrapping row instead of a grid so the
                      last, incomplete row stays centered; the block itself is
                      capped and centered on tablets and desktops. -->
-                <div class="flex flex-wrap justify-center gap-2 pb-20 w-full max-w-5xl mx-auto">
+                <div class="flex flex-wrap justify-center gap-2 pb-4 w-full max-w-5xl mx-auto">
                   @for (item of page; track item.id) {
                     <div class="relative min-h-[144px] md:min-h-[168px] bg-transparent border border-white/35 rounded-xl p-2 flex flex-col items-center justify-center cursor-pointer hover:bg-black/10 transition-colors active:scale-[0.99] min-w-0 grow-0 shrink-0 basis-[calc(50%_-_0.25rem)] md:basis-[calc(25%_-_0.375rem)] font-card overflow-hidden"
                          role="button"
@@ -183,6 +166,10 @@ const ITEMS_PER_PAGE = 16;
                                class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-out"
                                fetchpriority="low">
                         </div>
+                      } @else {
+                        <mat-icon class="relative z-10 mb-1 text-4xl !w-9 !h-9 text-white/80 drop-shadow-[0_2px_5px_rgba(0,0,0,0.8)]">
+                          {{ activeCategory()?.icon }}
+                        </mat-icon>
                       }
                       <div class="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
                       <span class="relative text-sm font-card text-center text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)] line-clamp-2 leading-tight w-full">{{item.title}}</span>
@@ -229,9 +216,15 @@ const ITEMS_PER_PAGE = 16;
             </button>
           </div>
         }
-      </div>
 
-      <!-- Footer Hint (in normal flow so it never sits on top of a card) -->
+        <div class="flex-none h-11 flex items-center justify-center">
+          <button (click)="goBack(); $event.stopPropagation()"
+                  class="flex items-center gap-1.5 bg-black/25 backdrop-blur-sm border border-white/35 px-4 py-2 rounded-full hover:bg-black/35 transition-all text-white shadow-md active:scale-95">
+            <mat-icon class="!text-[18px] !w-4 !h-4">arrow_back</mat-icon>
+            <span class="text-xs font-card">Volver</span>
+          </button>
+        </div>
+      </div>
       @if (viewState() === 'categories') {
         <div class="relative w-full flex-none flex flex-col items-center z-[200] pointer-events-none pb-3 transition-opacity duration-500"
              [class.opacity-0]="isProductModalOpen()">
@@ -267,6 +260,27 @@ const ITEMS_PER_PAGE = 16;
     </div> <!-- Closes flex-col relative content -->
     </div> <!-- Closes flex-1 scroll container -->
 
+
+      <!-- Daily menu poster. It lives outside the content stacking context so
+           it always sits above the logo header. -->
+      @if (showMenu() && menuPhoto(); as photo) {
+        <div class="fixed inset-0 z-[4000] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in"
+             role="dialog"
+             aria-modal="true"
+             [attr.aria-label]="site.content().promo.label"
+             >
+          <button (click)="showMenu.set(false)"
+                  aria-label="Cerrar el menú del día"
+                  class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/50 border border-white/30 flex items-center justify-center text-white hover:bg-black/70 transition-colors">
+            <mat-icon>close</mat-icon>
+          </button>
+          <img [src]="photo"
+               [attr.srcset]="srcset(photo)"
+               sizes="(min-width: 768px) 42rem, 92vw"
+               [alt]="site.content().promo.label + ' de Donde Adri'"
+               class="max-h-[88dvh] w-auto max-w-full object-contain rounded-2xl shadow-2xl" />
+        </div>
+      }
 
     <!-- Product Detail Modal -->
     @defer (when isProductModalOpen()) {
@@ -356,6 +370,8 @@ export class CarouselCylinderComponent {
 
   /** Photograph used as the app-wide background (falls back to no photo). */
   readonly heroPhoto = computed(() => this.site.content().hero.background ?? null);
+  /** Daily menu poster, opened as an overlay above the header. */
+  readonly menuPhoto = computed(() => this.site.content().promo.image ?? null);
 
   /** Responsive variants for the generated photographs. */
   readonly srcset = photoSrcset;
@@ -387,6 +403,7 @@ export class CarouselCylinderComponent {
 
   // Order Flow State
   showCheckout = signal(false);
+  showMenu = signal(false);
   isProductModalOpen = signal(false);
   selectedProduct = signal<CatalogItem | null>(null);
   showToast = signal(false);
@@ -634,6 +651,7 @@ export class CarouselCylinderComponent {
   resetToHome() {
     this.closeProductModal();
     this.showCheckout.set(false);
+    this.showMenu.set(false);
     
     setTimeout(() => {
       this.activeBox.set(null);
@@ -653,6 +671,7 @@ export class CarouselCylinderComponent {
     this.isProductModalOpen.set(false);
     this.selectedProduct.set(null);
     this.showCheckout.set(false);
+    this.showMenu.set(false);
     this.showToast.set(false);
     this.cartService.clearCart();
     this.activeBox.set(null);
@@ -673,7 +692,9 @@ export class CarouselCylinderComponent {
    */
   @HostListener('document:keydown.escape')
   onEscapePressed() {
-    if (this.isProductModalOpen()) {
+    if (this.showMenu()) {
+      this.showMenu.set(false);
+    } else if (this.isProductModalOpen()) {
       this.closeProductModal();
     } else if (this.showCheckout()) {
       this.showCheckout.set(false);

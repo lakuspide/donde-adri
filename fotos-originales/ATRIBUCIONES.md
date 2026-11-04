@@ -4,6 +4,8 @@ Las imágenes fuente se guardan en esta carpeta y sus variantes optimizadas se g
 
 Las fotos definitivas actuales de Batidos y zumos (`fruta-*.jpg` y `frutas-categoria.jpg`) fueron subidas por el propietario al repositorio. Las fotos antiguas de fruta de Commons que se listan abajo se conservan en esta carpeta, pero ya no se usan ni se generan para la web. Las fotos de Refrescos de Wikimedia sí siguen en uso.
 
+Las fotos de cervezas, las latas de Coca-Cola y el cartel del Menú del día también fueron subidos por el propietario al repositorio.
+
 ## Fotos anteriores de frutas (archivadas, no usadas en la web)
 
 | Fruta | Archivo fuente archivado | Obra y autoría | Licencia y fuente |

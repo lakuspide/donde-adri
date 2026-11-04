@@ -22,7 +22,7 @@ import { photoSrcset } from '../shared/photo';
     <div class="w-full max-w-md mx-auto px-4 mb-6 mt-4 transition-all duration-500" [class.flex-1]="activeBox() === 'about'">
       @if (activeBox() === null) {
         @if (promoImage(); as photo) {
-          <button (click)="setActiveBox.emit('about')" class="w-full border border-white/35 rounded-2xl p-5 bg-transparent transition-transform duration-300 hover:scale-[1.01] flex flex-col items-center justify-center pointer-events-auto relative overflow-hidden group">
+          <button (click)="openPromo()" [attr.aria-label]="'Ver ' + site.content().promo.label" class="w-full min-h-[200px] border border-white/35 rounded-2xl p-5 bg-black/35 transition-transform duration-300 hover:scale-[1.01] flex flex-col items-center justify-end pointer-events-auto relative overflow-hidden group">
             <img [src]="photo"
                  [attr.srcset]="srcset(photo)"
                  sizes="(min-width: 768px) 448px, 72vw"
@@ -30,13 +30,10 @@ import { photoSrcset } from '../shared/photo';
                  aria-hidden="true"
                  loading="lazy"
                  decoding="async"
-                 class="absolute inset-0 w-full h-full object-cover object-[50%_38%] opacity-80 transition-opacity duration-500 group-hover:opacity-95" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
-            <span class="relative text-white font-montserrat font-black text-xl mb-2 text-center drop-shadow-lg">
-              {{ site.content().promo.label }}
-            </span>
-            <span class="relative text-white/85 font-montserrat font-bold text-xs bg-black/55 px-3 py-1 rounded-full border border-white/25 text-center backdrop-blur-sm">
-              {{ site.content().promo.detail }}
+                 class="absolute inset-0 w-full h-full object-contain object-center opacity-95 transition-opacity duration-500 group-hover:opacity-100" />
+            <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+            <span class="relative rounded-full bg-black/65 border border-white/25 px-3 py-1 text-[11px] text-white backdrop-blur-sm">
+              Ver menú completo
             </span>
           </button>
         } @else {
@@ -131,6 +128,15 @@ export class HistorySectionComponent {
   /** Extra photographs shown inside the about panel. */
   readonly gallery = computed(() => this.site.content().about.gallery ?? []);
 
+  /** The daily menu is a poster: the parent shell opens it full-screen. */
+  openPromo(): void {
+    if (this.promoImage()) {
+      this.openMenu.emit();
+      return;
+    }
+    this.setActiveBox.emit('about');
+  }
+
   /** Responsive variants for the generated photographs. */
   readonly srcset = photoSrcset;
   readonly emailHref = computed(() => this.site.contactLink('email'));
@@ -173,4 +179,5 @@ export class HistorySectionComponent {
 
   activeBox = input<PanelId>(null);
   setActiveBox = output<PanelId>();
+  openMenu = output<void>();
 }

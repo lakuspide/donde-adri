@@ -12,7 +12,8 @@
     "preview": "npx --yes http-server dist/app/browser -p 4200 -c-1",
     "test": "ng test",
     "lint": "ng lint",
-    "fotos": "node scripts/build-photos.mjs"
+    "fotos": "node scripts/build-photos.mjs",
+    "icons": "node scripts/build-icons.mjs"
   },
   "dependencies": {
     "@angular/common": "^21.0.0",

@@ -31,12 +31,21 @@ export interface DisplayCard {
     :host {
       display: block;
       width: 100%;
-      height: 100%;
+      height: calc(var(--card-h) + 2.5rem);
       min-height: 0;
+      --card-w: min(18rem, 78vw);
+      --card-h: clamp(16rem, 42dvh, 25rem);
       /* The drag surface is the host itself: the cards live in a 3D context
          where side cards sit behind the container's own plane, so the inner
          wrapper must not swallow their taps. */
       pointer-events: auto;
+    }
+
+    .carousel-card-frame {
+      width: var(--card-w);
+      height: var(--card-h);
+      margin-left: calc(var(--card-w) / -2);
+      margin-top: calc(var(--card-h) / -2);
     }
   `],
   host: {
@@ -47,13 +56,13 @@ export interface DisplayCard {
     '(pointerleave)': 'onPointerUp($event)',
   },
   template: `
-    <div class="relative w-full flex-1 min-h-[420px] max-h-[560px] flex flex-col items-center justify-center perspective-[1200px] transform-style-3d pointer-events-none mb-3 touch-pan-y transition-all duration-300">
+    <div class="relative w-full h-full min-h-0 flex flex-col items-center justify-center perspective-[1200px] transform-style-3d pointer-events-none mb-2 pt-1 touch-pan-y transition-all duration-300">
 
       <!-- Cards Container -->
       <div class="relative w-full flex-1 min-h-0 transform-style-3d z-10 pointer-events-none transition-opacity duration-300"
            [class.opacity-0]="isTransitioning()">
         @for (card of cards(); track card.id; let i = $index) {
-          <div class="absolute top-1/2 left-1/2 w-72 h-[420px] -ml-36 -mt-[210px] origin-center will-change-transform"
+          <div class="carousel-card-frame absolute top-1/2 left-1/2 origin-center will-change-transform"
                [style.transform]="cardStyles()[i]?.transform"
                [style.z-index]="cardStyles()[i]?.zIndex"
                [style.opacity]="cardStyles()[i]?.opacity"

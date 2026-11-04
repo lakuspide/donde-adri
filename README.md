@@ -28,7 +28,7 @@ La identidad sale del rótulo del local: letras script, «BAR-RESTAURANTE» y la
 - **Letra del rótulo y las tarjetas:** [Kaushan Script](https://fonts.google.com/specimen/Kaushan+Script) (SIL Open Font License), servida localmente en WOFF2 para no depender de fuentes externas.
 - **Logo actual:** el archivo original está en `fotos-originales/logo.webp`; `npm run fotos` recorta sus márgenes transparentes y genera variantes 240, 480 y 720 px para cabecera y portada.
 - **Cabecera:** solo el logotipo, que también vuelve al inicio del catálogo. No hay menú lateral ni selector de tema.
-- **Piezas:** `public/images/sectors/donde-adri.svg` (emblema del sector), `public/images/donde-adri/wordmark.svg` (logotipo tipográfico), `public/icons/*` y `public/favicon.ico` (monograma DA para tamaños pequeños), `public/images/donde-adri/og-card.jpg` (vista previa al compartir).
+- **Piezas:** `public/images/sectors/donde-adri.svg` (emblema del sector), `public/images/donde-adri/wordmark.svg` (logotipo tipográfico), `public/icons/icon-donde-adri-*` y `public/favicon-donde-adri.ico` (logotipo oficial para la PWA), `public/images/donde-adri/og-card.jpg` (vista previa al compartir). Los iconos se regeneran con `npm run icons`.
 
 ## Fotografías
 
@@ -39,7 +39,9 @@ Las fotos reales están en `fotos-originales/` (fuera de `public/`, así no se d
 - **Arepas y chuletas:** fotos del local en la tarjeta de la categoría Arepas, en sus variantes y en los tres platos de chuletas.
 - **Bebidas:** bebida de frutos rojos, usada en la galería de «Sobre nosotros».
 - **Batidos y zumos:** fotos definitivas de cada fruta subidas al repositorio, más una composición con todas las frutas para la categoría.
-- **Refrescos:** imágenes ilustrativas de cola, naranja, limón, lima-limón, té helado y tónicas.
+- **Cervezas:** fotos del local para San Miguel, Estrella Damm, Free Damm, Voll-Damm, Corona, Miller, Heineken, Desperados y Club Colombia; las variantes de 1/4 comparten la foto de su marca.
+- **Menú del día:** cartel del repositorio, visible en la tarjeta de portada y ampliable a pantalla completa al pulsarla.
+- **Refrescos:** latas de Coca-Cola y Coca-Cola Zero del repositorio, más imágenes ilustrativas de naranja, limón, lima-limón, té helado y tónicas.
 
 Las atribuciones y licencias de las fotos de frutas y refrescos están en `fotos-originales/ATRIBUCIONES.md`.
 

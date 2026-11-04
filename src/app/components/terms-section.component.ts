@@ -18,7 +18,7 @@ import { IconComponent } from '../shared/icon.component';
   host: { class: 'block w-full' },
   imports: [CommonModule, IconComponent],
   template: `
-    <div class="w-full max-w-md mx-auto mt-4 mb-12 px-4 transition-all duration-500" [class.flex-1]="activeBox() === 'terms'">
+    <div class="w-full max-w-md mx-auto mt-4 mb-4 px-4 transition-all duration-500" [class.flex-1]="activeBox() === 'terms'">
       @if (activeBox() === null) {
         <button (click)="setActiveBox.emit('terms')" class="w-full border border-white/35 rounded-2xl py-4 px-6 bg-transparent transition-colors flex items-center justify-between group shadow-lg relative overflow-hidden font-card">
           <div class="flex items-center gap-3 relative">

@@ -19,7 +19,7 @@ import type { SiteLocation } from '../../site/site.types';
   host: { class: 'block w-full' },
   imports: [CommonModule, IconComponent],
   template: `
-    <div class="w-full max-w-md mx-auto mt-8 px-4 transition-all duration-500" [class.flex-1]="detailOpen()">
+    <div class="w-full max-w-md mx-auto mt-4 mb-4 px-4 transition-all duration-500" [class.flex-1]="detailOpen()">
       @if (activeBox() === null) {
         <div class="grid grid-cols-2 gap-3">
           @for (location of locations(); track location.id; let first = $first) {
