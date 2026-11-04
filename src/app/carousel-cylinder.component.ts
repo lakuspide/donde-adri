@@ -105,14 +105,14 @@ const ITEMS_PER_PAGE = 16;
 
               <!-- Carousel Controls (Back Button) -->
               @if (activeBox() === 'catalog') {
-                <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-[300] pointer-events-auto transition-all duration-500"
+                <div class="absolute bottom-2 left-1/2 -translate-x-1/2 z-[300] pointer-events-auto transition-all duration-500"
                      [class.opacity-0]="viewState() === 'categories'"
                      [class.pointer-events-none]="viewState() === 'categories'">
                   <!-- Back Button -->
                   <button (click)="goBack(); $event.stopPropagation()" 
-                          class="flex items-center gap-2 bg-[var(--bg-surface)]/80 backdrop-blur-md border border-[var(--border-main)] px-8 py-4 rounded-full hover:bg-[var(--bg-hover)] transition-all text-[var(--text-main)] shadow-lg active:scale-95">
+                           class="flex items-center gap-2 bg-[var(--bg-surface)]/95 backdrop-blur-md border border-[var(--border-main)] px-7 py-3 rounded-full hover:bg-[var(--bg-hover)] transition-all text-[var(--text-main)] shadow-lg active:scale-95">
                     <mat-icon class="text-[var(--text-muted)]">arrow_back</mat-icon>
-                    <span class="text-sm font-montserrat font-black text-[var(--text-muted)]">Volver</span>
+                    <span class="text-sm font-card text-[var(--text-main)]">Volver</span>
                   </button>
                 </div>
               }
@@ -168,9 +168,9 @@ const ITEMS_PER_PAGE = 16;
                      multiple of both). A wrapping row instead of a grid so the
                      last, incomplete row stays centered; the block itself is
                      capped and centered on tablets and desktops. -->
-                <div class="flex flex-wrap justify-center gap-2 pb-24 w-full max-w-5xl mx-auto">
+                <div class="flex flex-wrap justify-center gap-2 pb-32 w-full max-w-5xl mx-auto">
                   @for (item of page; track item.id) {
-                    <div class="min-h-[168px] bg-[var(--bg-surface)]/24 border border-white/20 rounded-xl p-2 flex flex-col items-center justify-center cursor-pointer hover:bg-[var(--bg-surface)]/36 transition-colors active:scale-95 min-w-0 grow-0 shrink-0 basis-[calc(50%_-_0.25rem)] md:basis-[calc(25%_-_0.375rem)]"
+                    <div class="min-h-[168px] bg-[var(--bg-surface)]/95 border border-white/70 rounded-xl p-2 flex flex-col items-center justify-center cursor-pointer hover:bg-[var(--bg-surface)] transition-colors active:scale-95 min-w-0 grow-0 shrink-0 basis-[calc(50%_-_0.25rem)] md:basis-[calc(25%_-_0.375rem)] shadow-lg font-card"
                          role="button"
                          tabindex="0"
                          [attr.data-catalog-item]="item.id"
@@ -189,7 +189,7 @@ const ITEMS_PER_PAGE = 16;
                                class="absolute inset-0 w-full h-full object-cover">
                         </div>
                       }
-                      <span class="text-xs font-bold text-center text-[var(--text-sec)] line-clamp-2 leading-tight w-full">{{item.title}}</span>
+                      <span class="text-sm font-card text-center text-[var(--text-sec)] line-clamp-2 leading-tight w-full">{{item.title}}</span>
                       <span class="text-[10px] text-[var(--text-muted)] mt-1">{{item.price}}</span>
                     </div>
                   }
@@ -203,7 +203,7 @@ const ITEMS_PER_PAGE = 16;
         @if (pageCount() > 1) {
           <div class="flex-none h-11 flex items-center justify-center gap-2"
                role="group"
-               aria-label="Páginas de artículos">
+                aria-label="Páginas de variantes">
             <button type="button"
                     class="w-9 h-9 rounded-full bg-[var(--bg-surface)]/70 border border-[var(--border-main)] flex items-center justify-center text-[var(--text-muted)] active:scale-95 transition-all"
                     aria-label="Página anterior"
@@ -243,7 +243,7 @@ const ITEMS_PER_PAGE = 16;
             <mat-icon class="text-[14px] !w-3.5 !h-3.5 animate-bounce">
               touch_app
             </mat-icon>
-            Toca para ver los artículos
+            Toca para ver las especialidades
           </p>
           <div class="w-px h-5 bg-gradient-to-b from-[var(--text-dim)]/60 to-transparent"></div>
         </div>
@@ -416,7 +416,7 @@ export class CarouselCylinderComponent {
       id: c.id,
       title: c.name,
       subtitle: c.subtitle,
-      meta: c.items.length === 1 ? '1 artículo' : `${c.items.length} artículos`,
+      meta: c.items.length === 1 ? '1 especialidad' : `${c.items.length} variantes`,
       icon: c.icon,
       image: c.image,
       originalData: c

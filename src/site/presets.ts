@@ -84,8 +84,6 @@ const BASE_IDENTITY: SiteIdentity = {
   locale: 'es-ES',
   currency: 'EUR',
   version: '1.5.1',
-  themeColorDark: '#050505',
-  themeColorLight: '#f2f2f7',
   backgroundColor: '#050505',
   storagePrefix: 'plantilla-base',
   accentDark: '#0a84ff',
@@ -285,9 +283,7 @@ const MENU: SitePreset = {
     tagline: 'Con sabor de hogar',
     description:
       'Bar restaurante de cocina colombiana en Terrassa. Arepas, bandeja paisa, parrilladas y batidos naturales, con sabor de hogar.',
-    themeColorDark: '#0a0a0a',
-    themeColorLight: '#faf7f2',
-    backgroundColor: '#0a0a0a',
+    backgroundColor: '#f6f0e6',
     accentDark: '#fcd116',
     accentLight: '#c1121f',
     storagePrefix: 'donde-adri',
@@ -297,7 +293,7 @@ const MENU: SitePreset = {
       meta: 'Cocina colombiana · Terrassa · Para llevar',
       swipeHint: 'Desliza hacia arriba',
       enterLabel: 'Ver la carta',
-      background: 'images/donde-adri/fotos/interior-1440.webp',
+      background: 'images/donde-adri/fotos/interior-1920.webp',
     },
     promo: {
       label: 'Especialidad de la casa',

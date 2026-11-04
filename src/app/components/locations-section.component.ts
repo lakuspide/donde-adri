@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { PanelId } from '../models/panel';
 import { SiteService } from '../services/site.service';
 import { IconComponent } from '../shared/icon.component';
+import type { SiteLocation } from '../../site/site.types';
 
 /**
  * Store / office directory.
@@ -21,16 +22,22 @@ import { IconComponent } from '../shared/icon.component';
       @if (activeBox() === null) {
         <div class="grid grid-cols-2 gap-4">
           @for (location of locations(); track location.id) {
-            <div (click)="setActiveBox.emit(location.id)"
-                 (keydown.enter)="setActiveBox.emit(location.id)"
-                 tabindex="0"
-                 role="button"
-                 [attr.aria-label]="'Abrir ' + location.name"
-                 class="bg-[var(--bg-surface)]/60 border border-[var(--border-main)] rounded-2xl p-4 backdrop-blur-md hover:bg-[var(--bg-hover)] transition-all cursor-pointer group flex flex-col items-center text-center shadow-lg relative overflow-hidden">
+            <div class="bg-[var(--bg-surface)]/95 border border-[var(--border-main)] rounded-2xl p-4 backdrop-blur-md transition-all group flex flex-col items-center text-center shadow-lg relative overflow-hidden font-card">
               <div class="absolute inset-0 bg-[var(--bg-main)] opacity-20 group-hover:opacity-30 transition-opacity"></div>
               <div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#ffffff]/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
               <span class="relative text-[var(--text-muted)] font-montserrat font-bold text-[10px] mb-1">{{ location.eyebrow }}</span>
               <span class="relative text-[var(--text-main)] font-montserrat font-black text-sm group-hover:text-[var(--text-sec)] transition-colors">{{ location.name }}</span>
+              <div class="relative mt-3 flex w-full items-center justify-center gap-2">
+                <button type="button" (click)="setActiveBox.emit(location.id)"
+                        class="rounded-full border border-[var(--border-main)] px-3 py-1.5 text-xs text-[var(--text-sec)] hover:bg-[var(--bg-hover)] transition-colors">
+                  Datos y horario
+                </button>
+                <a [href]="mapsHref(location)" target="_blank" rel="noopener noreferrer"
+                   [attr.aria-label]="'Cómo llegar a ' + location.name + ' en Google Maps'"
+                   class="rounded-full bg-[var(--color-accent)] px-3 py-1.5 text-xs text-[var(--color-on-accent)] hover:brightness-110 transition-all">
+                  Cómo llegar
+                </a>
+              </div>
             </div>
           }
         </div>
@@ -41,7 +48,7 @@ import { IconComponent } from '../shared/icon.component';
                   class="fixed top-24 left-4 z-[200] w-12 h-12 rounded-full bg-[var(--bg-surface)] border border-[var(--border-main)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-hover)] transition-colors shadow-lg">
             <mat-icon>close</mat-icon>
           </button>
-          <div class="w-full max-w-md bg-[var(--bg-surface)] border border-[var(--border-main)] rounded-[2.5rem] p-8 shadow-2xl mt-8">
+          <div class="w-full max-w-md bg-[var(--bg-surface)] border border-[var(--border-main)] rounded-[2.5rem] p-8 shadow-2xl mt-8 font-card">
             <h2 class="font-montserrat font-black text-2xl text-[var(--text-main)] mb-8 text-center">{{ location.name }}</h2>
             <div class="flex flex-col gap-4 text-left">
               <div class="flex items-center gap-4 p-4 bg-[var(--bg-surface)]/50 rounded-2xl border border-[var(--border-light)]">
@@ -51,6 +58,11 @@ import { IconComponent } from '../shared/icon.component';
                   <p class="text-[var(--text-muted)] text-sm">{{ location.area }}</p>
                 </div>
               </div>
+              <a [href]="mapsHref(location)" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-center gap-2 rounded-full bg-[var(--color-accent)] px-5 py-3 text-center text-[var(--color-on-accent)] hover:brightness-110 transition-all">
+                <mat-icon>map</mat-icon>
+                Abrir en Google Maps
+              </a>
               <div class="flex items-center gap-4 p-4 bg-[var(--bg-surface)]/50 rounded-2xl border border-[var(--border-light)]">
                 <mat-icon class="text-[var(--text-muted)]">phone</mat-icon>
                 <p class="text-[var(--text-sec)]">{{ location.phone }}</p>
@@ -82,4 +94,9 @@ export class LocationsSectionComponent {
 
   /** True while one of the store details is open (keeps the layout stable). */
   readonly detailOpen = computed(() => this.selectedLocation() !== undefined);
+
+  mapsHref(location: SiteLocation): string {
+    const query = [location.name, location.address, location.area].filter(Boolean).join(', ');
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  }
 }

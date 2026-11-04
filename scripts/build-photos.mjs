@@ -23,19 +23,12 @@ const target = path.join(root, 'public/images/donde-adri/fotos');
  */
 const photos = [
   { file: 'fachada.jpg', out: 'fachada', widths: [480, 640, 960, 1440] },
-  { file: 'interior.jpg', out: 'interior', widths: [480, 640, 960, 1440] },
+  { file: 'interior-donde-adri.jpg', out: 'interior', widths: [480, 640, 960, 1440, 1920] },
   { file: 'frutas-categoria.jpg', out: 'frutas-categoria', widths: [480, 640, 960] },
   { file: 'fruta-mora.jpg', out: 'fruta-mora', widths: [480, 640, 960] },
   { file: 'fruta-maracuya.jpg', out: 'fruta-maracuya', widths: [480, 640, 960] },
   { file: 'fruta-guanabana.jpg', out: 'fruta-guanabana', widths: [480, 640, 960] },
-  {
-    // The uploaded mixed-fruit photo is the only new source that shows the
-    // pineapple; crop its fruit and crown for the individual juice card.
-    file: 'frutas-categoria.jpg',
-    out: 'fruta-pina',
-    widths: [480, 640, 960],
-    crop: [600, 600, 720, 540],
-  },
+  { file: 'fruta-pina.jpg', out: 'fruta-pina', widths: [480, 640, 960] },
   { file: 'fruta-guayaba.jpg', out: 'fruta-guayaba', widths: [480, 640, 960] },
   { file: 'fruta-lulo.jpg', out: 'fruta-lulo', widths: [480, 640, 960] },
   { file: 'fruta-tomate-arbol.jpg', out: 'fruta-tomate-arbol', widths: [480, 640, 960] },
@@ -123,7 +116,7 @@ for (const photo of photos) {
 // Social preview: keep the restaurant recognizable in link cards, with the
 // newly uploaded transparent logo centered over a subdued photo of the room.
 const socialTarget = path.join(root, 'public/images/donde-adri/og-card.jpg');
-const socialBackground = await sharp(path.join(source, 'interior.jpg'))
+const socialBackground = await sharp(path.join(source, 'interior-donde-adri.jpg'))
   .rotate()
   .resize(1200, 630, { fit: 'cover' })
   .modulate({ brightness: 0.48, saturation: 0.72 })

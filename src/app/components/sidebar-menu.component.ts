@@ -59,7 +59,7 @@ import { PanelId } from '../models/panel';
               </div>
 
               @if (authService.currentUser()?.role === 'user') {
-                <div class="flex items-center justify-between bg-black/50 rounded-xl p-3 border border-[var(--border-main)]">
+                <div class="flex items-center justify-between bg-[var(--bg-hover)] rounded-xl p-3 border border-[var(--border-main)]">
                   <span class="text-[var(--text-main)]/60 text-sm">Puntos</span>
                   <span class="text-[var(--text-muted)] font-mono font-bold">{{ authService.currentUser()?.points }} pts</span>
                 </div>

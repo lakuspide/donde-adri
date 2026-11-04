@@ -57,8 +57,6 @@ export interface SiteIdentity {
   locale: string;
   currency: string;
   version: string;
-  themeColorDark: string;
-  themeColorLight: string;
   backgroundColor: string;
   /** localStorage namespace, so several apps can share a domain. */
   storagePrefix: string;

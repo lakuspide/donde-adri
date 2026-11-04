@@ -20,7 +20,7 @@ import { photoSrcset } from '../shared/photo';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, IconComponent, PricePipe],
   template: `
-    <div class="fixed inset-0 z-[2000] flex flex-col bg-[var(--bg-main)]/90 backdrop-blur-xl animate-fade-in pointer-events-auto"
+    <div class="fixed inset-0 z-[2000] flex flex-col bg-[var(--bg-main)]/95 backdrop-blur-xl animate-fade-in pointer-events-auto"
          role="dialog"
          aria-modal="true"
          aria-label="Resumen y pedido"
@@ -46,37 +46,37 @@ import { photoSrcset } from '../shared/photo';
               </div>
             } @else {
               @for (item of cartService.items(); track item.id) {
-                <div class="relative flex items-center p-4 rounded-2xl border border-[var(--border-main)] overflow-hidden min-h-[120px]">
+                <div class="relative flex items-center p-4 rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] overflow-hidden min-h-[120px] shadow-md font-card">
                   <!-- Background Image with Gradient Overlay -->
                   <div class="absolute inset-0 w-full h-full bg-black">
                     <img [src]="item.image"
                          [attr.srcset]="srcset(item.image)"
                          sizes="(min-width: 768px) 448px, 100vw"
-                         class="absolute inset-0 w-full h-full object-cover opacity-50"
+                         class="absolute inset-0 w-full h-full object-cover opacity-20"
                          alt=""
                          loading="lazy"
                          decoding="async"
                          referrerpolicy="no-referrer">
-                    <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-black/90"></div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-[var(--bg-surface)]/95 via-[var(--bg-surface)]/75 to-[var(--bg-surface)]/95"></div>
                   </div>
                   
                   <!-- Content -->
                   <div class="relative z-10 flex-1 flex flex-col justify-center pr-4">
-                    <h4 class="text-[var(--art-text)] font-bold text-lg leading-tight mb-1 drop-shadow-md">{{ item.name }}</h4>
-                    <p class="text-[var(--art-text-muted)] text-sm line-clamp-2 drop-shadow-md">{{ item.description }}</p>
+                    <h4 class="text-[var(--text-main)] font-bold text-lg leading-tight mb-1">{{ item.name }}</h4>
+                    <p class="text-[var(--text-muted)] text-sm line-clamp-2">{{ item.description }}</p>
                   </div>
                   
                   <!-- Counter -->
-                  <div class="relative z-10 flex flex-col items-center gap-2 bg-black/60 backdrop-blur-md p-3 rounded-xl border border-[var(--border-main)] min-w-[80px]">
+                  <div class="relative z-10 flex flex-col items-center gap-2 bg-[var(--bg-hover)]/95 p-3 rounded-xl border border-[var(--border-main)] min-w-[80px]">
                     <div class="flex items-center gap-2">
-                      <button (click)="cartService.updateQuantity(item.id, 1)" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-[var(--art-text)] hover:bg-white/20 transition-colors">
+                      <button (click)="cartService.updateQuantity(item.id, 1)" class="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-[var(--text-main)] hover:bg-white transition-colors">
                         <mat-icon class="text-sm">add</mat-icon>
                       </button>
-                      <button (click)="decreaseCartQuantity(item)" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-[var(--art-text)] hover:bg-white/20 transition-colors">
+                      <button (click)="decreaseCartQuantity(item)" class="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-[var(--text-main)] hover:bg-white transition-colors">
                         <mat-icon class="text-sm">remove</mat-icon>
                       </button>
                     </div>
-                    <span class="text-[var(--art-text)] font-bold text-xl">{{ item.quantity }}</span>
+                    <span class="text-[var(--text-main)] font-bold text-xl">{{ item.quantity }}</span>
                   </div>
                 </div>
               }
