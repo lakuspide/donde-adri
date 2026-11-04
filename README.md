@@ -22,11 +22,12 @@ El carrito sirve para preparar la lista: al confirmar, la web muestra el resumen
 
 ## Marca
 
-La identidad sale del rótulo del local: fondo negro, letras script blancas, «BAR-RESTAURANTE» y la bandera de Colombia como único acento.
+La identidad sale del rótulo del local: letras script, «BAR-RESTAURANTE» y la bandera de Colombia. La portada usa el logotipo sobre la fotografía real del local, sin fondo negro ni textos añadidos.
 
-- **Paleta:** negro para la portada del logo; tonos cálidos claros para el resto de la interfaz, con amarillo, azul y rojo de la bandera colombiana como acentos.
+- **Paleta:** una sola apariencia cálida y clara; el amarillo, azul y rojo de la bandera quedan como acentos.
 - **Letra del rótulo y las tarjetas:** [Kaushan Script](https://fonts.google.com/specimen/Kaushan+Script) (SIL Open Font License), servida localmente en WOFF2 para no depender de fuentes externas.
-- **Logo actual:** el archivo original está en `fotos-originales/logo.webp`; `npm run fotos` genera su versión WebP optimizada para la portada y la tarjeta al compartir.
+- **Logo actual:** el archivo original está en `fotos-originales/logo.webp`; `npm run fotos` recorta sus márgenes transparentes y genera variantes 240, 480 y 720 px para cabecera y portada.
+- **Cabecera:** solo el logotipo, que también vuelve al inicio del catálogo. No hay menú lateral ni selector de tema.
 - **Piezas:** `public/images/sectors/donde-adri.svg` (emblema del sector), `public/images/donde-adri/wordmark.svg` (logotipo tipográfico), `public/icons/*` y `public/favicon.ico` (monograma DA para tamaños pequeños), `public/images/donde-adri/og-card.jpg` (vista previa al compartir).
 
 ## Fotografías
@@ -35,14 +36,16 @@ Las fotos reales están en `fotos-originales/` (fuera de `public/`, así no se d
 
 - **Local:** fachada (Google) y la foto actual del interior, optimizada en WebP hasta 1920 px y usada como fondo fijo en toda la app.
 - **Platos:** bandeja paisa, dorada frita, carne asada, hamburguesa, sándwiches Qbano's, super patacón, alitas, empanadas, cazuela de mariscos y sancocho.
-- **Arepas y chuletas:** fotos del local en la tarjeta de la categoría Arepas y en los tres platos de chuletas.
+- **Arepas y chuletas:** fotos del local en la tarjeta de la categoría Arepas, en sus variantes y en los tres platos de chuletas.
 - **Bebidas:** bebida de frutos rojos, usada en la galería de «Sobre nosotros».
 - **Batidos y zumos:** fotos definitivas de cada fruta subidas al repositorio, más una composición con todas las frutas para la categoría.
 - **Refrescos:** imágenes ilustrativas de cola, naranja, limón, lima-limón, té helado y tónicas.
 
 Las atribuciones y licencias de las fotos de frutas y refrescos están en `fotos-originales/ATRIBUCIONES.md`.
 
-Las fotos se publican en WebP a 480, 640 y 960 px; las fotos de fondo también tienen variante de 1440 px. Las plantillas usan `photoSrcset()` para que el móvil descargue la versión pequeña y solo las imágenes visibles se carguen (`loading="lazy"`); el fondo de la portada se precarga y viaja en la primera petición.
+Las fotos se publican en WebP a 480, 640 y 960 px; el fondo del local llega a 1920 px y el logo tiene variantes de 240, 480 y 720 px. Las plantillas usan `photoSrcset()` para que el móvil descargue la versión pequeña y solo las imágenes visibles se carguen (`loading="lazy"`). La cuadrícula precarga la primera página en 480 px y hace un fundido al terminar de decodificar, para evitar parpadeos al cambiar de categoría.
+
+En la portada, la tarjeta de «Menú del día» queda libre para publicar la propuesta diaria. Junto a la dirección hay una tarjeta de «Sobre nosotros» con enlace directo a las reseñas de Google Maps; la tarjeta del local enlaza a su ficha de Maps.
 
 Para rehacer las versiones optimizadas después de añadir o cambiar un original:
 

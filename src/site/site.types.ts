@@ -117,6 +117,10 @@ export interface SiteLocation {
   name: string;
   address: string;
   area: string;
+  /** Direct Maps listing link, if the location has a verified Google place. */
+  mapsUrl?: string;
+  /** Direct link to leave a Google review for this listing. */
+  reviewsUrl?: string;
   phone: string;
   hours: string;
   hoursLabel?: string;

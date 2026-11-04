@@ -1,36 +1,34 @@
-import { ChangeDetectionStrategy, Component, inject, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { SiteService } from '../services/site.service';
+import { logoSrcset } from '../shared/photo';
 
-/** Fixed header: navigation trigger and logo home button. */
+/** Logo-only header. It doubles as the way back to the catalog home. */
 @Component({
   selector: 'app-top-header',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [],
+  host: { class: 'block w-full' },
   template: `
-    <div class="w-full max-w-md mx-auto px-4 mt-2 mb-2 z-[200] relative pointer-events-auto">
-      <div class="flex items-center gap-4">
-
-        <!-- Navigation (left) -->
-        <button (click)="openSidebar.emit()" aria-label="Abrir navegación"
-                class="w-[54px] h-[54px] shrink-0 rounded-2xl bg-[var(--bg-surface)]/80 border border-[var(--border-main)] flex flex-col items-center justify-center gap-[5px] hover:bg-[var(--bg-hover)] transition-colors backdrop-blur-md shadow-lg pointer-events-auto">
-          <div class="w-6 h-[2px] bg-[var(--text-muted)] rounded-full"></div>
-          <div class="w-6 h-[2px] bg-[var(--text-muted)] rounded-full"></div>
-          <div class="w-6 h-[2px] bg-[var(--text-muted)] rounded-full"></div>
-        </button>
-
-        <!-- Brand (middle): use the official logo instead of repeating the name as text. -->
-        <button (click)="resetView.emit()" aria-label="Volver al inicio del catálogo"
-                class="flex-1 h-[54px] bg-black border border-[var(--border-main)] rounded-2xl px-5 hover:border-[var(--accent-light)] transition-colors flex items-center justify-center shadow-lg pointer-events-auto overflow-hidden relative">
-          <img [src]="site.heroImage()" alt="Donde Adri" class="h-[54px] w-[92px] max-w-full object-contain" />
-        </button>
-
-      </div>
+    <div class="w-full max-w-md mx-auto px-4 z-[200] relative pointer-events-auto transition-[padding,margin] duration-200"
+         [class.mt-1]="!compact()" [class.mb-1]="!compact()"
+         [class.mt-0]="compact()" [class.mb-0]="compact()" [class.px-3]="compact()">
+      <button (click)="resetView.emit()" aria-label="Volver al inicio del catálogo"
+              class="flex w-full items-center justify-center bg-transparent transition-transform duration-200 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              [class.h-20]="!compact()" [class.h-12]="compact()">
+        <img [src]="site.heroImage()"
+             [attr.srcset]="logoSet()"
+             sizes="96px"
+             alt="Donde Adri"
+             class="object-contain drop-shadow-[0_4px_14px_rgba(0,0,0,0.35)] transition-[height] duration-200"
+             [class.h-20]="!compact()" [class.h-12]="compact()"
+             decoding="async" />
+      </button>
     </div>
   `,
 })
 export class TopHeaderComponent {
   readonly site = inject(SiteService);
+  readonly logoSet = computed(() => logoSrcset(this.site.heroImage()));
+  compact = input(false);
   resetView = output<void>();
-  openSidebar = output<void>();
 }

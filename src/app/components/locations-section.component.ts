@@ -16,46 +16,67 @@ import type { SiteLocation } from '../../site/site.types';
   selector: 'app-locations-section',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'block w-full' },
   imports: [CommonModule, IconComponent],
   template: `
-    <div class="w-full max-w-md mt-8 px-4 transition-all duration-500" [class.flex-1]="detailOpen()">
+    <div class="w-full max-w-md mx-auto mt-8 px-4 transition-all duration-500" [class.flex-1]="detailOpen()">
       @if (activeBox() === null) {
-        <div class="grid grid-cols-2 gap-4">
-          @for (location of locations(); track location.id) {
-            <div class="bg-[var(--bg-surface)]/95 border border-[var(--border-main)] rounded-2xl p-4 backdrop-blur-md transition-all group flex flex-col items-center text-center shadow-lg relative overflow-hidden font-card">
-              <div class="absolute inset-0 bg-[var(--bg-main)] opacity-20 group-hover:opacity-30 transition-opacity"></div>
-              <div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#ffffff]/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-              <span class="relative text-[var(--text-muted)] font-montserrat font-bold text-[10px] mb-1">{{ location.eyebrow }}</span>
-              <span class="relative text-[var(--text-main)] font-montserrat font-black text-sm group-hover:text-[var(--text-sec)] transition-colors">{{ location.name }}</span>
-              <div class="relative mt-3 flex w-full items-center justify-center gap-2">
-                <button type="button" (click)="setActiveBox.emit(location.id)"
-                        class="rounded-full border border-[var(--border-main)] px-3 py-1.5 text-xs text-[var(--text-sec)] hover:bg-[var(--bg-hover)] transition-colors">
-                  Datos y horario
-                </button>
+        <div class="grid grid-cols-2 gap-3">
+          @for (location of locations(); track location.id; let first = $first) {
+            <article class="min-h-44 rounded-2xl border border-white/35 bg-transparent p-3 flex flex-col items-center text-center font-card">
+              <mat-icon class="text-white/90 drop-shadow-md">location_on</mat-icon>
+              <span class="mt-1 text-sm text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">{{ location.name }}</span>
+              <span class="mt-1 text-xs leading-snug text-white/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">{{ location.address }}</span>
+              <div class="mt-auto w-full pt-3 flex flex-col gap-1.5">
                 <a [href]="mapsHref(location)" target="_blank" rel="noopener noreferrer"
                    [attr.aria-label]="'Cómo llegar a ' + location.name + ' en Google Maps'"
-                   class="rounded-full bg-[var(--color-accent)] px-3 py-1.5 text-xs text-[var(--color-on-accent)] hover:brightness-110 transition-all">
+                   class="rounded-full bg-[var(--color-accent)] px-3 py-2 text-xs text-[var(--color-on-accent)] hover:brightness-110 transition-all">
                   Cómo llegar
                 </a>
+                <button type="button" (click)="setActiveBox.emit(location.id)"
+                        class="rounded-full border border-white/35 bg-black/15 px-3 py-2 text-xs text-white hover:bg-black/30 transition-colors">
+                  Horario y contacto
+                </button>
               </div>
-            </div>
+            </article>
+
+            @if (first) {
+              <article class="min-h-44 rounded-2xl border border-white/35 bg-transparent p-3 flex flex-col items-center text-center font-card">
+                <span class="mt-1 text-base text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">Sobre nosotros</span>
+                <p class="mt-2 text-xs leading-snug text-white/90 line-clamp-3 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+                  {{ site.content().about.lead }}
+                </p>
+                <div class="mt-auto w-full pt-3 flex flex-col gap-1.5">
+                  <button type="button" (click)="setActiveBox.emit('about')"
+                          class="rounded-full border border-white/35 bg-black/15 px-3 py-2 text-xs text-white hover:bg-black/30 transition-colors">
+                    Conócenos
+                  </button>
+                  @if (location.reviewsUrl) {
+                    <a [href]="location.reviewsUrl" target="_blank" rel="noopener noreferrer"
+                       class="rounded-full bg-[var(--color-accent)] px-3 py-2 text-xs text-[var(--color-on-accent)] hover:brightness-110 transition-all">
+                      Deja una reseña
+                    </a>
+                  }
+                </div>
+              </article>
+            }
           }
         </div>
       } @else if (selectedLocation(); as location) {
-        <div class="fixed inset-0 z-[150] bg-[var(--bg-main)]/88 backdrop-blur-xl overflow-y-auto pt-24 pb-12 px-4 animate-slide-up flex flex-col items-center">
+        <div class="fixed inset-0 z-[150] bg-black/25 backdrop-blur-sm overflow-y-auto pt-20 pb-8 px-4 animate-slide-up flex flex-col items-center">
           <button (click)="setActiveBox.emit(null)"
                   [attr.aria-label]="'Cerrar ' + location.name"
-                  class="fixed top-24 left-4 z-[200] w-12 h-12 rounded-full bg-[var(--bg-surface)] border border-[var(--border-main)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-hover)] transition-colors shadow-lg">
+                  class="fixed top-20 left-4 z-[200] w-10 h-10 rounded-full bg-black/30 border border-white/30 flex items-center justify-center text-white hover:bg-black/45 transition-colors shadow-lg">
             <mat-icon>close</mat-icon>
           </button>
-          <div class="w-full max-w-md bg-[var(--bg-surface)] border border-[var(--border-main)] rounded-[2.5rem] p-8 shadow-2xl mt-8 font-card">
-            <h2 class="font-montserrat font-black text-2xl text-[var(--text-main)] mb-8 text-center">{{ location.name }}</h2>
+          <div class="w-full max-w-md bg-black/25 backdrop-blur-md border border-white/30 rounded-3xl p-5 shadow-xl mt-8 font-card">
+            <h2 class="font-montserrat text-2xl text-white mb-5 text-center">{{ location.name }}</h2>
             <div class="flex flex-col gap-4 text-left">
-              <div class="flex items-center gap-4 p-4 bg-[var(--bg-surface)]/50 rounded-2xl border border-[var(--border-light)]">
+              <div class="flex items-center gap-4 p-3 bg-black/20 rounded-2xl border border-white/20">
                 <mat-icon class="text-[var(--text-muted)]">location_on</mat-icon>
                 <div>
-                  <p class="text-[var(--text-sec)] font-bold">{{ location.address }}</p>
-                  <p class="text-[var(--text-muted)] text-sm">{{ location.area }}</p>
+                  <p class="text-white font-bold">{{ location.address }}</p>
+                  <p class="text-white/75 text-sm">{{ location.area }}</p>
                 </div>
               </div>
               <a [href]="mapsHref(location)" target="_blank" rel="noopener noreferrer"
@@ -63,15 +84,15 @@ import type { SiteLocation } from '../../site/site.types';
                 <mat-icon>map</mat-icon>
                 Abrir en Google Maps
               </a>
-              <div class="flex items-center gap-4 p-4 bg-[var(--bg-surface)]/50 rounded-2xl border border-[var(--border-light)]">
+              <div class="flex items-center gap-4 p-3 bg-black/20 rounded-2xl border border-white/20">
                 <mat-icon class="text-[var(--text-muted)]">phone</mat-icon>
-                <p class="text-[var(--text-sec)]">{{ location.phone }}</p>
+                <p class="text-white">{{ location.phone }}</p>
               </div>
-              <div class="flex items-center gap-4 p-4 bg-[var(--bg-surface)]/50 rounded-2xl border border-[var(--border-light)]">
+              <div class="flex items-center gap-4 p-3 bg-black/20 rounded-2xl border border-white/20">
                 <mat-icon class="text-[var(--text-muted)]">schedule</mat-icon>
                 <div>
-                  <p class="text-[var(--text-sec)]">{{ location.hoursLabel ?? 'Horario' }}</p>
-                  <p class="text-[var(--text-muted)] text-sm">{{ location.hours }}</p>
+                  <p class="text-white">{{ location.hoursLabel ?? 'Horario' }}</p>
+                  <p class="text-white/75 text-sm">{{ location.hours }}</p>
                 </div>
               </div>
             </div>
@@ -96,6 +117,7 @@ export class LocationsSectionComponent {
   readonly detailOpen = computed(() => this.selectedLocation() !== undefined);
 
   mapsHref(location: SiteLocation): string {
+    if (location.mapsUrl) return location.mapsUrl;
     const query = [location.name, location.address, location.area].filter(Boolean).join(', ');
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
   }

@@ -47,7 +47,7 @@ export interface DisplayCard {
     '(pointerleave)': 'onPointerUp($event)',
   },
   template: `
-    <div class="relative w-full flex-1 min-h-[450px] max-h-[600px] flex flex-col items-center justify-center perspective-[1200px] transform-style-3d pointer-events-none mb-6 touch-pan-y transition-all duration-500">
+    <div class="relative w-full flex-1 min-h-[420px] max-h-[560px] flex flex-col items-center justify-center perspective-[1200px] transform-style-3d pointer-events-none mb-3 touch-pan-y transition-all duration-300">
 
       <!-- Cards Container -->
       <div class="relative w-full flex-1 min-h-0 transform-style-3d z-10 pointer-events-none transition-opacity duration-300"
@@ -61,13 +61,13 @@ export interface DisplayCard {
                [style.pointer-events]="cardStyles()[i]?.opacity === 0 ? 'none' : 'auto'">
             
             <!-- Card -->
-            <div class="w-full h-full relative rounded-[24px] bg-[var(--bg-surface)]/94 border border-white/70 flex flex-col items-center justify-end p-6 cursor-pointer overflow-hidden transition-all duration-500 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/50 shadow-2xl group/card"
+            <div class="w-full h-full relative rounded-[24px] bg-transparent border border-white/45 flex flex-col items-center justify-end p-6 cursor-pointer overflow-hidden transition-transform duration-300 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/50 shadow-xl group/card"
                  role="button"
                  tabindex="0"
                  [attr.aria-label]="'Seleccionar ' + card.title"
                  [ngClass]="{
                     'border-[var(--border-light)] shadow-lg': cardStyles()[i]?.isFront,
-                   'animate-vibrate-expand': selectedItemId() === card.id
+                    'ring-2 ring-[var(--color-accent)]/60': selectedItemId() === card.id
                  }"
                  (click)="onCardSelect(card, i)"
                  (keydown.enter)="onCardSelect(card, i)"
@@ -83,50 +83,57 @@ export interface DisplayCard {
                      [attr.srcset]="srcset(card.image)"
                      sizes="(min-width: 768px) 420px, 72vw"
                      alt=""
-                     loading="lazy"
+                     [attr.loading]="cardStyles()[i]?.isFront ? 'eager' : 'lazy'"
                      decoding="async"
-                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 opacity-100"
-                     [ngClass]="{'scale-110': cardStyles()[i]?.isFront, 'scale-100 opacity-65': !cardStyles()[i]?.isFront}"
-                     referrerpolicy="no-referrer" />
+                     class="absolute inset-0 w-full h-full object-cover transition-[opacity,transform] duration-500 ease-out"
+                     [style.opacity]="isImageLoaded(card.id) ? (cardStyles()[i]?.isFront ? 1 : 0.7) : 0"
+                     [class.scale-110]="cardStyles()[i]?.isFront"
+                     (load)="markImageLoaded(card.id)"
+                     (error)="markImageLoaded(card.id)"
+                     referrerpolicy="no-referrer"
+                     [attr.fetchpriority]="cardStyles()[i]?.isFront ? 'high' : 'low'" />
                 <!-- Dark Gradient Overlay for text readability -->
-                <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg-surface)] via-[var(--bg-surface)]/70 to-[var(--bg-surface)]/10 transition-opacity duration-500"
-                     [ngClass]="{'opacity-85': !cardStyles()[i]?.isFront, 'opacity-95': cardStyles()[i]?.isFront}"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent transition-opacity duration-300"
+                     [ngClass]="{'opacity-55': !cardStyles()[i]?.isFront, 'opacity-80': cardStyles()[i]?.isFront}"></div>
+              } @else {
+                <!-- Artwork categories have no photo. A local gradient keeps the
+                     copy readable while the room stays visible through the card. -->
+                <div class="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/70 via-black/25 to-transparent"></div>
               }
 
               <!-- Sparkles / Fire effect container (Removed for wireframe) -->
 
               <!-- Content -->
-              <div class="relative z-10 flex flex-col items-center text-center gap-2 transform transition-all duration-700 w-full font-card"
+              <div class="relative z-10 flex flex-col items-center text-center gap-2 transform transition-transform duration-300 w-full font-card"
                    [ngClass]="{'translate-y-0 scale-100': cardStyles()[i]?.isFront, 'translate-y-4 scale-90 opacity-60': !cardStyles()[i]?.isFront}">
                 
-                @if (card.icon && !card.image && viewState() === 'categories') {
-                  <mat-icon class="text-4xl !w-10 !h-10 transition-colors duration-500 mb-2"
-                            [style.color]="cardStyles()[i]?.isFront ? 'var(--text-muted)' : 'var(--text-dim)'"
-                            [ngClass]="{'drop-shadow-md': cardStyles()[i]?.isFront}">
+                @if (card.icon && viewState() === 'categories') {
+                  <mat-icon class="text-4xl !w-10 !h-10 transition-colors duration-500 mb-2 drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]"
+                            [style.color]="card.image ? '#fff' : (cardStyles()[i]?.isFront ? 'var(--text-main)' : 'var(--text-muted)')">
                     {{ card.icon }}
                   </mat-icon>
                 }
                 
                 <h2 class="font-montserrat font-black text-2xl tracking-wide transition-all duration-500"
-                    [style.color]="cardStyles()[i]?.isFront ? 'var(--text-main)' : 'var(--text-muted)'"
+                    [style.color]="card.image ? '#fff' : (cardStyles()[i]?.isFront ? 'var(--text-main)' : 'var(--text-muted)')"
                     [ngClass]="{'drop-shadow-md scale-105': cardStyles()[i]?.isFront}">
                   {{ card.title }}
                 </h2>
 
                 @if (card.meta) {
-                  <p class="text-xs tracking-wide text-[var(--text-muted)] transition-opacity duration-500"
+                  <p class="text-xs tracking-wide text-white/90 transition-opacity duration-200 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]"
                      [ngClass]="{'opacity-100': cardStyles()[i]?.isFront, 'opacity-0': !cardStyles()[i]?.isFront}">
                     {{ card.meta }}
                   </p>
                 }
 
                 @if (card.price) {
-                  <span class="text-[var(--text-main)] font-mono text-xl font-bold mt-1 transition-all duration-500"
+                  <span class="text-white font-mono text-xl font-bold mt-1 transition-transform duration-200 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]"
                         [ngClass]="{'scale-110': cardStyles()[i]?.isFront}">{{ card.price }}</span>
                 }
 
                 @if (card.subtitle) {
-                  <p class="text-[var(--text-muted)] text-sm mt-2 leading-relaxed px-2 transition-all duration-500 line-clamp-2"
+                  <p class="text-white/90 text-sm mt-2 leading-relaxed px-2 transition-opacity duration-200 line-clamp-2 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]"
                      [ngClass]="{'opacity-100': cardStyles()[i]?.isFront, 'opacity-0': !cardStyles()[i]?.isFront}">{{ card.subtitle }}</p>
                 }
               </div>
@@ -175,6 +182,19 @@ export class Carousel3dComponent {
 
   progress = signal(1); // Start at index 1
   selectedItemId = signal<string | null>(null);
+  /** Photographs that have finished decoding; used for a soft cross-fade. */
+  private loadedImages = signal<Set<string>>(new Set());
+
+  isImageLoaded(id: string): boolean {
+    return this.loadedImages().has(id);
+  }
+
+  markImageLoaded(id: string): void {
+    if (this.loadedImages().has(id)) return;
+    const next = new Set(this.loadedImages());
+    next.add(id);
+    this.loadedImages.set(next);
+  }
 
   private isDragging = false;
   private hasDragged = false;

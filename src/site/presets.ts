@@ -296,9 +296,8 @@ const MENU: SitePreset = {
       background: 'images/donde-adri/fotos/interior-1920.webp',
     },
     promo: {
-      label: 'Especialidad de la casa',
-      detail: 'Bandeja paisa · 17,50 €',
-      image: 'images/donde-adri/fotos/bandeja-paisa-banner-960.webp',
+      label: 'Menú del día',
+      detail: 'Pregunta por la propuesta de hoy.',
     },
     about: {
       title: 'Sabor de hogar',
@@ -330,6 +329,8 @@ const MENU: SitePreset = {
         name: 'Donde Adri',
         address: 'Carrer de Manresa, 1, local 1',
         area: '08226 Terrassa · Barcelona',
+        mapsUrl: 'https://www.google.com/maps/place/Donde+Adri/@41.5753087,2.017945,17z/data=!3m1!4b1!4m6!3m5!1s0x12a493480ec4ac2b:0x686d88871e146c5c!8m2!3d41.5753087!4d2.017945!16s%2Fg%2F11h2bfg2k3?entry=ttu',
+        reviewsUrl: 'https://search.google.com/local/writereview?placeid=ChIJK6zEDkiTpBIRXGwUHoeIbWg',
         phone: '+34 625 31 37 79',
         hours: '10:30 - 00:00 · vie-sáb hasta 00:30',
         hoursLabel: 'Martes - domingo · lunes cerrado',
@@ -567,7 +568,7 @@ const MENU: SitePreset = {
       subtitle: 'Hechas al momento',
       icon: 'bakery_dining',
       image: 'images/donde-adri/fotos/arepas-960.webp',
-      itemImage: 'images/donde-adri/arepas.svg',
+      itemImage: 'images/donde-adri/fotos/arepas-960.webp',
       description: 'Arepas de maíz rellenas, hechas al momento.',
       items: [
         { name: 'Queso', price: 6, description: 'Arepa de maíz con queso.' },

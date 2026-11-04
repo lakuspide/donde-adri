@@ -57,12 +57,8 @@ describe('CarouselCylinderComponent', () => {
     }
   });
 
-  it('opening a panel closes the sidebar', () => {
-    component.showSidebar.set(true);
-
+  it('opening a panel sets the active box', () => {
     component.openPanel('terms');
-
-    expect(component.showSidebar()).toBe(false);
     expect(component.activeBox()).toBe('terms');
   });
 

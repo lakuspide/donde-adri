@@ -57,7 +57,13 @@
       imagesizes="100vw"
       fetchpriority="high"
     />
-    <link rel="preload" as="image" href="images/donde-adri/fotos/logo-480.webp" />
+    <link
+      rel="preload"
+      as="image"
+      href="images/donde-adri/fotos/logo-480.webp"
+      imagesrcset="images/donde-adri/fotos/logo-240.webp 240w, images/donde-adri/fotos/logo-480.webp 480w, images/donde-adri/fotos/logo-720.webp 720w"
+      imagesizes="(min-width: 768px) 42rem, 92vw"
+    />
 
     <!-- Structured data so Google can show the address, hours and socials. -->
     <script type="application/ld+json">

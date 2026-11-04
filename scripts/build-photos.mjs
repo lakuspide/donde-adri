@@ -69,7 +69,7 @@ const photos = [
     crop: [0, 800, 1066, 800],
   },
   { file: 'bebida-frutas.jpg', out: 'bebida-frutas', widths: [480, 640, 960] },
-  { file: 'logo.webp', out: 'logo', widths: [480, 960], quality: 88 },
+  { file: 'logo.webp', out: 'logo', widths: [240, 480, 720], quality: 82, trim: true },
   { file: 'cola.jpg', out: 'refresco-cola', widths: [480, 640, 960] },
   { file: 'refresco-naranja.jpg', out: 'refresco-naranja', widths: [480, 640, 960] },
   { file: 'refresco-limon.jpg', out: 'refresco-limon', widths: [480, 640, 960] },
@@ -91,6 +91,9 @@ for (const photo of photos) {
 
   for (const width of photo.widths) {
     let pipeline = sharp(input).rotate();
+    if (photo.trim) {
+      pipeline = pipeline.trim({ threshold: 1 });
+    }
     if (photo.crop) {
       const [left, top, cropWidth, cropHeight] = photo.crop;
       pipeline = pipeline.extract({
@@ -105,7 +108,7 @@ for (const photo of photos) {
     const output = path.join(target, name);
     const info = await pipeline
       .resize({ width, withoutEnlargement: true })
-      .webp({ quality: photo.quality ?? 72, effort: 6, smartSubsample: true })
+      .webp({ quality: photo.quality ?? 68, effort: 6, smartSubsample: true })
       .toFile(output);
 
     total += info.size;

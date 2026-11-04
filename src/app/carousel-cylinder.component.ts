@@ -4,17 +4,14 @@ import { CartService } from './services/cart.service';
 import { CatalogItem, CatalogCategory } from './models/catalog';
 import { PanelId } from './models/panel';
 import { CatalogService } from './services/catalog.service';
-import { AuthService, Role } from './services/auth.service';
 import { ProductModalComponent } from './components/product-modal.component';
 import { CheckoutDrawerComponent } from './components/checkout-drawer.component';
-import { SidebarMenuComponent } from './components/sidebar-menu.component';
-import { LoginModalComponent } from './components/login-modal.component';
 import { LocationsSectionComponent } from './components/locations-section.component';
 import { TermsSectionComponent } from './components/terms-section.component';
 import { HistorySectionComponent } from './components/history-section.component';
 import { TopHeaderComponent } from './components/top-header.component';
 import { HeroSectionComponent } from './components/hero-section.component';
-import { photoSrcset } from './shared/photo';
+import { photoSrcset, photoPreview } from './shared/photo';
 import { SectorSwitcherComponent } from './components/sector-switcher.component';
 import { Carousel3dComponent, DisplayCard } from './components/carousel-3d.component';
 import { PwaUpdateService } from './services/pwa-update.service';
@@ -29,12 +26,11 @@ const ITEMS_PER_PAGE = 16;
   selector: 'app-carousel-cylinder',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, IconComponent, ProductModalComponent, CheckoutDrawerComponent, SidebarMenuComponent, LoginModalComponent, LocationsSectionComponent, TermsSectionComponent, HistorySectionComponent, TopHeaderComponent, HeroSectionComponent, Carousel3dComponent, SectorSwitcherComponent],
+  imports: [CommonModule, IconComponent, ProductModalComponent, CheckoutDrawerComponent, LocationsSectionComponent, TermsSectionComponent, HistorySectionComponent, TopHeaderComponent, HeroSectionComponent, Carousel3dComponent, SectorSwitcherComponent],
   template: `
     <div class="w-full min-h-screen text-[var(--text-sec)] font-sans overflow-x-hidden relative">
 
-      <!-- Restaurant photo behind every screen. The scrim is lighter in the
-           middle so the room stays visible while text keeps its contrast. -->
+      <!-- The restaurant photo is the clear, unfiltered canvas behind the UI. -->
       <div class="fixed inset-0 w-full h-full z-0 pointer-events-none bg-[var(--bg-main)]">
         @if (heroPhoto(); as photo) {
           <img [src]="photo"
@@ -45,7 +41,6 @@ const ITEMS_PER_PAGE = 16;
                fetchpriority="high"
                decoding="async"
                class="absolute inset-0 w-full h-full object-cover object-center" />
-          <div class="absolute inset-0 photo-veil"></div>
         } @else {
           <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
           <div class="absolute inset-0 bg-gradient-to-b from-[var(--bg-main)]/80 via-transparent to-[var(--bg-main)]/90"></div>
@@ -61,22 +56,17 @@ const ITEMS_PER_PAGE = 16;
       </app-hero-section>
 
       <!-- CATALOG SECTION (Compact Layout) -->
-      <section class="absolute inset-0 w-full h-[100dvh] z-[40] transition-opacity duration-1000 flex flex-col"
+      <section class="absolute inset-0 w-full h-[100dvh] z-[40] transition-opacity duration-500 flex flex-col"
                [class.opacity-0]="appMode() !== 'catalog'"
                [class.pointer-events-none]="appMode() !== 'catalog'"
                [attr.inert]="appMode() !== 'catalog' ? '' : null"
                [attr.aria-hidden]="appMode() !== 'catalog' ? 'true' : null">
         
-        <!-- Sensory Glow -->
-        <div class="catalog-glow absolute inset-0 pointer-events-none z-0"></div>
-        <!-- Fade at the bottom so the pager and hint stay readable over the photo. -->
-        <div class="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[var(--bg-main)]/90 via-[var(--bg-main)]/45 to-transparent pointer-events-none z-0"></div>
-        
         <!-- FIXED TOP HEADER -->
         <div class="flex-none w-full pt-safe z-[200]">
           <app-top-header
             (resetView)="resetToHome()"
-            (openSidebar)="showSidebar.set(true)">
+            [compact]="viewState() === 'items'">
           </app-top-header>
         </div>
 
@@ -101,7 +91,7 @@ const ITEMS_PER_PAGE = 16;
           @if (activeBox() === null || activeBox() === 'catalog') {
             <!-- The carousel cards are the controls; selecting one also leaves
                  the compact home teaser layout for the full catalog view. -->
-            <div id="system-section" class="relative w-full flex-1 flex flex-col items-center justify-center pointer-events-auto mb-6 touch-pan-y transition-all duration-500">
+             <div id="system-section" class="relative w-full flex-1 flex flex-col items-center justify-center pointer-events-auto mb-2 touch-pan-y transition-all duration-300">
 
               <!-- Carousel Controls (Back Button) -->
               @if (activeBox() === 'catalog') {
@@ -110,15 +100,15 @@ const ITEMS_PER_PAGE = 16;
                      [class.pointer-events-none]="viewState() === 'categories'">
                   <!-- Back Button -->
                   <button (click)="goBack(); $event.stopPropagation()" 
-                           class="flex items-center gap-2 bg-[var(--bg-surface)]/95 backdrop-blur-md border border-[var(--border-main)] px-7 py-3 rounded-full hover:bg-[var(--bg-hover)] transition-all text-[var(--text-main)] shadow-lg active:scale-95">
+                           class="flex items-center gap-2 bg-black/25 backdrop-blur-sm border border-white/35 px-5 py-2.5 rounded-full hover:bg-black/35 transition-all text-white shadow-md active:scale-95">
                     <mat-icon class="text-[var(--text-muted)]">arrow_back</mat-icon>
-                    <span class="text-sm font-card text-[var(--text-main)]">Volver</span>
+                    <span class="text-sm font-card">Volver</span>
                   </button>
                 </div>
               }
 
       <!-- CatalogCategory Title (when in items view) -->
-      <div class="absolute top-24 left-0 w-full flex flex-col items-center z-[200] pointer-events-none transition-all duration-500"
+       <div class="absolute top-20 md:top-24 left-0 w-full flex flex-col items-center z-[200] pointer-events-none transition-all duration-300"
            [ngClass]="{'opacity-0 -translate-y-4': viewState() === 'categories'}">
         <mat-icon class="text-[var(--text-muted)] text-3xl mb-2 drop-shadow-md">{{ activeCategory()?.icon }}</mat-icon>
         <h1 class="font-montserrat font-black text-3xl text-[var(--text-main)] text-center leading-none drop-shadow-lg">
@@ -147,7 +137,8 @@ const ITEMS_PER_PAGE = 16;
 
       <!-- Grid View for Items: 16 per page, horizontal pager, vertical scroll inside a page -->
       <div [class.hidden]="viewState() !== 'items'"
-           class="w-full h-[60vh] flex flex-col transition-opacity duration-300"
+           class="w-full flex flex-col transition-opacity duration-300"
+           [ngClass]="viewState() === 'items' ? 'h-[54dvh] md:h-[60vh]' : 'h-[60vh]'"
            [class.opacity-0]="isTransitioning()">
 
         <div class="relative flex-1 min-h-0 overflow-hidden">
@@ -162,15 +153,15 @@ const ITEMS_PER_PAGE = 16;
                (pointerup)="onPagePointerUp($event)"
                (pointercancel)="onPagePointerUp($event)">
             @for (page of paginatedItems(); track $index) {
-              <div class="w-full min-w-0 h-full flex-shrink-0 px-4 pt-28 pb-4 overflow-y-auto scroll-x-locked overscroll-contain touch-pan-y"
+             <div class="w-full min-w-0 h-full flex-shrink-0 px-4 pt-20 md:pt-28 pb-2 overflow-y-auto scroll-x-locked overscroll-contain touch-pan-y"
                    [attr.data-page-index]="$index">
                 <!-- 2 cards per row on phones, 4 from tablet up (16 is a
                      multiple of both). A wrapping row instead of a grid so the
                      last, incomplete row stays centered; the block itself is
                      capped and centered on tablets and desktops. -->
-                <div class="flex flex-wrap justify-center gap-2 pb-32 w-full max-w-5xl mx-auto">
+                <div class="flex flex-wrap justify-center gap-2 pb-20 w-full max-w-5xl mx-auto">
                   @for (item of page; track item.id) {
-                    <div class="min-h-[168px] bg-[var(--bg-surface)]/95 border border-white/70 rounded-xl p-2 flex flex-col items-center justify-center cursor-pointer hover:bg-[var(--bg-surface)] transition-colors active:scale-95 min-w-0 grow-0 shrink-0 basis-[calc(50%_-_0.25rem)] md:basis-[calc(25%_-_0.375rem)] shadow-lg font-card"
+                    <div class="relative min-h-[144px] md:min-h-[168px] bg-transparent border border-white/35 rounded-xl p-2 flex flex-col items-center justify-center cursor-pointer hover:bg-black/10 transition-colors active:scale-[0.99] min-w-0 grow-0 shrink-0 basis-[calc(50%_-_0.25rem)] md:basis-[calc(25%_-_0.375rem)] font-card overflow-hidden"
                          role="button"
                          tabindex="0"
                          [attr.data-catalog-item]="item.id"
@@ -178,7 +169,7 @@ const ITEMS_PER_PAGE = 16;
                          (click)="onCardSelect(item)"
                          (keydown.enter)="onCardSelect(item)">
                       @if (srcset(item.image)) {
-                        <div class="w-full aspect-[4/3] bg-transparent rounded-lg mb-1.5 overflow-hidden relative border border-white/15">
+                         <div class="w-full aspect-[4/3] bg-transparent rounded-lg mb-1.5 overflow-hidden relative border border-white/20">
                           <img [src]="item.image"
                                [attr.srcset]="srcset(item.image)"
                                sizes="(min-width: 768px) 25vw, 46vw"
@@ -186,11 +177,16 @@ const ITEMS_PER_PAGE = 16;
                                loading="lazy"
                                decoding="async"
                                draggable="false"
-                               class="absolute inset-0 w-full h-full object-cover">
+                               [style.opacity]="isItemLoaded(item.id) ? 1 : 0"
+                               (load)="markItemLoaded(item.id)"
+                               (error)="markItemLoaded(item.id)"
+                               class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-out"
+                               fetchpriority="low">
                         </div>
                       }
-                      <span class="text-sm font-card text-center text-[var(--text-sec)] line-clamp-2 leading-tight w-full">{{item.title}}</span>
-                      <span class="text-[10px] text-[var(--text-muted)] mt-1">{{item.price}}</span>
+                      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
+                      <span class="relative text-sm font-card text-center text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)] line-clamp-2 leading-tight w-full">{{item.title}}</span>
+                      <span class="relative text-[10px] text-white/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)] mt-1">{{item.price}}</span>
                     </div>
                   }
                 </div>
@@ -201,11 +197,11 @@ const ITEMS_PER_PAGE = 16;
 
         <!-- Page position and controls: dots, counter and arrows, no infinite scroll -->
         @if (pageCount() > 1) {
-          <div class="flex-none h-11 flex items-center justify-center gap-2"
+         <div class="flex-none h-9 flex items-center justify-center gap-1.5"
                role="group"
                 aria-label="Páginas de variantes">
             <button type="button"
-                    class="w-9 h-9 rounded-full bg-[var(--bg-surface)]/70 border border-[var(--border-main)] flex items-center justify-center text-[var(--text-muted)] active:scale-95 transition-all"
+                     class="w-8 h-8 rounded-full bg-black/20 border border-white/35 flex items-center justify-center text-white active:scale-95 transition-all"
                     aria-label="Página anterior"
                     (click)="previousPage()">
               <mat-icon>chevron_left</mat-icon>
@@ -213,7 +209,7 @@ const ITEMS_PER_PAGE = 16;
 
             @for (page of paginatedItems(); track $index; let pageIndex = $index) {
               <button type="button"
-                      class="p-1.5 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/60"
+                       class="p-1 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/60"
                       [attr.aria-label]="'Ir a la página ' + (pageIndex + 1)"
                       [attr.aria-current]="currentPage() === pageIndex ? 'true' : null"
                       (click)="goToPage(pageIndex)">
@@ -226,7 +222,7 @@ const ITEMS_PER_PAGE = 16;
             <span class="ml-1 text-[10px] font-mono text-[var(--text-dim)] tabular-nums">{{ currentPage() + 1 }}/{{ pageCount() }}</span>
 
             <button type="button"
-                    class="w-9 h-9 rounded-full bg-[var(--bg-surface)]/70 border border-[var(--border-main)] flex items-center justify-center text-[var(--text-muted)] active:scale-95 transition-all"
+                     class="w-8 h-8 rounded-full bg-black/20 border border-white/35 flex items-center justify-center text-white active:scale-95 transition-all"
                     aria-label="Página siguiente"
                     (click)="nextPage()">
               <mat-icon>chevron_right</mat-icon>
@@ -293,14 +289,14 @@ const ITEMS_PER_PAGE = 16;
     }
 
     <!-- Floating Action Buttons -->
-    <div class="absolute bottom-8 right-8 z-[500] flex flex-col gap-4">
+     <div class="absolute bottom-4 right-4 z-[500] flex flex-col gap-4">
       <!-- Cart Indicator -->
       @if (site.features().cart && cartService.totalItems() > 0 && (activeBox() === null || activeBox() === 'catalog')) {
         <button (click)="showCheckout.set(true)"
                 aria-label="Abrir carrito"
-                class="relative w-14 h-14 rounded-full bg-[var(--bg-hover)] border border-[var(--border-main)] flex items-center justify-center text-[var(--text-main)] hover:bg-[var(--border-main)] transition-all shadow-xl pointer-events-auto group">
+                 class="relative w-12 h-12 rounded-full bg-black/30 border border-white/35 flex items-center justify-center text-white hover:bg-black/45 transition-all shadow-lg pointer-events-auto group">
           <mat-icon class="text-[var(--text-muted)] group-hover:scale-110 transition-transform">shopping_cart</mat-icon>
-          <span class="absolute -top-2 -right-2 bg-[var(--text-dim)] text-[var(--text-main)] text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center shadow-lg border-2 border-[var(--bg-main)]">
+           <span class="absolute -top-1.5 -right-1.5 bg-[var(--color-accent)] text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-md border border-white/60">
             {{ cartService.totalItems() }}
           </span>
         </button>
@@ -313,31 +309,6 @@ const ITEMS_PER_PAGE = 16;
         <app-checkout-drawer (closeModal)="closeCheckout()"></app-checkout-drawer>
       }
     }
-
-    <!-- Sidebar navigation -->
-    @defer (when showSidebar()) {
-      @if (showSidebar()) {
-        <app-sidebar-menu
-          (closeSidebar)="showSidebar.set(false)"
-          (logout)="logout()"
-          (openLoginModal)="openLoginModal()"
-          (openPanel)="openPanel($event)">
-        </app-sidebar-menu>
-      }
-    }
-
-    <!-- Login Modal (Mock) -->
-    @defer (when showLoginModal() && site.features().auth) {
-      @if (showLoginModal() && site.features().auth) {
-        <app-login-modal
-          (closeModal)="showLoginModal.set(false)"
-          (login)="mockLogin($event.email, $event.role)">
-        </app-login-modal>
-      }
-    }
-
-
-
 
     <!-- Service worker update prompt (only when a new build is waiting) -->
     @if (pwaUpdateService.updateReady()) {
@@ -354,7 +325,7 @@ const ITEMS_PER_PAGE = 16;
 
     <!-- Demo-only sector switcher. Hidden while a panel or overlay is open so
          it never covers the panel's own content. -->
-    @if (site.demoMode && activeBox() === null && !showCheckout() && !isProductModalOpen() && !showSidebar() && !showLoginModal()) {
+    @if (site.demoMode && activeBox() === null && !showCheckout() && !isProductModalOpen()) {
       <app-sector-switcher (presetChanged)="onPresetChanged()"></app-sector-switcher>
     }
 
@@ -397,16 +368,25 @@ export class CarouselCylinderComponent {
   activeCategory = signal<CatalogCategory | null>(null);
   
   cartService = inject(CartService);
-  authService = inject(AuthService);
 
-  
   isTransitioning = signal(false);
   categoryProgress = signal(1);
+  /** Item photos that have decoded; keeps the grid from flashing empty. */
+  private loadedItems = signal<Set<string>>(new Set());
+
+  isItemLoaded(id: string): boolean {
+    return this.loadedItems().has(id);
+  }
+
+  markItemLoaded(id: string): void {
+    if (this.loadedItems().has(id)) return;
+    const next = new Set(this.loadedItems());
+    next.add(id);
+    this.loadedItems.set(next);
+  }
 
   // Order Flow State
   showCheckout = signal(false);
-  showSidebar = signal(false);
-  showLoginModal = signal(false);
   isProductModalOpen = signal(false);
   selectedProduct = signal<CatalogItem | null>(null);
   showToast = signal(false);
@@ -498,8 +478,19 @@ export class CarouselCylinderComponent {
       // Play a subtle sound
       // Removed audio for wireframe
       
+      // Warm the first grid page at 480 px before the view swaps. Without
+      // this the cards appeared empty for a beat on a cold mobile visit.
+      const category = card.originalData as CatalogCategory;
+      for (const item of category.items.slice(0, ITEMS_PER_PAGE)) {
+        const preview = photoPreview(item.image);
+        if (preview) {
+          const image = new Image();
+          image.src = preview;
+        }
+      }
+
       setTimeout(() => {
-        this.activeCategory.set(card.originalData as CatalogCategory);
+        this.activeCategory.set(category);
         this.viewState.set('items');
         this.isTransitioning.set(false);
       }, 300); // Wait for fade out
@@ -635,9 +626,8 @@ export class CarouselCylinderComponent {
 
   // --- View Methods ---
 
-  /** Opens a section from the sidebar and closes it in the same beat. */
+  /** Opens a content panel from an external control or deep link. */
   openPanel(panel: PanelId) {
-    this.showSidebar.set(false);
     this.activeBox.set(panel);
   }
 
@@ -652,30 +642,6 @@ export class CarouselCylinderComponent {
     }, 100);
   }
 
-  // --- Auth Flow Methods ---
-  
-  openLoginModal() {
-    this.showSidebar.set(false);
-    this.showLoginModal.set(true);
-  }
-  
-  mockLogin(email: string, role: Role) {
-    this.authService.login(email, role);
-    this.showLoginModal.set(false);
-    this.showSidebar.set(true);
-  }
-  
-  logout() {
-    this.authService.logout();
-    // Post-session memory cleanup
-    this.cartService.clearCart();
-    this.showCheckout.set(false);
-    this.selectedProduct.set(null);
-    this.activeBox.set(null);
-    this.viewState.set('categories');
-    this.showSidebar.set(false);
-  }
-
   // --- Preset switching (demo only) ---
 
   /**
@@ -687,8 +653,6 @@ export class CarouselCylinderComponent {
     this.isProductModalOpen.set(false);
     this.selectedProduct.set(null);
     this.showCheckout.set(false);
-    this.showLoginModal.set(false);
-    this.showSidebar.set(false);
     this.showToast.set(false);
     this.cartService.clearCart();
     this.activeBox.set(null);
@@ -713,10 +677,6 @@ export class CarouselCylinderComponent {
       this.closeProductModal();
     } else if (this.showCheckout()) {
       this.showCheckout.set(false);
-    } else if (this.showLoginModal()) {
-      this.showLoginModal.set(false);
-    } else if (this.showSidebar()) {
-      this.showSidebar.set(false);
     } else if (this.activeBox()) {
       this.activeBox.set(null);
     }

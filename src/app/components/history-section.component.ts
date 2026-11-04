@@ -16,14 +16,13 @@ import { photoSrcset } from '../shared/photo';
   selector: 'app-history-section',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'block w-full' },
   imports: [CommonModule, IconComponent],
   template: `
-    <div class="w-full max-w-md px-4 mb-6 mt-4 transition-all duration-500" [class.flex-1]="activeBox() === 'about'">
+    <div class="w-full max-w-md mx-auto px-4 mb-6 mt-4 transition-all duration-500" [class.flex-1]="activeBox() === 'about'">
       @if (activeBox() === null) {
-        <button (click)="setActiveBox.emit('about')" class="w-full bg-[var(--bg-hover)]/60 border border-[var(--border-main)] rounded-2xl p-6 backdrop-blur-md hover:bg-[var(--border-main)] transition-all flex flex-col items-center justify-center pointer-events-auto shadow-lg relative overflow-hidden group">
-          @if (promoImage(); as photo) {
-            <!-- A photo card keeps its own dark scrim in both themes, like the
-                 sign: white lettering on black always reads. -->
+        @if (promoImage(); as photo) {
+          <button (click)="setActiveBox.emit('about')" class="w-full border border-white/35 rounded-2xl p-5 bg-transparent transition-transform duration-300 hover:scale-[1.01] flex flex-col items-center justify-center pointer-events-auto relative overflow-hidden group">
             <img [src]="photo"
                  [attr.srcset]="srcset(photo)"
                  sizes="(min-width: 768px) 448px, 72vw"
@@ -32,35 +31,33 @@ import { photoSrcset } from '../shared/photo';
                  loading="lazy"
                  decoding="async"
                  class="absolute inset-0 w-full h-full object-cover object-[50%_38%] opacity-80 transition-opacity duration-500 group-hover:opacity-95" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/25"></div>
-          } @else {
-            <div class="absolute inset-0 bg-[var(--bg-surface)] opacity-40 group-hover:opacity-50 transition-opacity"></div>
-          }
-          <div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#ffffff]/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-          @if (promoImage()) {
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
             <span class="relative text-white font-montserrat font-black text-xl mb-2 text-center drop-shadow-lg">
               {{ site.content().promo.label }}
             </span>
             <span class="relative text-white/85 font-montserrat font-bold text-xs bg-black/55 px-3 py-1 rounded-full border border-white/25 text-center backdrop-blur-sm">
               {{ site.content().promo.detail }}
             </span>
-          } @else {
-            <span class="relative text-[var(--text-sec)] font-montserrat font-black text-xl mb-2 text-center">
-              {{ site.content().promo.label }}
-            </span>
-            <span class="relative text-[var(--text-muted)] font-montserrat font-bold text-xs bg-[var(--bg-main)]/70 px-3 py-1 rounded-full border border-[var(--border-light)] text-center">
-              {{ site.content().promo.detail }}
-            </span>
-          }
-        </button>
+          </button>
+        } @else {
+          <article class="w-full border border-white/35 rounded-2xl px-4 py-4 bg-transparent flex flex-col items-center text-center gap-2 font-card">
+            <span class="text-white text-xl drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">{{ site.content().promo.label }}</span>
+            <p class="text-white/95 text-sm leading-snug drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">{{ site.content().promo.detail }}</p>
+            @if (phoneHref(); as href) {
+              <a [href]="href" class="mt-1 rounded-full border border-white/35 bg-black/20 px-4 py-2 text-xs text-white hover:bg-black/35 transition-colors">
+                Llamar para consultar
+              </a>
+            }
+          </article>
+        }
       } @else {
-        <div class="fixed inset-0 z-[150] bg-[var(--bg-main)]/88 backdrop-blur-xl overflow-y-auto pt-24 pb-12 px-4 animate-slide-up flex flex-col items-center">
-          <button (click)="setActiveBox.emit(null)"
-                  aria-label="Cerrar el panel de información"
-                  class="fixed top-24 left-4 z-[200] w-12 h-12 rounded-full bg-[var(--bg-surface)] border border-[var(--border-main)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-hover)] transition-colors shadow-lg">
+         <div class="fixed inset-0 z-[150] bg-black/25 backdrop-blur-sm overflow-y-auto pt-20 pb-8 px-4 animate-slide-up flex flex-col items-center">
+           <button (click)="setActiveBox.emit(null)"
+                   aria-label="Cerrar el panel de información"
+                   class="fixed top-20 left-4 z-[200] w-10 h-10 rounded-full bg-black/30 border border-white/30 flex items-center justify-center text-white hover:bg-black/45 transition-colors shadow-lg">
             <mat-icon>close</mat-icon>
           </button>
-          <div class="w-full max-w-md bg-[var(--bg-surface)]/85 backdrop-blur-md border border-[var(--border-main)] rounded-[2.5rem] p-8 shadow-2xl mt-8">
+           <div class="w-full max-w-md bg-black/25 backdrop-blur-md border border-white/30 rounded-3xl p-5 shadow-xl mt-8">
             @if (site.content().about.photo; as photo) {
               <img [src]="photo"
                    [attr.srcset]="srcset(photo)"
@@ -70,9 +67,9 @@ import { photoSrcset } from '../shared/photo';
                    decoding="async"
                    class="w-full h-44 object-cover rounded-[1.75rem] border border-[var(--border-main)] mb-8" />
             }
-            <h2 class="font-montserrat font-black text-2xl text-[var(--text-main)] mb-8 text-center drop-shadow-md">{{ site.content().about.title }}</h2>
-            <div class="text-[var(--text-neutral)] leading-loose font-light space-y-6">
-              <p class="italic text-xl text-[var(--text-muted)] mb-8 text-center border-b border-[var(--border-main)] pb-6">{{ site.content().about.lead }}</p>
+             <h2 class="font-montserrat text-2xl text-white mb-5 text-center drop-shadow-md">{{ site.content().about.title }}</h2>
+             <div class="text-white/90 leading-relaxed space-y-4">
+               <p class="italic text-lg text-white/90 mb-5 text-center border-b border-white/25 pb-4">{{ site.content().about.lead }}</p>
               @for (paragraph of site.content().about.paragraphs; track $index) {
                 <p>{{ paragraph }}</p>
               }
@@ -91,23 +88,16 @@ import { photoSrcset } from '../shared/photo';
                 </div>
               }
 
-              @if (promoEnabled()) {
-                <div class="bg-[var(--bg-hover)]/60 border border-[var(--border-main)] rounded-2xl p-5 text-center">
-                  <p class="text-[var(--text-main)] font-bold text-sm mb-1">{{ site.content().promo.label }}</p>
-                  <p class="text-[var(--text-muted)] text-xs">{{ site.content().promo.detail }}</p>
-                </div>
-              }
-
               @if (emailHref() || phoneHref() || socialLinks().length) {
                 <div class="pt-6 border-t border-[var(--border-main)] flex flex-col gap-3">
                   @if (emailHref(); as href) {
-                    <a [href]="href" class="flex items-center gap-3 text-[var(--text-sec)] hover:text-[var(--text-main)] transition-colors text-sm">
+                     <a [href]="href" class="flex items-center gap-3 text-white/90 hover:text-white transition-colors text-sm">
                       <mat-icon class="text-[18px]">mail</mat-icon>
                       {{ site.content().contact.email }}
                     </a>
                   }
                   @if (phoneHref(); as href) {
-                    <a [href]="href" class="flex items-center gap-3 text-[var(--text-sec)] hover:text-[var(--text-main)] transition-colors text-sm">
+                     <a [href]="href" class="flex items-center gap-3 text-white/90 hover:text-white transition-colors text-sm">
                       <mat-icon class="text-[18px]">phone</mat-icon>
                       {{ site.content().contact.phone }}
                     </a>
@@ -116,7 +106,7 @@ import { photoSrcset } from '../shared/photo';
                     <a [href]="link.url"
                        target="_blank"
                        rel="noopener noreferrer"
-                       class="flex items-center gap-3 text-[var(--text-sec)] hover:text-[var(--text-main)] transition-colors text-sm">
+                        class="flex items-center gap-3 text-white/90 hover:text-white transition-colors text-sm">
                       <mat-icon class="text-[18px]">{{ link.icon }}</mat-icon>
                       {{ link.label }}
                     </a>
@@ -133,11 +123,9 @@ import { photoSrcset } from '../shared/photo';
 export class HistorySectionComponent {
   readonly site = inject(SiteService);
 
-  readonly promoEnabled = computed(() => this.site.features().promo);
-
   /** Photograph for the home promo card, when the preset provides one. */
   readonly promoImage = computed(() =>
-    this.promoEnabled() ? (this.site.content().promo.image ?? null) : null,
+    this.site.features().promo ? (this.site.content().promo.image ?? null) : null,
   );
 
   /** Extra photographs shown inside the about panel. */

@@ -23,3 +23,23 @@ export function photoSrcset(src: string | null | undefined): string | null {
     .map((width) => `${base}-${width}.webp ${width}w`)
     .join(', ');
 }
+
+/**
+ * The logo is a transparent mark rather than a photo, so it has its own
+ * trimmed 240/480/960 variants. Keeping a small 240 px file stops the header
+ * from downloading a hero-sized image on every visit.
+ */
+export function logoSrcset(src: string | null | undefined): string | null {
+  if (!src) return null;
+  const match = /^(.*)-480\.webp$/.exec(src);
+  if (!match) return null;
+
+  const [, base] = match;
+  return `${base}-240.webp 240w, ${base}-480.webp 480w, ${base}-720.webp 720w`;
+}
+
+/** The 480 px variant, used to warm the first page before it is shown. */
+export function photoPreview(src: string | null | undefined): string | null {
+  if (!src) return null;
+  return src.replace(/-960\.webp$/, '-480.webp');
+}
