@@ -166,7 +166,7 @@ const FOCUS_CATEGORY = 'Platos típicos';
           <div class="w-full max-w-md mx-auto grid grid-cols-3 items-center gap-2">
 
             <button (click)="onBack()"
-                    class="justify-self-start inline-flex items-center gap-1.5 h-10 rounded-full border border-white/35 bg-black/30 backdrop-blur-sm px-4 text-xs font-card text-white shadow-md active:scale-95 transition-all"
+                    class="col-start-1 justify-self-start inline-flex items-center gap-1.5 h-10 rounded-full border border-white/35 bg-black/30 backdrop-blur-sm px-4 text-xs font-card text-white shadow-md active:scale-95 transition-all"
                     [attr.aria-label]="viewState() === 'items' ? 'Volver a las categorías' : 'Volver a la portada'">
               <mat-icon class="!text-[18px] !w-4 !h-4">arrow_back</mat-icon>
               <span>Volver</span>
@@ -174,7 +174,7 @@ const FOCUS_CATEGORY = 'Platos típicos';
 
             @if (menuPhoto(); as photo) {
               <button (click)="showMenu.set(true)"
-                      class="justify-self-center inline-flex items-center gap-2 h-10 rounded-full border border-white/35 bg-black/40 backdrop-blur-sm pl-1.5 pr-3 text-white shadow-md active:scale-95 transition-all"
+                      class="col-start-2 justify-self-center inline-flex items-center gap-2 h-10 rounded-full border border-white/35 bg-black/40 backdrop-blur-sm pl-1.5 pr-3 text-white shadow-md active:scale-95 transition-all"
                       aria-label="Abrir el menú del día">
                 <img [src]="photo"
                      [attr.srcset]="srcset(photo)"
@@ -189,7 +189,7 @@ const FOCUS_CATEGORY = 'Platos típicos';
             }
 
             <button (click)="showMore.set(true)"
-                    class="justify-self-end inline-flex items-center gap-1.5 h-10 rounded-full border border-white/35 bg-black/30 backdrop-blur-sm px-4 text-xs font-card text-white shadow-md active:scale-95 transition-all"
+                    class="col-start-3 justify-self-end inline-flex items-center gap-1.5 h-10 rounded-full border border-white/35 bg-black/30 backdrop-blur-sm px-4 text-xs font-card text-white shadow-md active:scale-95 transition-all"
                     aria-label="Abrir más información">
               <mat-icon class="!text-[18px] !w-4 !h-4">more_horiz</mat-icon>
               <span>Más</span>

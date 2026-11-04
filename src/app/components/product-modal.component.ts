@@ -59,7 +59,7 @@ import { photoSrcset } from '../shared/photo';
       
       <!-- Details Area (Pushed to bottom) -->
       <div class="flex-1 flex flex-col justify-end p-4 relative z-20 animate-slide-up pb-5">
-        <div class="bg-[#FCD116]/80 backdrop-blur-md rounded-[24px] p-5 border border-black/15 shadow-2xl">
+        <div class="bg-[#FCD116]/40 backdrop-blur-xl backdrop-brightness-110 rounded-[24px] p-5 border border-black/15 shadow-2xl">
           <div class="flex justify-between items-start mb-1 gap-2">
             <h2 class="font-montserrat text-xl text-black leading-tight">{{ product()?.name }}</h2>
             @if (showPrice()) {
@@ -78,7 +78,7 @@ import { photoSrcset } from '../shared/photo';
           <!-- Order or contact controls -->
           <div class="mt-auto flex flex-col gap-3">
             @if (canOrder()) {
-              <div class="flex items-center justify-between bg-[#003893]/85 rounded-xl p-3 border border-black/20 backdrop-blur-md">
+              <div class="flex items-center justify-between bg-[#9DB7E8]/60 rounded-xl p-3 border border-[#003893]/35 backdrop-blur-md">
                 <span class="text-black font-medium text-sm">Cantidad</span>
                 <div class="flex items-center gap-3">
                   <button (click)="decreaseQuantity()" 
@@ -96,12 +96,12 @@ import { photoSrcset } from '../shared/photo';
               </div>
               
               <button (click)="addToOrder($event)" 
-                      class="w-full py-3.5 rounded-xl bg-[#CE1126]/90 text-black font-semibold text-sm hover:brightness-110 transition-all shadow-lg flex items-center justify-center gap-2 active:scale-[0.98]">
+                      class="w-full py-3.5 rounded-xl bg-[#CE1126]/60 text-black font-semibold text-sm hover:brightness-110 transition-all shadow-lg flex items-center justify-center gap-2 active:scale-[0.98]">
                 <mat-icon style="font-size: 20px; width: 20px; height: 20px;">check_circle</mat-icon>
                 Añadir al carrito
               </button>
             } @else {
-              <div class="bg-[#003893]/85 rounded-xl p-4 border border-black/20">
+              <div class="bg-[#9DB7E8]/60 rounded-xl p-4 border border-[#003893]/35">
                 <p class="text-black font-semibold text-sm mb-1">Disponible bajo consulta</p>
                 <p class="text-black text-xs leading-relaxed">Consúltanos disponibilidad, precio o una visita.</p>
               </div>
@@ -110,14 +110,14 @@ import { photoSrcset } from '../shared/photo';
                 <div class="grid grid-cols-2 gap-3">
                   @if (emailHref(); as href) {
                     <a [href]="href"
-                       class="py-3 rounded-xl bg-[#CE1126]/85 border border-black/20 text-black font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
+                       class="py-3 rounded-xl bg-[#CE1126]/60 border border-black/20 text-black font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
                       <mat-icon style="font-size: 18px; width: 18px; height: 18px;">mail</mat-icon>
                       Correo
                     </a>
                   }
                   @if (phoneHref(); as href) {
                     <a [href]="href"
-                       class="py-3 rounded-xl bg-[#CE1126]/85 border border-black/20 text-black font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
+                       class="py-3 rounded-xl bg-[#CE1126]/60 border border-black/20 text-black font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
                       <mat-icon style="font-size: 18px; width: 18px; height: 18px;">call</mat-icon>
                       Llamar
                     </a>
