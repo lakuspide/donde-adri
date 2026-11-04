@@ -33,10 +33,10 @@ export interface DisplayCard {
       width: 100%;
       height: 100%;
       min-height: 0;
-      /* The carousel fills the whole catalog area; the cards keep a readable
-         portrait proportion and the dots sit just above the bottom bar. */
-      --card-h: clamp(18rem, 54dvh, 30rem);
-      --card-w: min(88vw, calc(var(--card-h) * 0.86));
+      /* Near 9:16 poster: the card takes the height it can and the width it
+         needs, so it fills the screen and sits close to its dots. */
+      --card-h: min(calc(100dvh - 132px), 42rem);
+      --card-w: min(95vw, calc(var(--card-h) / 1.78));
       /* The drag surface is the host itself: the cards live in a 3D context
          where side cards sit behind the container's own plane, so the inner
          wrapper must not swallow their taps. */
@@ -45,8 +45,8 @@ export interface DisplayCard {
 
     @media (min-width: 768px) {
       :host {
-        --card-h: clamp(22rem, 56dvh, 32rem);
-        --card-w: min(30vw, calc(var(--card-h) * 0.86));
+        --card-h: min(calc(100dvh - 150px), 50rem);
+        --card-w: min(60vw, calc(var(--card-h) / 1.78));
       }
     }
 

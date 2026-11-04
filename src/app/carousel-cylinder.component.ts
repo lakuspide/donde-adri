@@ -85,7 +85,7 @@ const FOCUS_CATEGORY = 'Platos típicos';
             @if (activeCategory(); as category) {
               <h1 class="sr-only">{{ category.name }}</h1>
             }
-            <div class="w-full h-full flex items-center justify-center">
+            <div class="w-full h-full flex items-center justify-center pt-safe">
               @defer (on viewport) {
                 <app-carousel-3d
                   #carousel3d
@@ -110,7 +110,7 @@ const FOCUS_CATEGORY = 'Platos típicos';
                [class.opacity-0]="isTransitioning()">
 
             <div #itemsScroller
-                 class="h-full w-full overflow-y-auto overscroll-contain touch-pan-y scroll-smooth px-4 pt-4 pb-6">
+                 class="h-full w-full overflow-y-auto overscroll-contain touch-pan-y scroll-smooth px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-6">
 
               <!-- Announced to screen readers; the chosen card already shows the title. -->
               @if (activeCategory(); as category) {
@@ -165,11 +165,11 @@ const FOCUS_CATEGORY = 'Platos típicos';
         <div class="flex-none w-full z-[120] px-3 pt-1 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <div class="w-full max-w-md mx-auto grid grid-cols-3 items-center gap-2">
 
-            <button (click)="onBack()"
+            <button (click)="showMore.set(true)"
                     class="col-start-1 justify-self-start inline-flex items-center gap-1.5 h-10 rounded-full border border-white/35 bg-black/30 backdrop-blur-sm px-4 text-xs font-card text-white shadow-md active:scale-95 transition-all"
-                    [attr.aria-label]="viewState() === 'items' ? 'Volver a las categorías' : 'Volver a la portada'">
-              <mat-icon class="!text-[18px] !w-4 !h-4">arrow_back</mat-icon>
-              <span>Volver</span>
+                    aria-label="Abrir más información">
+              <mat-icon class="!text-[18px] !w-4 !h-4">more_horiz</mat-icon>
+              <span>Más</span>
             </button>
 
             @if (menuPhoto(); as photo) {
@@ -188,11 +188,11 @@ const FOCUS_CATEGORY = 'Platos típicos';
               <span aria-hidden="true"></span>
             }
 
-            <button (click)="showMore.set(true)"
+            <button (click)="onBack()"
                     class="col-start-3 justify-self-end inline-flex items-center gap-1.5 h-10 rounded-full border border-white/35 bg-black/30 backdrop-blur-sm px-4 text-xs font-card text-white shadow-md active:scale-95 transition-all"
-                    aria-label="Abrir más información">
-              <mat-icon class="!text-[18px] !w-4 !h-4">more_horiz</mat-icon>
-              <span>Más</span>
+                    [attr.aria-label]="viewState() === 'items' ? 'Volver a las categorías' : 'Volver a la portada'">
+              <mat-icon class="!text-[18px] !w-4 !h-4">arrow_back</mat-icon>
+              <span>Volver</span>
             </button>
           </div>
         </div>
