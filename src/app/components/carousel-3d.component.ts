@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, input, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { animate } from 'motion';
 import { IconComponent } from '../shared/icon.component';
@@ -31,14 +31,23 @@ export interface DisplayCard {
     :host {
       display: block;
       width: 100%;
-      height: calc(var(--card-h) + 2.5rem);
+      height: 100%;
       min-height: 0;
-      --card-w: min(18rem, 78vw);
-      --card-h: clamp(16rem, 42dvh, 25rem);
+      /* The carousel fills the whole catalog area; the cards keep a readable
+         portrait proportion and the dots sit just above the bottom bar. */
+      --card-h: clamp(18rem, 54dvh, 30rem);
+      --card-w: min(88vw, calc(var(--card-h) * 0.86));
       /* The drag surface is the host itself: the cards live in a 3D context
          where side cards sit behind the container's own plane, so the inner
          wrapper must not swallow their taps. */
       pointer-events: auto;
+    }
+
+    @media (min-width: 768px) {
+      :host {
+        --card-h: clamp(22rem, 56dvh, 32rem);
+        --card-w: min(30vw, calc(var(--card-h) * 0.86));
+      }
     }
 
     .carousel-card-frame {
@@ -178,18 +187,29 @@ export interface DisplayCard {
     </div>
   `
 })
-export class Carousel3dComponent {
+export class Carousel3dComponent implements OnInit {
   /** Responsive variants for the generated photographs. */
   readonly srcset = photoSrcset;
 
   cards = input.required<DisplayCard[]>();
   viewState = input<'categories' | 'items'>('categories');
   isTransitioning = input<boolean>(false);
-  
+  /** Card to face the visitor on first render, e.g. the house's main category. */
+  initialIndex = input(0);
+
   cardSelected = output<DisplayCard>();
   dragged = output<void>();
 
-  progress = signal(1); // Start at index 1
+  progress = signal(0);
+
+  ngOnInit(): void {
+    const total = this.cards().length;
+    if (total === 0) {
+      return;
+    }
+    const index = ((this.initialIndex() % total) + total) % total;
+    this.progress.set(index);
+  }
   selectedItemId = signal<string | null>(null);
   /** Photographs that have finished decoding; used for a soft cross-fade. */
   private loadedImages = signal<Set<string>>(new Set());

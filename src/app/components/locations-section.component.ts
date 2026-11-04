@@ -66,7 +66,7 @@ import type { SiteLocation } from '../../site/site.types';
         <div class="fixed inset-0 z-[150] bg-black/25 backdrop-blur-sm overflow-y-auto pt-20 pb-8 px-4 animate-slide-up flex flex-col items-center">
           <button (click)="setActiveBox.emit(null)"
                   [attr.aria-label]="'Cerrar ' + location.name"
-                  class="fixed top-20 left-4 z-[200] w-10 h-10 rounded-full bg-black/30 border border-white/30 flex items-center justify-center text-white hover:bg-black/45 transition-colors shadow-lg">
+                  class="fixed top-4 left-4 z-[200] w-10 h-10 rounded-full bg-black/30 border border-white/30 flex items-center justify-center text-white hover:bg-black/45 transition-colors shadow-lg">
             <mat-icon>close</mat-icon>
           </button>
           <div class="w-full max-w-md bg-black/25 backdrop-blur-md border border-white/30 rounded-3xl p-5 shadow-xl mt-8 font-card">

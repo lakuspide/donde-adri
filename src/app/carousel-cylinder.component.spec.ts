@@ -62,7 +62,18 @@ describe('CarouselCylinderComponent', () => {
     expect(component.activeBox()).toBe('terms');
   });
 
-  it('shows 16 items per page and wraps with the pager arrows', () => {
+  it('opens the carousel on the house main category', () => {
+    expect(component.categoryCards().slice(0, 5).map((card) => card.title)).toEqual([
+      'Aperitivos',
+      'Comida rápida',
+      'Platos típicos',
+      'Batidos y zumos',
+      'Refrescos',
+    ]);
+    expect(component.categoryCards()[component.initialCategoryIndex()].title).toBe('Platos típicos');
+  });
+
+  it('lists every item of a category in one vertical flow', () => {
     const items = Array.from({ length: 18 }, (_, index) => ({
       id: `item-${index}`,
       name: `Item ${index}`,
@@ -81,51 +92,18 @@ describe('CarouselCylinderComponent', () => {
     });
     component.viewState.set('items');
 
-    expect(component.pageCount()).toBe(2);
-    expect(component.paginatedItems()[0].length).toBe(16);
-    expect(component.paginatedItems()[1].length).toBe(2);
-    expect(component.currentPage()).toBe(0);
-
-    component.nextPage();
-    expect(component.currentPage()).toBe(1);
-
-    // The last page loops back to the first one, like the category carousel.
-    component.nextPage();
-    expect(component.currentPage()).toBe(0);
-
-    component.previousPage();
-    expect(component.currentPage()).toBe(1);
+    expect(component.itemCards().length).toBe(18);
+    expect(component.itemCards()[17].title).toBe('Item 17');
   });
 
-  it('resets the item page when another category is opened', () => {
-    vi.useFakeTimers();
-    try {
-      component.activeCategory.set({
-        id: 'test-category',
-        name: 'Test',
-        subtitle: 'Test',
-        icon: 'inventory_2',
-        image: 'images/catalog-1.svg',
-        items: Array.from({ length: 18 }, (_, index) => ({
-          id: `item-${index}`,
-          name: `Item ${index}`,
-          price: 1,
-          description: 'Test item',
-          image: 'images/catalog-1.svg',
-        })),
-      });
-      component.viewState.set('items');
-      component.nextPage();
-      expect(component.currentPage()).toBe(1);
+  it('returns to the cover from the categories view', () => {
+    component.enterCatalog();
+    expect(component.appMode()).toBe('catalog');
 
-      component.viewState.set('categories');
-      component.onCardSelect(component.categoryCards()[0]);
-      vi.advanceTimersByTime(300);
+    component.onBack();
 
-      expect(component.currentPage()).toBe(0);
-    } finally {
-      vi.useRealTimers();
-    }
+    expect(component.appMode()).toBe('intro');
+    expect(component.viewState()).toBe('categories');
   });
 
   it('keeps the cart while the visitor is ordering by phone', () => {

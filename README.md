@@ -27,7 +27,8 @@ La identidad sale del rótulo del local: letras script, «BAR-RESTAURANTE» y la
 - **Paleta:** una sola apariencia cálida y clara; el amarillo, azul y rojo de la bandera quedan como acentos.
 - **Letra del rótulo y las tarjetas:** [Kaushan Script](https://fonts.google.com/specimen/Kaushan+Script) (SIL Open Font License), servida localmente en WOFF2 para no depender de fuentes externas.
 - **Logo actual:** el archivo original está en `fotos-originales/logo.webp`; `npm run fotos` recorta sus márgenes transparentes y genera variantes 240, 480 y 720 px para cabecera y portada.
-- **Cabecera:** solo el logotipo, que también vuelve al inicio del catálogo. No hay menú lateral ni selector de tema.
+- **Cabecera:** el catálogo no tiene cabecera. El logotipo es la portada y, al entrar, las categorías ocupan toda la pantalla. Abajo quedan tres controles fijos: «Volver», «Menú del día» y «Más» (local, sobre nosotros y legal). No hay menú lateral ni selector de tema.
+- **Navegación:** el carrusel de categorías abre centrado en Platos típicos, con Aperitivos y Comida rápida a la izquierda y Batidos y Refrescos a la derecha. Solo el carrusel se mueve en horizontal; dentro de una categoría los platos se leen con scroll vertical.
 - **Piezas:** `public/images/sectors/donde-adri.svg` (emblema del sector), `public/images/donde-adri/wordmark.svg` (logotipo tipográfico), `public/icons/icon-donde-adri-*` y `public/favicon-donde-adri.ico` (logotipo oficial para la PWA), `public/images/donde-adri/og-card.jpg` (vista previa al compartir). Los iconos se regeneran con `npm run icons`.
 
 ## Fotografías
@@ -40,14 +41,14 @@ Las fotos reales están en `fotos-originales/` (fuera de `public/`, así no se d
 - **Bebidas:** bebida de frutos rojos, usada en la galería de «Sobre nosotros».
 - **Batidos y zumos:** fotos definitivas de cada fruta subidas al repositorio, más una composición con todas las frutas para la categoría.
 - **Cervezas:** fotos del local para San Miguel, Estrella Damm, Free Damm, Voll-Damm, Corona, Miller, Heineken, Desperados y Club Colombia; las variantes de 1/4 comparten la foto de su marca.
-- **Menú del día:** cartel del repositorio, visible en la tarjeta de portada y ampliable a pantalla completa al pulsarla.
+- **Menú del día:** cartel del repositorio, abierto a pantalla completa desde el botón «Menú del día» de la barra inferior.
 - **Refrescos:** latas de Coca-Cola y Coca-Cola Zero del repositorio, más imágenes ilustrativas de naranja, limón, lima-limón, té helado y tónicas.
 
 Las atribuciones y licencias de las fotos de frutas y refrescos están en `fotos-originales/ATRIBUCIONES.md`.
 
-Las fotos se publican en WebP a 480, 640 y 960 px; el fondo del local llega a 1920 px y el logo tiene variantes de 240, 480 y 720 px. Las plantillas usan `photoSrcset()` para que el móvil descargue la versión pequeña y solo las imágenes visibles se carguen (`loading="lazy"`). La cuadrícula precarga la primera página en 480 px y hace un fundido al terminar de decodificar, para evitar parpadeos al cambiar de categoría.
+Las fotos se publican en WebP a 480, 640 y 960 px; el fondo del local llega a 1920 px y el logo tiene variantes de 240, 480 y 720 px. Las plantillas usan `photoSrcset()` para que el móvil descargue la versión pequeña y solo las imágenes visibles se carguen (`loading="lazy"`). La cuadrícula precarga las primeras fotos en 480 px y hace un fundido al terminar de decodificar, para evitar parpadeos al cambiar de categoría.
 
-En la portada, la tarjeta de «Menú del día» queda libre para publicar la propuesta diaria. Junto a la dirección hay una tarjeta de «Sobre nosotros» con enlace directo a las reseñas de Google Maps; la tarjeta del local enlaza a su ficha de Maps.
+En la barra inferior, «Menú del día» abre el cartel de la propuesta diaria y «Más» reúne la dirección y el horario del local, «Sobre nosotros» y el aviso legal.
 
 Para rehacer las versiones optimizadas después de añadir o cambiar un original:
 
