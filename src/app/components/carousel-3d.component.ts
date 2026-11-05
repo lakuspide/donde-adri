@@ -14,8 +14,6 @@ export interface DisplayCard {
   id: string;
   title: string;
   subtitle?: string;
-  /** Small contextual line, e.g. the number of items in a category. */
-  meta?: string;
   price?: string;
   icon?: string;
   image?: string;
@@ -132,18 +130,10 @@ export interface DisplayCard {
                   </mat-icon>
                 }
                 
-                <h2 class="font-montserrat font-black text-2xl tracking-wide transition-all duration-500"
-                    [style.color]="card.image ? '#fff' : (cardStyles()[i]?.isFront ? 'var(--text-main)' : 'var(--text-muted)')"
+                <h2 class="font-montserrat font-black text-2xl tracking-wide text-[#E63946] transition-all duration-500 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]"
                     [ngClass]="{'drop-shadow-md scale-105': cardStyles()[i]?.isFront}">
                   {{ card.title }}
                 </h2>
-
-                @if (card.meta) {
-                  <p class="text-xs tracking-wide text-white/90 transition-opacity duration-200 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]"
-                     [ngClass]="{'opacity-100': cardStyles()[i]?.isFront, 'opacity-0': !cardStyles()[i]?.isFront}">
-                    {{ card.meta }}
-                  </p>
-                }
 
                 @if (card.price) {
                   <span class="text-white font-mono text-xl font-bold mt-1 transition-transform duration-200 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]"
@@ -151,7 +141,7 @@ export interface DisplayCard {
                 }
 
                 @if (card.subtitle) {
-                  <p class="text-white/90 text-sm mt-2 leading-relaxed px-2 transition-opacity duration-200 line-clamp-2 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]"
+                  <p class="text-[#6F9BE8] text-sm mt-2 leading-relaxed px-2 transition-opacity duration-200 line-clamp-2 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]"
                      [ngClass]="{'opacity-100': cardStyles()[i]?.isFront, 'opacity-0': !cardStyles()[i]?.isFront}">{{ card.subtitle }}</p>
                 }
               </div>

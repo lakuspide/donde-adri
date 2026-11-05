@@ -162,17 +162,18 @@ const FOCUS_CATEGORY = 'Platos típicos';
         <!-- BOTTOM BAR: the same back control in categories and items. The menu
              poster and the information sheet live here instead of taking height
              away from the carousel. -->
-        <div class="flex-none w-full z-[120] px-3 pt-1 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-          <div class="w-full max-w-md mx-auto grid grid-cols-3 items-center gap-2">
+        <div class="flex-none w-full z-[120] px-3"
+             style="padding-bottom: max(0.25rem, calc(env(safe-area-inset-bottom) - 1.25rem));">
+          <div class="w-full max-w-md mx-auto grid grid-cols-3 items-end gap-2">
 
             <!-- The logo replaces the old "Más" pill: same information sheet,
                  now as the brand mark in the thumb corner. -->
             <button (click)="showMore.set(true)"
-                    class="col-start-1 justify-self-start inline-flex h-[52px] w-[52px] items-center justify-center rounded-full border border-white/35 bg-black/30 p-1.5 text-white shadow-md backdrop-blur-sm active:scale-95 transition-all"
+                    class="col-start-1 justify-self-start inline-flex h-16 w-16 items-center justify-center rounded-full border border-white/35 bg-black/30 p-1.5 text-white shadow-md backdrop-blur-sm active:scale-95 transition-all"
                     aria-label="Abrir más información">
               <img [src]="site.heroImage()"
                    [attr.srcset]="logoSet()"
-                   sizes="52px"
+                   sizes="64px"
                    alt=""
                    aria-hidden="true"
                    class="h-full w-full object-contain" />
@@ -180,24 +181,24 @@ const FOCUS_CATEGORY = 'Platos típicos';
 
             @if (menuPhoto(); as photo) {
               <button (click)="showMenu.set(true)"
-                      class="col-start-2 justify-self-center inline-flex items-center gap-2 h-11 rounded-full border border-white/35 bg-black/40 backdrop-blur-sm pl-1.5 pr-3 text-white shadow-md active:scale-95 transition-all"
+                      class="col-start-2 justify-self-center inline-flex items-center gap-2 h-14 rounded-full border border-white/35 bg-black/40 backdrop-blur-sm pl-1.5 pr-3.5 text-white shadow-md active:scale-95 transition-all"
                       aria-label="Abrir el menú del día">
                 <img [src]="photo"
                      [attr.srcset]="srcset(photo)"
-                     sizes="30px"
+                     sizes="36px"
                      alt=""
                      aria-hidden="true"
-                     class="h-[30px] w-[30px] rounded-full object-cover border border-white/40" />
-                <span class="text-[11px] font-card whitespace-nowrap">Menú del día</span>
+                     class="h-9 w-9 rounded-full object-cover border border-white/40" />
+                <span class="text-xs font-card whitespace-nowrap">Menú del día</span>
               </button>
             } @else {
               <span aria-hidden="true"></span>
             }
 
             <button (click)="onBack()"
-                    class="col-start-3 justify-self-end inline-flex items-center gap-1.5 h-11 rounded-full border border-white/35 bg-black/30 backdrop-blur-sm px-4 text-xs font-card text-white shadow-md active:scale-95 transition-all"
+                    class="col-start-3 justify-self-end inline-flex items-center gap-1.5 h-14 rounded-full border border-white/35 bg-black/30 backdrop-blur-sm px-4 text-xs font-card text-white shadow-md active:scale-95 transition-all"
                     [attr.aria-label]="viewState() === 'items' ? 'Volver a las categorías' : 'Volver a la portada'">
-              <mat-icon class="!text-[18px] !w-4 !h-4">arrow_back</mat-icon>
+              <mat-icon class="!text-[20px] !w-5 !h-5">arrow_back</mat-icon>
               <span>Volver</span>
             </button>
           </div>
@@ -461,7 +462,6 @@ export class CarouselCylinderComponent {
       id: category.id,
       title: category.name,
       subtitle: category.subtitle,
-      meta: category.items.length === 1 ? '1 especialidad' : `${category.items.length} variantes`,
       icon: category.icon,
       image: category.image,
       originalData: category,
