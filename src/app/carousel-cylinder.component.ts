@@ -10,7 +10,7 @@ import { LocationsSectionComponent } from './components/locations-section.compon
 import { TermsSectionComponent } from './components/terms-section.component';
 import { HistorySectionComponent } from './components/history-section.component';
 import { HeroSectionComponent } from './components/hero-section.component';
-import { photoSrcset, photoPreview } from './shared/photo';
+import { photoSrcset, photoPreview, logoSrcset } from './shared/photo';
 import { SectorSwitcherComponent } from './components/sector-switcher.component';
 import { Carousel3dComponent, DisplayCard } from './components/carousel-3d.component';
 import { PwaUpdateService } from './services/pwa-update.service';
@@ -165,23 +165,29 @@ const FOCUS_CATEGORY = 'Platos típicos';
         <div class="flex-none w-full z-[120] px-3 pt-1 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <div class="w-full max-w-md mx-auto grid grid-cols-3 items-center gap-2">
 
+            <!-- The logo replaces the old "Más" pill: same information sheet,
+                 now as the brand mark in the thumb corner. -->
             <button (click)="showMore.set(true)"
-                    class="col-start-1 justify-self-start inline-flex items-center gap-1.5 h-10 rounded-full border border-white/35 bg-black/30 backdrop-blur-sm px-4 text-xs font-card text-white shadow-md active:scale-95 transition-all"
+                    class="col-start-1 justify-self-start inline-flex h-[52px] w-[52px] items-center justify-center rounded-full border border-white/35 bg-black/30 p-1.5 text-white shadow-md backdrop-blur-sm active:scale-95 transition-all"
                     aria-label="Abrir más información">
-              <mat-icon class="!text-[18px] !w-4 !h-4">more_horiz</mat-icon>
-              <span>Más</span>
+              <img [src]="site.heroImage()"
+                   [attr.srcset]="logoSet()"
+                   sizes="52px"
+                   alt=""
+                   aria-hidden="true"
+                   class="h-full w-full object-contain" />
             </button>
 
             @if (menuPhoto(); as photo) {
               <button (click)="showMenu.set(true)"
-                      class="col-start-2 justify-self-center inline-flex items-center gap-2 h-10 rounded-full border border-white/35 bg-black/40 backdrop-blur-sm pl-1.5 pr-3 text-white shadow-md active:scale-95 transition-all"
+                      class="col-start-2 justify-self-center inline-flex items-center gap-2 h-11 rounded-full border border-white/35 bg-black/40 backdrop-blur-sm pl-1.5 pr-3 text-white shadow-md active:scale-95 transition-all"
                       aria-label="Abrir el menú del día">
                 <img [src]="photo"
                      [attr.srcset]="srcset(photo)"
-                     sizes="32px"
+                     sizes="30px"
                      alt=""
                      aria-hidden="true"
-                     class="h-7 w-7 rounded-full object-cover border border-white/40" />
+                     class="h-[30px] w-[30px] rounded-full object-cover border border-white/40" />
                 <span class="text-[11px] font-card whitespace-nowrap">Menú del día</span>
               </button>
             } @else {
@@ -189,7 +195,7 @@ const FOCUS_CATEGORY = 'Platos típicos';
             }
 
             <button (click)="onBack()"
-                    class="col-start-3 justify-self-end inline-flex items-center gap-1.5 h-10 rounded-full border border-white/35 bg-black/30 backdrop-blur-sm px-4 text-xs font-card text-white shadow-md active:scale-95 transition-all"
+                    class="col-start-3 justify-self-end inline-flex items-center gap-1.5 h-11 rounded-full border border-white/35 bg-black/30 backdrop-blur-sm px-4 text-xs font-card text-white shadow-md active:scale-95 transition-all"
                     [attr.aria-label]="viewState() === 'items' ? 'Volver a las categorías' : 'Volver a la portada'">
               <mat-icon class="!text-[18px] !w-4 !h-4">arrow_back</mat-icon>
               <span>Volver</span>
@@ -396,6 +402,8 @@ export class CarouselCylinderComponent {
 
   /** Responsive variants for the generated photographs. */
   readonly srcset = photoSrcset;
+  /** Small variants of the official logo for the bottom-corner badge. */
+  readonly logoSet = computed(() => logoSrcset(this.site.heroImage()));
 
   enterCatalog() {
     this.carouselToFocusCategory();
