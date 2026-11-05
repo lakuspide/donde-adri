@@ -3,6 +3,7 @@ import { CarouselCylinderComponent } from './carousel-cylinder.component';
 import { CatalogService } from './services/catalog.service';
 import { CartService } from './services/cart.service';
 import { DisplayCard } from './components/carousel-3d.component';
+import { CatalogCategory } from './models/catalog';
 
 /**
  * Smoke tests for the one component that orchestrates the whole screen.
@@ -64,13 +65,38 @@ describe('CarouselCylinderComponent', () => {
 
   it('opens the carousel on the house main category', () => {
     expect(component.categoryCards().slice(0, 5).map((card) => card.title)).toEqual([
-      'Aperitivos',
+      'Desayunos y aperitivos',
       'Comida rápida',
       'Platos típicos',
       'Batidos y zumos',
-      'Refrescos',
+      'Café y refrescos',
     ]);
+    expect(component.categoryCards()).toHaveLength(6);
     expect(component.categoryCards()[component.initialCategoryIndex()].title).toBe('Platos típicos');
+  });
+
+  it('groups the menu into six categories with 77 items', () => {
+    const cards = component.categoryCards();
+    const total = cards.reduce(
+      (count, card) => count + (card.originalData as CatalogCategory).items.length,
+      0,
+    );
+
+    expect(cards).toHaveLength(6);
+    expect(total).toBe(77);
+  });
+
+  it('prices the three Postobón drinks at three euros', () => {
+    const drinks = component.categoryCards().find((card) => card.title === 'Café y refrescos');
+    const items = (drinks?.originalData as CatalogCategory).items;
+    const postobon = items.filter((item) => item.name.startsWith('Postobón'));
+
+    expect(postobon.map((item) => item.name)).toEqual([
+      'Postobón Manzana',
+      'Postobón Uva',
+      'Postobón Colombiana',
+    ]);
+    expect(postobon.every((item) => item.price === 3)).toBe(true);
   });
 
   it('lists every item of a category in one vertical flow', () => {

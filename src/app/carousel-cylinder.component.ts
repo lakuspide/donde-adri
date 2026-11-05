@@ -26,11 +26,11 @@ import type { SiteLocation } from '../site/site.types';
  * after these five, so a preset with different names still renders normally.
  */
 const CATEGORY_DISPLAY_ORDER = [
-  'Aperitivos',
+  'Desayunos y aperitivos',
   'Comida rápida',
   'Platos típicos',
   'Batidos y zumos',
-  'Refrescos',
+  'Café y refrescos',
 ] as const;
 
 /** Category that must face the visitor every time the catalog opens. */

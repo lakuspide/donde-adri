@@ -14,7 +14,7 @@ PWA creada desde [`lakuspide/pwa-template`](https://github.com/lakuspide/pwa-tem
 
 ## Carta
 
-76 artículos en 12 categorías: batidos, cervezas, cafés y agua, refrescos, sándwiches, patacones, comida rápida, parrillada, arepas, platos típicos, desayunos y aperitivos.
+77 artículos en 6 categorías: batidos y zumos, cervezas, café y refrescos, comida rápida, platos típicos, y desayunos y aperitivos.
 
 Los precios salen de la carta facilitada por el restaurante. Hamburguesa, perro caliente, desgranado y 1/4 Voll-Damm quedan como «Disponible bajo consulta» hasta confirmar su precio: esos artículos no se pueden añadir al carrito.
 
@@ -40,9 +40,9 @@ Las fotos reales están en `fotos-originales/` (fuera de `public/`, así no se d
 - **Arepas y chuletas:** fotos del local en la tarjeta de la categoría Arepas, en sus variantes y en los tres platos de chuletas.
 - **Bebidas:** bebida de frutos rojos, usada en la galería de «Sobre nosotros».
 - **Batidos y zumos:** fotos definitivas de cada fruta subidas al repositorio, más una composición con todas las frutas para la categoría.
-- **Cervezas:** fotos del local para San Miguel, Estrella Damm, Free Damm, Voll-Damm, Corona, Miller, Heineken, Desperados y Club Colombia; las variantes de 1/4 comparten la foto de su marca.
+- **Cervezas:** fotos del local para San Miguel, Estrella Damm, Free Damm, Voll-Damm, Corona, Miller, Heineken, Budweiser, Desperados y Club Colombia; las variantes de 1/4 comparten la foto de su marca.
 - **Menú del día:** cartel del repositorio, abierto a pantalla completa desde el botón «Menú del día» de la barra inferior.
-- **Refrescos:** latas de Coca-Cola y Coca-Cola Zero del repositorio, más imágenes ilustrativas de naranja, limón, lima-limón, té helado y tónicas.
+- **Café y refrescos:** botellas y vasos de Coca-Cola, Coca-Cola Zero, Sprite, Nestea, Schweppes tónica y tónica pink, Postobón Manzana, Postobón Uva y Postobón Colombiana, más Pony Malta. Fanta, Aquarius y Jugos Hit conservan sus imágenes ilustrativas.
 
 Las atribuciones y licencias de las fotos de frutas y refrescos están en `fotos-originales/ATRIBUCIONES.md`.
 
