@@ -474,7 +474,7 @@ const MENU: SitePreset = {
           name: 'Fanta Naranja',
           price: 2.5,
           description: 'Refresco de naranja.',
-          image: 'images/donde-adri/fotos/refresco-naranja-960.webp',
+          image: 'images/donde-adri/fotos/refresco-fanta-maracuya-960.webp',
         },
         {
           name: 'Aquarius Limón',

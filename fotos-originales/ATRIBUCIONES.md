@@ -4,7 +4,7 @@ Las imágenes fuente se guardan en esta carpeta y sus variantes optimizadas se g
 
 Las fotos definitivas actuales de Batidos y zumos (`fruta-*.jpg` y `frutas-categoria.jpg`) fueron subidas por el propietario al repositorio. Las fotos antiguas de fruta de Commons que se listan abajo se conservan en esta carpeta, pero ya no se usan ni se generan para la web.
 
-Las fotos de cervezas, las botellas y vasos de refrescos (agua mineral, Vichy Catalan, Coca-Cola, Coca-Cola Zero, Fanta Limón, Aquarius Limón, Aquarius Naranja, Sprite, Nestea, Schweppes tónica y tónica pink, Postobón Manzana, Postobón Uva, Postobón Colombiana, Pony Malta y Cacaolat), el café, los platos de lengua, sobrebarriga y picada, la Budweiser y el cartel del Menú del día también fueron subidas por el propietario al repositorio. De los refrescos de Wikimedia solo sigue en uso la imagen ilustrativa de Fanta Naranja.
+Las fotos de cervezas, las botellas y vasos de refrescos (agua mineral, Vichy Catalan, Coca-Cola, Coca-Cola Zero, Fanta Limón, Aquarius Limón, Aquarius Naranja, Sprite, Nestea, Schweppes tónica y tónica pink, Postobón Manzana, Postobón Uva, Postobón Colombiana, Pony Malta y Cacaolat), el café, los platos de lengua, sobrebarriga y picada, la Budweiser y el cartel del Menú del día también fueron subidas por el propietario al repositorio. Todos los refrescos usan ya fotografías del propietario.
 
 ## Fotos anteriores de frutas (archivadas, no usadas en la web)
 
@@ -19,11 +19,5 @@ Las fotos de cervezas, las botellas y vasos de refrescos (agua mineral, Vichy Ca
 | Tomate de árbol | `tomate-arbol.jpg` | [Tamarillo](https://commons.wikimedia.org/wiki/File:Tamarillo.jpg), Orrling | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | Mango | `mango.jpg` | [Sliced Mexican mangoes](https://commons.wikimedia.org/wiki/File:Sliced_Mexican_mangoes.JPG), BrokenSphere | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | Papaya | `papaya.jpg` | [Papaya fruit](https://commons.wikimedia.org/wiki/File:Papaya_fruit.jpg), Fotokannan | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
-
-## Refrescos
-
-| Bebida | Archivo optimizado | Obra y autoría | Licencia y fuente |
-|---|---|---|---|
-| Fanta Naranja (imagen ilustrativa de naranja) | `refresco-naranja-*.webp` | [Orangeade](https://commons.wikimedia.org/wiki/File:Orangeade.jpg), Ubcule | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 
 Los créditos y enlaces apuntan a las páginas fuente de Commons. En los productos de marca que no aparecen en la foto, esta es representativa de su sabor o tipo de bebida, no una imagen oficial del envase.

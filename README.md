@@ -42,7 +42,7 @@ Las fotos reales están en `fotos-originales/` (fuera de `public/`, así no se d
 - **Batidos y zumos:** fotos definitivas de cada fruta subidas al repositorio, más una composición con todas las frutas para la categoría.
 - **Cervezas:** fotos del local para San Miguel, Estrella Damm, Free Damm, Voll-Damm, Corona, Miller, Heineken, Budweiser, Desperados y Club Colombia; las variantes de 1/4 comparten la foto de su marca.
 - **Menú del día:** cartel del repositorio, abierto a pantalla completa desde el botón «Menú del día» de la barra inferior.
-- **Café y refrescos:** botellas y vasos de agua mineral, Vichy Catalan, Coca-Cola, Coca-Cola Zero, Fanta Limón, Aquarius Limón, Aquarius Naranja, Sprite, Nestea, Schweppes tónica y tónica pink, Postobón Manzana, Postobón Uva, Postobón Colombiana, Pony Malta, Cacaolat y café. Fanta Naranja conserva su imagen ilustrativa y Jugos Hit no tiene foto propia. La foto de Fanta Maracuyá queda archivada sin uso.
+- **Café y refrescos:** botellas y vasos de agua mineral, Vichy Catalan, Coca-Cola, Coca-Cola Zero, Fanta Limón, Aquarius Limón, Aquarius Naranja, Sprite, Nestea, Schweppes tónica y tónica pink, Postobón Manzana, Postobón Uva, Postobón Colombiana, Pony Malta, Cacaolat y café. Fanta Naranja usa la foto de la botella naranja (etiquetada como Maracuyá) y Jugos Hit no tiene foto propia.
 
 Las atribuciones y licencias de las fotos de frutas y refrescos están en `fotos-originales/ATRIBUCIONES.md`.
 
