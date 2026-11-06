@@ -75,7 +75,7 @@ describe('CarouselCylinderComponent', () => {
     expect(component.categoryCards()[component.initialCategoryIndex()].title).toBe('Platos típicos');
   });
 
-  it('groups the menu into six categories with 77 items', () => {
+  it('groups the menu into six categories with 79 items', () => {
     const cards = component.categoryCards();
     const total = cards.reduce(
       (count, card) => count + (card.originalData as CatalogCategory).items.length,
@@ -83,7 +83,20 @@ describe('CarouselCylinderComponent', () => {
     );
 
     expect(cards).toHaveLength(6);
-    expect(total).toBe(77);
+    expect(total).toBe(79);
+  });
+
+  it('splits Fanta and Aquarius into lemon and orange', () => {
+    const drinks = component.categoryCards().find((card) => card.title === 'Café y refrescos');
+    const items = (drinks?.originalData as CatalogCategory).items;
+    const names = items.map((item) => item.name);
+
+    expect(names).toContain('Fanta Limón');
+    expect(names).toContain('Fanta Naranja');
+    expect(names).toContain('Aquarius Limón');
+    expect(names).toContain('Aquarius Naranja');
+    expect(items.filter((item) => item.name.startsWith('Fanta')).every((item) => item.price === 2.5)).toBe(true);
+    expect(items.filter((item) => item.name.startsWith('Aquarius')).every((item) => item.price === 2.5)).toBe(true);
   });
 
   it('prices the three Postobón drinks at three euros', () => {

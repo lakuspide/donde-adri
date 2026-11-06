@@ -426,18 +426,75 @@ const MENU: SitePreset = {
       itemImage: 'images/donde-adri/refrescos.svg',
       description: 'Café, agua y refrescos para acompañar la comida.',
       items: [
-        { name: 'Agua', price: 1.5 },
-        { name: 'Vichy Catalan', price: 2.8 },
-        { name: 'Café', price: 1.5 },
-        { name: 'Cortado', price: 1.6 },
-        { name: 'Café con leche', price: 1.8 },
-        { name: 'Cacaolat', price: 2 },
+        {
+          name: 'Agua',
+          price: 1.5,
+          description: 'Agua mineral.',
+          image: 'images/donde-adri/fotos/agua-mineral-960.webp',
+        },
+        {
+          name: 'Vichy Catalan',
+          price: 2.8,
+          description: 'Agua mineral con gas.',
+          image: 'images/donde-adri/fotos/refresco-vichy-catalan-960.webp',
+        },
+        {
+          name: 'Café',
+          price: 1.5,
+          description: 'Café solo.',
+          image: 'images/donde-adri/fotos/cafe-con-leche-960.webp',
+        },
+        {
+          name: 'Cortado',
+          price: 1.6,
+          description: 'Café con un chorro de leche.',
+          image: 'images/donde-adri/fotos/cafe-con-leche-960.webp',
+        },
+        {
+          name: 'Café con leche',
+          price: 1.8,
+          description: 'Café con leche.',
+          image: 'images/donde-adri/fotos/cafe-con-leche-960.webp',
+        },
+        {
+          name: 'Cacaolat',
+          price: 2,
+          description: 'Bebida de cacao.',
+          image: 'images/donde-adri/fotos/cacaolat-960.webp',
+        },
         { name: 'Coca-Cola', price: 2.5, image: 'images/donde-adri/fotos/refresco-cola-960.webp' },
         { name: 'Coca-Cola Zero', price: 2.5, image: 'images/donde-adri/fotos/refresco-cola-zero-960.webp' },
-        { name: 'Fanta', price: 2.5, image: 'images/donde-adri/fotos/refresco-naranja-960.webp' },
-        { name: 'Aquarius', price: 2.5, image: 'images/donde-adri/fotos/refresco-limon-960.webp' },
+        {
+          name: 'Fanta Limón',
+          price: 2.5,
+          description: 'Refresco de limón.',
+          image: 'images/donde-adri/fotos/refresco-fanta-limon-960.webp',
+        },
+        {
+          name: 'Fanta Naranja',
+          price: 2.5,
+          description: 'Refresco de naranja.',
+          image: 'images/donde-adri/fotos/refresco-naranja-960.webp',
+        },
+        {
+          name: 'Aquarius Limón',
+          price: 2.5,
+          description: 'Bebida isotónica de limón.',
+          image: 'images/donde-adri/fotos/refresco-aquarius-limon-960.webp',
+        },
+        {
+          name: 'Aquarius Naranja',
+          price: 2.5,
+          description: 'Bebida isotónica de naranja.',
+          image: 'images/donde-adri/fotos/refresco-aquarius-naranja-960.webp',
+        },
         { name: 'Sprite', price: 2.5, image: 'images/donde-adri/fotos/refresco-lima-limon-960.webp' },
-        { name: 'Nestea', price: 2.5, image: 'images/donde-adri/fotos/refresco-te-helado-960.webp' },
+        {
+          name: 'Nestea',
+          price: 2.5,
+          description: 'Té helado.',
+          image: 'images/donde-adri/fotos/refresco-te-helado-960.webp',
+        },
         { name: 'Tónica', price: 2.5, image: 'images/donde-adri/fotos/refresco-tonica-960.webp' },
         { name: 'Tónica Pink', price: 2.5, image: 'images/donde-adri/fotos/refresco-tonica-pink-960.webp' },
         {
@@ -551,6 +608,7 @@ const MENU: SitePreset = {
           price: 16,
           description:
             'Lengua de ternera con guiso, acompañada de arroz blanco, ensalada, patata y yuca en su salsa.',
+          image: 'images/donde-adri/fotos/lengua-salsa-960.webp',
         },
         {
           name: 'Dorada frita',
@@ -592,25 +650,28 @@ const MENU: SitePreset = {
           price: 16,
           description:
             'Carne de ternera guisada con papa y yuca, acompañada de arroz blanco y ensalada.',
+          image: 'images/donde-adri/fotos/sobrebarriga-960.webp',
         },
         {
           name: 'Parrillada',
           price: 24,
           description:
             'Costilla ahumada, chorizo, churrasco, pollo, cerdo, ternera, arepa, papa y ensalada.',
-          image: 'images/donde-adri/fotos/carne-asada-960.webp',
+          image: 'images/donde-adri/fotos/picada-960.webp',
         },
         {
           name: 'Picada',
           price: 20,
           description:
             'Costilla, chorizo, panceta, bofe o pollo, arepa, patacón y ensalada.',
+          image: 'images/donde-adri/fotos/picada-960.webp',
         },
         {
           name: 'Picada completa',
           price: 24,
           description:
             'Costilla, chorizo, panceta, bofe o pollo, arepa, patacón y ensalada. Para compartir.',
+          image: 'images/donde-adri/fotos/picada-960.webp',
         },
       ],
     },

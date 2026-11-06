@@ -4,7 +4,7 @@ Las imágenes fuente se guardan en esta carpeta y sus variantes optimizadas se g
 
 Las fotos definitivas actuales de Batidos y zumos (`fruta-*.jpg` y `frutas-categoria.jpg`) fueron subidas por el propietario al repositorio. Las fotos antiguas de fruta de Commons que se listan abajo se conservan en esta carpeta, pero ya no se usan ni se generan para la web.
 
-Las fotos de cervezas, las botellas de refrescos (Coca-Cola, Coca-Cola Zero, Sprite, Nestea, Schweppes tónica y tónica pink, Postobón Manzana, Postobón Uva, Postobón Colombiana y Pony Malta), la Budweiser y el cartel del Menú del día también fueron subidas por el propietario al repositorio. De los refrescos de Wikimedia solo siguen en uso las imágenes ilustrativas de Fanta y Aquarius.
+Las fotos de cervezas, las botellas y vasos de refrescos (agua mineral, Vichy Catalan, Coca-Cola, Coca-Cola Zero, Fanta Limón, Aquarius Limón, Aquarius Naranja, Sprite, Nestea, Schweppes tónica y tónica pink, Postobón Manzana, Postobón Uva, Postobón Colombiana, Pony Malta y Cacaolat), el café, los platos de lengua, sobrebarriga y picada, la Budweiser y el cartel del Menú del día también fueron subidas por el propietario al repositorio. De los refrescos de Wikimedia solo sigue en uso la imagen ilustrativa de Fanta Naranja.
 
 ## Fotos anteriores de frutas (archivadas, no usadas en la web)
 
@@ -24,7 +24,6 @@ Las fotos de cervezas, las botellas de refrescos (Coca-Cola, Coca-Cola Zero, Spr
 
 | Bebida | Archivo optimizado | Obra y autoría | Licencia y fuente |
 |---|---|---|---|
-| Fanta (imagen ilustrativa de naranja) | `refresco-naranja-*.webp` | [Orangeade](https://commons.wikimedia.org/wiki/File:Orangeade.jpg), Ubcule | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
-| Aquarius (imagen ilustrativa de limón) | `refresco-limon-*.webp` | [Nimbu Soda Or Lemon Soda](https://commons.wikimedia.org/wiki/File:Nimbu_Soda_Or_Lemon_Soda.jpg), Manjeshwari poet mysore | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Fanta Naranja (imagen ilustrativa de naranja) | `refresco-naranja-*.webp` | [Orangeade](https://commons.wikimedia.org/wiki/File:Orangeade.jpg), Ubcule | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 
 Los créditos y enlaces apuntan a las páginas fuente de Commons. En los productos de marca que no aparecen en la foto, esta es representativa de su sabor o tipo de bebida, no una imagen oficial del envase.

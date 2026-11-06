@@ -14,7 +14,7 @@ PWA creada desde [`lakuspide/pwa-template`](https://github.com/lakuspide/pwa-tem
 
 ## Carta
 
-77 artículos en 6 categorías: batidos y zumos, cervezas, café y refrescos, comida rápida, platos típicos, y desayunos y aperitivos.
+79 artículos en 6 categorías: batidos y zumos, cervezas, café y refrescos, comida rápida, platos típicos, y desayunos y aperitivos.
 
 Los precios salen de la carta facilitada por el restaurante. Hamburguesa, perro caliente, desgranado y 1/4 Voll-Damm quedan como «Disponible bajo consulta» hasta confirmar su precio: esos artículos no se pueden añadir al carrito.
 
@@ -36,13 +36,13 @@ La identidad sale del rótulo del local: letras script, «BAR-RESTAURANTE» y la
 Las fotos reales están en `fotos-originales/` (fuera de `public/`, así no se despliegan) y se publican ya optimizadas en `public/images/donde-adri/fotos/`:
 
 - **Local:** fachada (Google) y la foto actual del interior, optimizada en WebP hasta 1920 px y usada como fondo fijo en toda la app.
-- **Platos:** bandeja paisa, dorada frita, carne asada, hamburguesa, sándwiches Qbano's, super patacón, alitas, empanadas, cazuela de mariscos y sancocho.
+- **Platos:** bandeja paisa, dorada frita, lengua en salsa, sobrebarriga, parrillada/picada, hamburguesa, sándwiches Qbano's, super patacón, alitas, empanadas, cazuela de mariscos y sancocho.
 - **Arepas y chuletas:** fotos del local en la tarjeta de la categoría Arepas, en sus variantes y en los tres platos de chuletas.
 - **Bebidas:** bebida de frutos rojos, usada en la galería de «Sobre nosotros».
 - **Batidos y zumos:** fotos definitivas de cada fruta subidas al repositorio, más una composición con todas las frutas para la categoría.
 - **Cervezas:** fotos del local para San Miguel, Estrella Damm, Free Damm, Voll-Damm, Corona, Miller, Heineken, Budweiser, Desperados y Club Colombia; las variantes de 1/4 comparten la foto de su marca.
 - **Menú del día:** cartel del repositorio, abierto a pantalla completa desde el botón «Menú del día» de la barra inferior.
-- **Café y refrescos:** botellas y vasos de Coca-Cola, Coca-Cola Zero, Sprite, Nestea, Schweppes tónica y tónica pink, Postobón Manzana, Postobón Uva y Postobón Colombiana, más Pony Malta. Fanta, Aquarius y Jugos Hit conservan sus imágenes ilustrativas.
+- **Café y refrescos:** botellas y vasos de agua mineral, Vichy Catalan, Coca-Cola, Coca-Cola Zero, Fanta Limón, Aquarius Limón, Aquarius Naranja, Sprite, Nestea, Schweppes tónica y tónica pink, Postobón Manzana, Postobón Uva, Postobón Colombiana, Pony Malta, Cacaolat y café. Fanta Naranja conserva su imagen ilustrativa y Jugos Hit no tiene foto propia. La foto de Fanta Maracuyá queda archivada sin uso.
 
 Las atribuciones y licencias de las fotos de frutas y refrescos están en `fotos-originales/ATRIBUCIONES.md`.
 

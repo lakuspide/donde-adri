@@ -45,7 +45,6 @@ const photos = [
     crop: [60, 720, 1030, 560],
   },
   { file: 'dorada-frita.jpg', out: 'dorada-frita', widths: [480, 640, 960] },
-  { file: 'carne-asada.jpg', out: 'carne-asada', widths: [480, 640, 960] },
   { file: 'hamburguesa.jpg', out: 'hamburguesa', widths: [480, 640, 960] },
   { file: 'sandwich-qbanos.jpg', out: 'sandwich-qbanos', widths: [480, 640, 960] },
   { file: 'super-patacon.jpg', out: 'super-patacon', widths: [480, 640, 960] },
@@ -84,7 +83,6 @@ const photos = [
   { file: 'refresco-coca-cola-botella.jpg', out: 'refresco-cola', widths: [480, 640, 960] },
   { file: 'refresco-coca-cola-zero-botella.jpg', out: 'refresco-cola-zero', widths: [480, 640, 960] },
   { file: 'refresco-naranja.jpg', out: 'refresco-naranja', widths: [480, 640, 960] },
-  { file: 'refresco-limon.jpg', out: 'refresco-limon', widths: [480, 640, 960] },
   { file: 'refresco-sprite-botella.jpg', out: 'refresco-lima-limon', widths: [480, 640, 960] },
   { file: 'refresco-nestea-botella.jpg', out: 'refresco-te-helado', widths: [480, 640, 960] },
   { file: 'refresco-tonica-schweppes.jpg', out: 'refresco-tonica', widths: [480, 640, 960] },
@@ -93,6 +91,16 @@ const photos = [
   { file: 'refresco-postobon-uva.jpg', out: 'refresco-postobon-uva', widths: [480, 640, 960] },
   { file: 'refresco-postobon-colombiana.jpg', out: 'refresco-postobon-colombiana', widths: [480, 640, 960] },
   { file: 'refresco-pony-malta.jpg', out: 'refresco-pony-malta', widths: [480, 640, 960] },
+  { file: 'refresco-vichy-catalan.jpg', out: 'refresco-vichy-catalan', widths: [480, 640, 960] },
+  { file: 'agua-mineral.jpg', out: 'agua-mineral', widths: [480, 640, 960] },
+  { file: 'cacaolat.jpg', out: 'cacaolat', widths: [480, 640, 960] },
+  { file: 'cafe-con-leche.jpg', out: 'cafe-con-leche', widths: [480, 640, 960] },
+  { file: 'refresco-fanta-limon.jpg', out: 'refresco-fanta-limon', widths: [480, 640, 960] },
+  { file: 'refresco-aquarius-limon.jpg', out: 'refresco-aquarius-limon', widths: [480, 640, 960] },
+  { file: 'refresco-aquarius-naranja.jpg', out: 'refresco-aquarius-naranja', widths: [480, 640, 960] },
+  { file: 'picada.jpg', out: 'picada', widths: [480, 640, 960] },
+  { file: 'sobrebarriga.jpg', out: 'sobrebarriga', widths: [480, 640, 960] },
+  { file: 'lengua-salsa.jpg', out: 'lengua-salsa', widths: [480, 640, 960] },
 ];
 
 fs.mkdirSync(target, { recursive: true });

@@ -67,6 +67,17 @@ import { photoSrcset } from '../shared/photo';
              <h2 class="font-montserrat text-2xl text-white mb-5 text-center drop-shadow-md">{{ site.content().about.title }}</h2>
              <div class="text-white/90 leading-relaxed space-y-4">
                <p class="italic text-lg text-white/90 mb-5 text-center border-b border-white/25 pb-4">{{ site.content().about.lead }}</p>
+
+              @if (reviewsHref(); as href) {
+                <a [href]="href"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="mb-5 flex items-center justify-center gap-2 rounded-full bg-[var(--color-accent)] px-5 py-3 text-center text-sm font-semibold text-[var(--color-on-accent)] shadow-lg transition-all hover:brightness-110 active:scale-[0.98]">
+                  <mat-icon class="!text-[18px]">star</mat-icon>
+                  Déjanos una reseña en Google
+                </a>
+              }
+
               @for (paragraph of site.content().about.paragraphs; track $index) {
                 <p>{{ paragraph }}</p>
               }
@@ -141,6 +152,10 @@ export class HistorySectionComponent {
   readonly srcset = photoSrcset;
   readonly emailHref = computed(() => this.site.contactLink('email'));
   readonly phoneHref = computed(() => this.site.contactLink('phone'));
+  /** Direct Google review link from the active location, when available. */
+  readonly reviewsHref = computed(
+    () => this.site.content().locations.find((location) => location.reviewsUrl)?.reviewsUrl ?? null,
+  );
 
   readonly socialLinks = computed(() => {
     const contact = this.site.content().contact;

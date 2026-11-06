@@ -84,6 +84,13 @@ import type { SiteLocation } from '../../site/site.types';
                 <mat-icon>map</mat-icon>
                 Abrir en Google Maps
               </a>
+              @if (location.reviewsUrl) {
+                <a [href]="location.reviewsUrl" target="_blank" rel="noopener noreferrer"
+                   class="flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-center text-white hover:bg-white/20 transition-all">
+                  <mat-icon class="text-[#FCD116]">star</mat-icon>
+                  Déjanos una reseña en Google
+                </a>
+              }
               <div class="flex items-center gap-4 p-3 bg-black/20 rounded-2xl border border-white/20">
                 <mat-icon class="text-[var(--text-muted)]">phone</mat-icon>
                 <p class="text-white">{{ location.phone }}</p>
